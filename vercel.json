@@ -1,40 +1,49 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/comparativas", "destination": "/luuna-vs-emma", "statusCode": 301 },
+    { "source": "/comparativas/:path*", "destination": "/:path*", "statusCode": 301 },
+    { "source": "/donde-comprar-colchones", "destination": "/donde-comprar", "statusCode": 301 },
+    { "source": "/donde-comprar/:path*", "destination": "/:path*", "statusCode": 301 },
+    { "source": "/reviews-marcas/:path*", "destination": "/:path*", "statusCode": 301 },
+    { "source": "/marcas-tradicionales/:path*", "destination": "/:path*", "statusCode": 301 },
+    { "source": "/marcas/:slug", "destination": "/:slug-colchones", "statusCode": 301 },
+    { "source": "/salud-sueno/:path*", "destination": "/:path*", "statusCode": 301 },
+    { "source": "/tipos-colchones/:path*", "destination": "/:path*", "statusCode": 301 },
+    { "source": "/guias/:path*", "destination": "/guias-:path*", "statusCode": 301 },
+    { "source": "/accesorios/:path*", "destination": "/:path*", "statusCode": 301 },
+    { "source": "/medidas-colchones", "destination": "/medidas-de-colchones", "statusCode": 301 },
+    { "source": "/colchones-para-dolor-espalda", "destination": "/colchon-dolor-espalda", "statusCode": 301 },
+    { "source": "/colchones-queen-size", "destination": "/colchones-matrimoniales", "statusCode": 301 },
+    { "source": "/donde-comprar-luuna", "destination": "/luuna-colchones", "statusCode": 301 },
+    { "source": "/donde-comprar-nooz", "destination": "/nooz-colchones", "statusCode": 301 },
+    { "source": "/donde-comprar-colchones-coppel", "destination": "/colchones-coppel", "statusCode": 301 },
+    { "source": "/donde-comprar-colchones-liverpool", "destination": "/colchones-liverpool", "statusCode": 301 },
+    { "source": "/calculadora-firmeza", "destination": "/guia-compra-colchones", "statusCode": 301 },
+    { "source": "/aviso-legal", "destination": "/", "statusCode": 301 },
+    { "source": "/divulgacion-afiliados", "destination": "/", "statusCode": 301 },
+    { "source": "/politica-privacidad", "destination": "/", "statusCode": 301 }
+  ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "SAMEORIGIN"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
-        }
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
       ]
     },
     {
       "source": "/favicon.(svg|png|ico)",
       "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]
     },
     {
       "source": "/(.*).html",
       "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=3600, s-maxage=86400"
-        }
+        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400" }
       ]
     }
   ]
