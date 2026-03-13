@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://duermebien.mx/sitemap.xml
+
+# Duerme Bien — Tu guía independiente de colchones en México
