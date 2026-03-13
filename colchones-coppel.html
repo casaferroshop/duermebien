@@ -32,7 +32,37 @@ img{max-width:100%;height:auto}a{color:inherit}
 @media(max-width:600px){.nav-links{display:none}.mob-btn{display:flex}.nav.mob-open .nav-links{display:flex;position:fixed;top:58px;left:0;right:0;bottom:0;background:rgba(255,255,255,.98);backdrop-filter:blur(24px);flex-direction:column;align-items:center;justify-content:center;gap:2rem}}
 .pcard{background:var(--surface);border:1px solid var(--rim);border-radius:var(--r2);overflow:hidden;transition:all .3s}.pcard:hover{background:var(--surface2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.06)}
 @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr!important}}@media(max-width:500px){.footer-grid{grid-template-columns:1fr!important}}
-  </style>
+  
+/* ═══ MOBILE MENU FIX ═══ */
+.nav{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid var(--rim)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 1rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-weight:700;font-size:1rem;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:.4rem}
+.nl-sq{width:20px;height:20px;border:2px solid var(--accent);border-radius:4px;display:inline-block}
+.nav-links{display:flex;gap:.3rem;align-items:center}
+.nav-lnk{font-size:.75rem;color:var(--text2);text-decoration:none;padding:.4rem .6rem;border-radius:var(--r);transition:all .15s}
+.nav-lnk:hover{background:var(--deep);color:var(--text)}
+.nav-cta{font-size:.7rem;background:var(--accent);color:#fff!important;padding:.4rem .8rem;border-radius:var(--r);text-decoration:none;font-weight:600;white-space:nowrap}
+.menu-btn{display:none;background:none;border:none;font-size:1.4rem;cursor:pointer;padding:.5rem;color:var(--text)}
+.nav-overlay{display:none}
+
+@media(max-width:768px){
+  .nav-links{
+    display:none;position:fixed;top:56px;left:0;right:0;bottom:0;
+    background:#fff;flex-direction:column;padding:1.5rem;gap:0;
+    overflow-y:auto;z-index:999;
+    border-top:1px solid var(--rim);
+    animation:slideDown .2s ease
+  }
+  .nav-links.open{display:flex}
+  .nav-lnk{font-size:.95rem;padding:.8rem 1rem;border-bottom:1px solid var(--rim);width:100%;border-radius:0}
+  .nav-cta{margin-top:.5rem;text-align:center;padding:.7rem 1rem;font-size:.9rem;border-radius:var(--r)}
+  .menu-btn{display:block}
+  .nav-overlay{position:fixed;top:56px;left:0;right:0;bottom:0;background:rgba(0,0,0,.3);z-index:998}
+  .nav-overlay.open{display:block}
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+</style>
 
   <meta property="og:title" content="Colchones En Coppel 2026: Marcas, Precios Y Meses Sin Intereses | Duerme Bien">
   <meta property="og:description" content="Guía completa de colchones en Coppel México. Marcas disponibles, precios actualizados, planes de pago y cuáles vale la pena comprar.">
@@ -48,18 +78,21 @@ img{max-width:100%;height:auto}a{color:inherit}
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 </head>
 <body>
+<!-- NAV -->
+<div class="nav-overlay"></div>
 <nav class="nav" id="main-nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo"><span class="nl-sq"></span> Duerme Bien</a>
     <div class="nav-links">
-      <a href="/mejores-colchones/" class="nav-lnk">Mejores Colchones</a>
-      <a href="/colchones-matrimoniales/" class="nav-lnk">Matrimoniales</a>
-      <a href="/colchones-king-size/" class="nav-lnk">King Size</a>
-      <a href="/comparativas/" class="nav-lnk">Comparativas</a>
-      <a href="/guia-compra-colchones/" class="nav-lnk">Guía de Compra</a>
-      <a href="/mejores-colchones/" class="nav-cta">Ver Top 10</a>
+      <a href="/mejores-colchones" class="nav-lnk">Mejores Colchones</a>
+      <a href="/colchones-matrimoniales" class="nav-lnk">Matrimoniales</a>
+      <a href="/colchones-king-size" class="nav-lnk">King Size</a>
+      <a href="/luuna-vs-emma" class="nav-lnk">Comparativas</a>
+      <a href="/guia-compra-colchones" class="nav-lnk">Guía de Compra</a>
+      <a href="/marcas-de-colchones" class="nav-lnk">Marcas</a>
+      <a href="/mejores-colchones" class="nav-cta">Ver Top 10</a>
     </div>
-    <button class="mob-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="menu-btn" aria-label="Menú">☰</button>
   </div>
 </nav>
 <script>(function(){const n=document.getElementById("main-nav"),m=n.querySelector(".mob-btn");m.addEventListener("click",function(){n.classList.toggle("mob-open")});window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>50)})})()</script>
@@ -107,16 +140,16 @@ img{max-width:100%;height:auto}a{color:inherit}
 
       
 <h3>Spring Air En Coppel</h3>
-<p><a href="/spring-air-colchones/">Spring Air</a> es la marca premium principal disponible en Coppel. Los modelos van desde la línea económica Basic (desde $3,990 matrimonial) hasta modelos de gama media con pillow top y resortes encapsulados. En Coppel generalmente encuentras modelos de línea media, no los premium como Grand Hyatt que están en Liverpool o tiendas especializadas. La ventaja de comprar Spring Air en Coppel es el plan de pagos semanales o quincenales sin necesidad de tarjeta de crédito, algo que no ofrecen las tiendas departamentales tradicionales ni las marcas online como Luuna o Emma.</p>
+<p><a href="/spring-air-colchones">Spring Air</a> es la marca premium principal disponible en Coppel. Los modelos van desde la línea económica Basic (desde $3,990 matrimonial) hasta modelos de gama media con pillow top y resortes encapsulados. En Coppel generalmente encuentras modelos de línea media, no los premium como Grand Hyatt que están en Liverpool o tiendas especializadas. La ventaja de comprar Spring Air en Coppel es el plan de pagos semanales o quincenales sin necesidad de tarjeta de crédito, algo que no ofrecen las tiendas departamentales tradicionales ni las marcas online como Luuna o Emma.</p>
 
 <h3>Restonic En Coppel</h3>
-<p><a href="/restonic-colchones/">Restonic</a> tiene presencia selecta en Coppel con modelos de gama económica y media. Los precios en Coppel para Restonic matrimonial arrancan desde $4,500 MXN. La disponibilidad varía por sucursal y región: las tiendas Coppel en ciudades grandes generalmente tienen más variedad que las de ciudades pequeñas. Restonic en Coppel ofrece colchones de resortes continuos (bonnell) en gama económica y resortes encapsulados en gama media, ambos con capas de espuma de confort superiores.</p>
+<p><a href="/restonic-colchones">Restonic</a> tiene presencia selecta en Coppel con modelos de gama económica y media. Los precios en Coppel para Restonic matrimonial arrancan desde $4,500 MXN. La disponibilidad varía por sucursal y región: las tiendas Coppel en ciudades grandes generalmente tienen más variedad que las de ciudades pequeñas. Restonic en Coppel ofrece colchones de resortes continuos (bonnell) en gama económica y resortes encapsulados en gama media, ambos con capas de espuma de confort superiores.</p>
 
 <h3>Marcas Económicas Y Propias</h3>
 <p>Coppel también ofrece colchones de marcas económicas y marcas propias con precios desde $1,999 MXN en tamaño individual y $2,999 en matrimonial. Estos colchones usan espuma de poliuretano de densidad media-baja y tienen vida útil estimada de 3-5 años. Son opciones funcionales para presupuestos muy limitados, recámaras de huéspedes de uso ocasional o como primer colchón para departamentos de estudiantes. La calidad no se compara con marcas como Luuna o Emma, pero el precio es significativamente menor y el plan de pagos Coppel los hace accesibles sin endeudamiento con tarjeta de crédito.</p>
 
 <h3>Colchones América Y Atlas En Coppel</h3>
-<p>Algunas sucursales de Coppel también tienen modelos de <a href="/colchones-america/">Colchones América</a> y <a href="/colchones-atlas/">Colchones Atlas</a>, marcas mexicanas tradicionales con décadas en el mercado. América ofrece colchones de resortes desde gama económica, con precios competitivos respecto a Spring Air. Atlas es conocido por sus modelos <a href="/colchones-ortopedicos/">ortopédicos</a> con soporte firme, particularmente populares entre personas con problemas de espalda. La disponibilidad de estas marcas varía significativamente por región — América tiene mayor presencia en el centro del país mientras Atlas es más común en el norte de México.</p>
+<p>Algunas sucursales de Coppel también tienen modelos de <a href="/colchones-america">Colchones América</a> y <a href="/colchones-atlas">Colchones Atlas</a>, marcas mexicanas tradicionales con décadas en el mercado. América ofrece colchones de resortes desde gama económica, con precios competitivos respecto a Spring Air. Atlas es conocido por sus modelos <a href="/colchones-ortopedicos">ortopédicos</a> con soporte firme, particularmente populares entre personas con problemas de espalda. La disponibilidad de estas marcas varía significativamente por región — América tiene mayor presencia en el centro del país mientras Atlas es más común en el norte de México.</p>
 
     </div>
   </div>
@@ -136,7 +169,7 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>Si tienes tarjeta de crédito bancaria, Coppel ofrece hasta 18 meses sin intereses en colchones seleccionados. Esta opción es financieramente superior al Crédito Coppel porque pagas exactamente el precio de contado sin sobrecosto. Las tarjetas participantes varían según la promoción vigente, pero generalmente incluyen Banamex, BBVA, Banorte y HSBC. Verifica en tienda la promoción actual antes de comprar, ya que las condiciones de MSI cambian mensualmente y no siempre están disponibles para todos los modelos de colchones.</p>
 
 <h3>¿Conviene Comprar En Coppel O Directo Online?</h3>
-<p>Depende de tu situación financiera. Si <strong>no tienes tarjeta de crédito</strong>, Coppel es una de las pocas opciones para financiar un colchón de calidad con pagos accesibles. Si <strong>tienes tarjeta</strong>, comprar directamente en <a href="/luuna-colchones/">Luuna</a> ($5,990 a 12 MSI) o <a href="/emma-colchones/">Emma</a> ($5,999 en oferta a 12 MSI) te da mejor calidad por precio similar, además del periodo de prueba de 100 noches que Coppel no ofrece. La regla simple: si puedes comprar online con tarjeta, Luuna o Emma son mejor inversión. Si necesitas crédito sin tarjeta, Coppel es la opción más accesible y confiable del mercado.</p>
+<p>Depende de tu situación financiera. Si <strong>no tienes tarjeta de crédito</strong>, Coppel es una de las pocas opciones para financiar un colchón de calidad con pagos accesibles. Si <strong>tienes tarjeta</strong>, comprar directamente en <a href="/luuna-colchones">Luuna</a> ($5,990 a 12 MSI) o <a href="/emma-colchones">Emma</a> ($5,999 en oferta a 12 MSI) te da mejor calidad por precio similar, además del periodo de prueba de 100 noches que Coppel no ofrece. La regla simple: si puedes comprar online con tarjeta, Luuna o Emma son mejor inversión. Si necesitas crédito sin tarjeta, Coppel es la opción más accesible y confiable del mercado.</p>
 
     </div>
   </div>
@@ -174,13 +207,13 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>Coppel tiene política de devolución limitada para colchones. Generalmente aceptan cambios por defecto de fábrica dentro de los primeros 30 días, pero no ofrecen periodo de prueba como Luuna o Emma. Una vez que abres el empaque y usas el colchón, la devolución solo aplica si hay un defecto verificable. Esto significa que la decisión en Coppel es más permanente que con marcas online, por lo que recomendamos probar el colchón en tienda y tomarte el tiempo necesario antes de comprometerte.</p>
 
 <h3>¿Cuándo Hay Mejores Ofertas De Colchones En Coppel?</h3>
-<p>Las mejores temporadas de descuento en Coppel para colchones son: <a href="/hot-sale-colchones/">Hot Sale</a> (mayo-junio) con descuentos de 20-40%, Buen Fin (noviembre) con ofertas similares, y las ventas de liquidación de temporada en enero y julio. Coppel también tiene descuentos especiales por aniversario de tienda y promociones regionales. Si puedes esperar a una de estas temporadas, el ahorro puede ser del 25-35% sobre el precio regular, haciendo que modelos de gama media queden al precio de modelos económicos.</p>
+<p>Las mejores temporadas de descuento en Coppel para colchones son: <a href="/hot-sale-colchones">Hot Sale</a> (mayo-junio) con descuentos de 20-40%, Buen Fin (noviembre) con ofertas similares, y las ventas de liquidación de temporada en enero y julio. Coppel también tiene descuentos especiales por aniversario de tienda y promociones regionales. Si puedes esperar a una de estas temporadas, el ahorro puede ser del 25-35% sobre el precio regular, haciendo que modelos de gama media queden al precio de modelos económicos.</p>
 
 <h3>¿Puedo Comprar En Coppel En Línea?</h3>
 <p>Sí, Coppel tiene tienda online (coppel.com) con envío a domicilio en todo México. La tienda online generalmente tiene el mismo catálogo que las tiendas físicas, con la ventaja de poder comparar precios y modelos sin presión de vendedores. El Crédito Coppel también funciona para compras online si ya tienes cuenta activa. Sin embargo, para colchones recomendamos visitar la tienda física primero para probar la firmeza y después comprar online si encuentras mejor precio o promoción exclusiva del sitio web.</p>
 
 <h3>¿Coppel Tiene Colchones King Size?</h3>
-<p>Sí, pero la disponibilidad es más limitada que en matrimonial e individual. Los modelos king en Coppel generalmente son de Spring Air y Restonic en gama media, con precios desde \$8,000 MXN. No todas las sucursales tienen modelos king en exhibición para probar, por lo que puede ser necesario visitar sucursales grandes en centros comerciales o zonas urbanas principales. Si buscas king size específicamente, verifica existencia por teléfono antes de ir a la tienda para evitar viajes innecesarios. Para king size premium, <a href="/colchones-liverpool/">Liverpool</a> generalmente tiene mayor variedad de modelos en exhibición.</p>
+<p>Sí, pero la disponibilidad es más limitada que en matrimonial e individual. Los modelos king en Coppel generalmente son de Spring Air y Restonic en gama media, con precios desde \$8,000 MXN. No todas las sucursales tienen modelos king en exhibición para probar, por lo que puede ser necesario visitar sucursales grandes en centros comerciales o zonas urbanas principales. Si buscas king size específicamente, verifica existencia por teléfono antes de ir a la tienda para evitar viajes innecesarios. Para king size premium, <a href="/colchones-liverpool">Liverpool</a> generalmente tiene mayor variedad de modelos en exhibición.</p>
 
 <h3>¿Incluyen Base Y Almohadas Con El Colchón?</h3>
 <p>Generalmente no. El precio publicado en Coppel es solo del colchón. Las bases se venden por separado con precios desde \$1,500 MXN para base tipo tapiz matrimonial hasta \$4,000+ para bases con cajones de almacenamiento. Coppel frecuentemente ofrece paquetes de colchón + base + almohadas con descuento respecto a comprar cada artículo individual. Estos paquetes son las mejores ofertas cuando necesitas equipar una recámara completa desde cero, especialmente para parejas jóvenes amueblando su primer hogar o departamento.</p>
@@ -206,41 +239,57 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Categorías</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/mejores-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
-        <a href="/colchones-matrimoniales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
-        <a href="/colchones-king-size/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
-        <a href="/colchones-individuales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
+        <a href="/mejores-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
+        <a href="/colchones-matrimoniales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
+        <a href="/colchones-king-size" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
+        <a href="/colchones-individuales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Marcas</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/luuna-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
-        <a href="/emma-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
-        <a href="/nooz-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
-        <a href="/spring-air-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
+        <a href="/luuna-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
+        <a href="/emma-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
+        <a href="/nooz-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
+        <a href="/spring-air-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Recursos</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/guia-compra-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
-        <a href="/comparativas/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
-        <a href="/donde-comprar-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
-        <a href="/colchones-para-dolor-espalda/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
+        <a href="/guia-compra-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
+        <a href="/luuna-vs-emma" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
+        <a href="/donde-comprar" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
+        <a href="/colchon-dolor-espalda" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
       </div>
     </div>
   </div>
   <div style="max-width:1100px;margin:2rem auto 0;padding-top:1.5rem;border-top:1px solid var(--rim);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
     <p style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3)">© 2026 Duerme Bien. Todos los derechos reservados.</p>
     <div style="display:flex;gap:1.5rem">
-      <a href="/aviso-legal/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
-      <a href="/politica-privacidad/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
-      <a href="/divulgacion-afiliados/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
     </div>
   </div>
-  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/divulgacion-afiliados/" style="color:var(--text3)">Más información</a>.</p>
+  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/" style="color:var(--text3)">Más información</a>.</p>
 </footer>
 <script>(function(){const o=new IntersectionObserver(function(e){e.forEach(function(i){if(i.isIntersecting){i.target.classList.add("visible");o.unobserve(i.target)}})},{threshold:.1});document.querySelectorAll(".fade-in").forEach(function(el){o.observe(el)})})();</script>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const btn=document.querySelector('.menu-btn');
+  const links=document.querySelector('.nav-links');
+  const overlay=document.querySelector('.nav-overlay');
+  if(!btn||!links)return;
+  const toggle=()=>{links.classList.toggle('open');if(overlay)overlay.classList.toggle('open');};
+  btn.addEventListener('click',toggle);
+  if(overlay)overlay.addEventListener('click',toggle);
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    links.classList.remove('open');if(overlay)overlay.classList.remove('open');
+  }));
+});
+</script>
+
 </body>
 </html>

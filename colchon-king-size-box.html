@@ -32,7 +32,37 @@ img{max-width:100%;height:auto}a{color:inherit}
 @media(max-width:600px){.nav-links{display:none}.mob-btn{display:flex}.nav.mob-open .nav-links{display:flex;position:fixed;top:58px;left:0;right:0;bottom:0;background:rgba(255,255,255,.98);backdrop-filter:blur(24px);flex-direction:column;align-items:center;justify-content:center;gap:2rem}}
 .pcard{background:var(--surface);border:1px solid var(--rim);border-radius:var(--r2);overflow:hidden;transition:all .3s}.pcard:hover{background:var(--surface2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.06)}
 @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr!important}}@media(max-width:500px){.footer-grid{grid-template-columns:1fr!important}}
-  </style>
+  
+/* ═══ MOBILE MENU FIX ═══ */
+.nav{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid var(--rim)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 1rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-weight:700;font-size:1rem;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:.4rem}
+.nl-sq{width:20px;height:20px;border:2px solid var(--accent);border-radius:4px;display:inline-block}
+.nav-links{display:flex;gap:.3rem;align-items:center}
+.nav-lnk{font-size:.75rem;color:var(--text2);text-decoration:none;padding:.4rem .6rem;border-radius:var(--r);transition:all .15s}
+.nav-lnk:hover{background:var(--deep);color:var(--text)}
+.nav-cta{font-size:.7rem;background:var(--accent);color:#fff!important;padding:.4rem .8rem;border-radius:var(--r);text-decoration:none;font-weight:600;white-space:nowrap}
+.menu-btn{display:none;background:none;border:none;font-size:1.4rem;cursor:pointer;padding:.5rem;color:var(--text)}
+.nav-overlay{display:none}
+
+@media(max-width:768px){
+  .nav-links{
+    display:none;position:fixed;top:56px;left:0;right:0;bottom:0;
+    background:#fff;flex-direction:column;padding:1.5rem;gap:0;
+    overflow-y:auto;z-index:999;
+    border-top:1px solid var(--rim);
+    animation:slideDown .2s ease
+  }
+  .nav-links.open{display:flex}
+  .nav-lnk{font-size:.95rem;padding:.8rem 1rem;border-bottom:1px solid var(--rim);width:100%;border-radius:0}
+  .nav-cta{margin-top:.5rem;text-align:center;padding:.7rem 1rem;font-size:.9rem;border-radius:var(--r)}
+  .menu-btn{display:block}
+  .nav-overlay{position:fixed;top:56px;left:0;right:0;bottom:0;background:rgba(0,0,0,.3);z-index:998}
+  .nav-overlay.open{display:block}
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+</style>
 
   <meta property="og:title" content="Colchón King Size con Box y Base: Guía Completa 2026 | Duerme Bien">
   <meta property="og:description" content="Guía completa sobre sets de colchón king size con box spring o base en México. Tipos, medidas, precios y mejores ofertas actualizadas.">
@@ -48,18 +78,21 @@ img{max-width:100%;height:auto}a{color:inherit}
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 </head>
 <body>
+<!-- NAV -->
+<div class="nav-overlay"></div>
 <nav class="nav" id="main-nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo"><span class="nl-sq"></span> Duerme Bien</a>
     <div class="nav-links">
-      <a href="/mejores-colchones/" class="nav-lnk">Mejores Colchones</a>
-      <a href="/colchones-matrimoniales/" class="nav-lnk">Matrimoniales</a>
-      <a href="/colchones-king-size/" class="nav-lnk">King Size</a>
-      <a href="/comparativas/" class="nav-lnk">Comparativas</a>
-      <a href="/guia-compra-colchones/" class="nav-lnk">Guía de Compra</a>
-      <a href="/mejores-colchones/" class="nav-cta">Ver Top 10</a>
+      <a href="/mejores-colchones" class="nav-lnk">Mejores Colchones</a>
+      <a href="/colchones-matrimoniales" class="nav-lnk">Matrimoniales</a>
+      <a href="/colchones-king-size" class="nav-lnk">King Size</a>
+      <a href="/luuna-vs-emma" class="nav-lnk">Comparativas</a>
+      <a href="/guia-compra-colchones" class="nav-lnk">Guía de Compra</a>
+      <a href="/marcas-de-colchones" class="nav-lnk">Marcas</a>
+      <a href="/mejores-colchones" class="nav-cta">Ver Top 10</a>
     </div>
-    <button class="mob-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="menu-btn" aria-label="Menú">☰</button>
   </div>
 </nav>
 <script>(function(){const n=document.getElementById("main-nav"),m=n.querySelector(".mob-btn");m.addEventListener("click",function(){n.classList.toggle("mob-open")});window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>50)})})()</script>
@@ -142,7 +175,7 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>Las bases firmes plegables son la solución más práctica: se pliegan a la mitad (100×200 cm) o en tercios para transporte y se arman en minutos. Amazon tiene opciones de base king plegable desde $3,000 con excelentes reseñas.</p>
 
 <h3>Altura Total: Colchón + Base</h3>
-<p>La altura ergonómicamente ideal del conjunto es <strong>55-65 cm</strong> desde el piso hasta la superficie del colchón. Esto permite sentarse en el borde con los pies tocando el piso cómodamente. Si usas colchón de 28-30 cm (como Luuna Blue o Emma Hybrid), necesitas una base de 25-35 cm. Con colchón de 20-22 cm, busca base de 35-40 cm. <a href="/medidas-colchon-king-size/">Guía completa de medidas king size</a>.</p>
+<p>La altura ergonómicamente ideal del conjunto es <strong>55-65 cm</strong> desde el piso hasta la superficie del colchón. Esto permite sentarse en el borde con los pies tocando el piso cómodamente. Si usas colchón de 28-30 cm (como Luuna Blue o Emma Hybrid), necesitas una base de 25-35 cm. Con colchón de 20-22 cm, busca base de 35-40 cm. <a href="/medidas-colchon-king-size">Guía completa de medidas king size</a>.</p>
 
     </div>
   </div>
@@ -159,18 +192,18 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>Colchón Nooz Essential king ($4,919) + base firme genérica Amazon ($2,500) = el set king más accesible que recomendamos. No es premium, pero los materiales son honestos y durarán 5-7 años con uso normal. Ideal para segunda recámara, casa de playa o primer departamento.</p>
 
 <h3>Set Valor: Luuna Original + Base Luuna — $12,198 MXN</h3>
-<p>El bundle oficial de Luuna incluye colchón Original king + base firme king + envío gratis. Con código de descuento disponible en temporada de ofertas, puede bajar a <strong>$10,998</strong>. Garantía de 10 años en colchón y 5 años en base. Es el set con mejor balance calidad-precio del mercado mexicano. <a href="/luuna-colchones/">Review Luuna</a>.</p>
+<p>El bundle oficial de Luuna incluye colchón Original king + base firme king + envío gratis. Con código de descuento disponible en temporada de ofertas, puede bajar a <strong>$10,998</strong>. Garantía de 10 años en colchón y 5 años en base. Es el set con mejor balance calidad-precio del mercado mexicano. <a href="/luuna-colchones">Review Luuna</a>.</p>
       <div class="aff-cta" style="display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.5rem;padding:.8rem 1rem;background:rgba(255,255,255,.04);border:1px solid var(--rim);border-radius:12px"><a href="https://www.mercadolibre.com.mx/colchon-matrimonial-luuna-original-firme-en-caja-coolingtech/up/MLMU1487168702" target="_blank" rel="nofollow sponsored noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:Inter,sans-serif;font-size:.78rem;font-weight:600;color:#fff;background:#3483FA;padding:.5rem 1.2rem;border-radius:8px;text-decoration:none;letter-spacing:.02em;transition:all .2s">Ver en MercadoLibre <span style="font-size:.7rem">↗</span></a><a href="https://luuna.mx/comprar/colchon-luuna-original" target="_blank" rel="nofollow sponsored noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:Inter,sans-serif;font-size:.78rem;font-weight:600;color:#fff;background:#1a1a2e;padding:.5rem 1.2rem;border-radius:8px;text-decoration:none;letter-spacing:.02em;transition:all .2s">Ver en Luuna.mx <span style="font-size:.7rem">↗</span></a></div>
 
 <h3>Set Premium: Emma Hybrid + Base Tapizada Liverpool — $18,000-$22,000 MXN</h3>
-<p>En Liverpool a 18 MSI, este set premium queda en <strong>$1,000-$1,222/mes</strong>. El Emma Hybrid combina espuma Airgocell con resortes de bolsillo para soporte superior. La base tapizada de Liverpool complementa perfectamente con acabado elegante. <a href="/emma-colchones/">Review Emma</a>.</p>
+<p>En Liverpool a 18 MSI, este set premium queda en <strong>$1,000-$1,222/mes</strong>. El Emma Hybrid combina espuma Airgocell con resortes de bolsillo para soporte superior. La base tapizada de Liverpool complementa perfectamente con acabado elegante. <a href="/emma-colchones">Review Emma</a>.</p>
       <div class="aff-cta" style="display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.5rem;padding:.8rem 1rem;background:rgba(255,255,255,.04);border:1px solid var(--rim);border-radius:12px"><a href="https://www.mercadolibre.com.mx/colchon-de-resortesmemory-foam-emma-premium-hybrid-matrimonial/p/MLM19361500" target="_blank" rel="nofollow sponsored noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:Inter,sans-serif;font-size:.78rem;font-weight:600;color:#fff;background:#3483FA;padding:.5rem 1.2rem;border-radius:8px;text-decoration:none;letter-spacing:.02em;transition:all .2s">Ver en MercadoLibre <span style="font-size:.7rem">↗</span></a><a href="https://www.emma-colchon.com.mx/product/emma-hybrid-premium/" target="_blank" rel="nofollow sponsored noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:Inter,sans-serif;font-size:.78rem;font-weight:600;color:#fff;background:#1a1a2e;padding:.5rem 1.2rem;border-radius:8px;text-decoration:none;letter-spacing:.02em;transition:all .2s">Ver en Emma.mx <span style="font-size:.7rem">↗</span></a></div>
 
 <h3>Set Resortes: Spring Air Total + Box Bipartido Costco — $16,000-$20,000 MXN</h3>
 <p>Costco maneja sets Spring Air king con box spring bipartido incluido. El precio varía por temporada pero siempre es competitivo. Incluye envío, armado a domicilio y la tranquilidad de la política de devolución Costco. Para amantes de los colchones de resortes, es la mejor opción.</p>
 
 <h3>Set Ultra Premium: Luuna Blue + Base Premium — $22,000-$28,000 MXN</h3>
-<p>El Luuna Blue es el tope de línea de la marca mexicana: doble capa de gel cooling, espuma de alta resilencia y funda premium con cremallera lavable. Con base Luuna premium y almohadas incluidas, el bundle completo es una inversión seria pero justificada para quien prioriza calidad de descanso. <a href="/colchones-king-size/">Comparativa king size completa</a>.</p>
+<p>El Luuna Blue es el tope de línea de la marca mexicana: doble capa de gel cooling, espuma de alta resilencia y funda premium con cremallera lavable. Con base Luuna premium y almohadas incluidas, el bundle completo es una inversión seria pero justificada para quien prioriza calidad de descanso. <a href="/colchones-king-size">Comparativa king size completa</a>.</p>
       <div class="aff-cta" style="display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.5rem;padding:.8rem 1rem;background:rgba(255,255,255,.04);border:1px solid var(--rim);border-radius:12px"><a href="https://luuna.mx/comprar/colchon-luuna-blue" target="_blank" rel="nofollow sponsored noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:Inter,sans-serif;font-size:.78rem;font-weight:600;color:#fff;background:#1a1a2e;padding:.5rem 1.2rem;border-radius:8px;text-decoration:none;letter-spacing:.02em;transition:all .2s">Ver en Luuna.mx <span style="font-size:.7rem">↗</span></a></div>
 
     </div>
@@ -197,7 +230,7 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>Una base de \$1,500 para sostener un colchón de \$12,000 es como ponerle llantas baratas a un coche premium. La base barata se deforma en 1-2 años y daña el colchón, anulando tu inversión. Destina al menos el 20-25% del presupuesto total a la base.</p>
 
 <h3>Error 5: No Aprovechar Bundles Y Ofertas Combinadas</h3>
-<p>Comprar colchón y base por separado en diferentes tiendas suele costar 15-25% más que comprar el bundle del fabricante. Luuna, Emma y Spring Air ofrecen descuentos significativos en sets completos. Además, el bundle garantiza compatibilidad perfecta de medidas. <a href="/colchon-king-size-ofertas/">Ver mejores ofertas king size</a>.</p>
+<p>Comprar colchón y base por separado en diferentes tiendas suele costar 15-25% más que comprar el bundle del fabricante. Luuna, Emma y Spring Air ofrecen descuentos significativos en sets completos. Además, el bundle garantiza compatibilidad perfecta de medidas. <a href="/colchon-king-size-ofertas">Ver mejores ofertas king size</a>.</p>
 
     </div>
   </div>
@@ -220,7 +253,7 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>Sí, una tarima o plataforma de madera con listones separados máximo 7 cm funciona perfectamente como base. Es más económica y duradera que un box spring. La condición es que los listones sean de <strong>madera sólida de al menos 2 cm de grosor</strong> y que la tarima no rechine. Muchos diseños de cama modernos ya incluyen este tipo de plataforma integrada.</p>
 
 <h3>¿El set king cabe por la puerta de mi departamento?</h3>
-<p>El colchón enrollado sí (caja de aproximadamente 45×45×115 cm). La base completa de 200 cm no cabe por puertas estándar de 80-90 cm. Solución: compra base bipartida (2 piezas de 100×200), base plegable, o base desarmable. Todas las marcas DTC (Luuna, Emma) venden bases que se adaptan a esta limitación. <a href="/box-colchon-matrimonial/">Más sobre bases y box</a>.</p>
+<p>El colchón enrollado sí (caja de aproximadamente 45×45×115 cm). La base completa de 200 cm no cabe por puertas estándar de 80-90 cm. Solución: compra base bipartida (2 piezas de 100×200), base plegable, o base desarmable. Todas las marcas DTC (Luuna, Emma) venden bases que se adaptan a esta limitación. <a href="/box-colchon-matrimonial">Más sobre bases y box</a>.</p>
 
 <h3>¿Qué garantía tiene el set?</h3>
 <p>El colchón suele tener <strong>garantía de 10 años</strong> (Luuna, Emma) y la base 3-5 años. Si compras el set de una misma marca, la garantía cubre compatibilidad. Si mezclas marcas (colchón de una marca con base de otra), cada pieza mantiene su garantía individual pero ninguna marca cubre problemas de compatibilidad entre componentes.</p>
@@ -240,41 +273,57 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Categorías</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/mejores-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
-        <a href="/colchones-matrimoniales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
-        <a href="/colchones-king-size/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
-        <a href="/colchones-individuales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
+        <a href="/mejores-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
+        <a href="/colchones-matrimoniales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
+        <a href="/colchones-king-size" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
+        <a href="/colchones-individuales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Marcas</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/luuna-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
-        <a href="/emma-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
-        <a href="/nooz-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
-        <a href="/spring-air-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
+        <a href="/luuna-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
+        <a href="/emma-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
+        <a href="/nooz-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
+        <a href="/spring-air-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Recursos</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/guia-compra-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
-        <a href="/comparativas/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
-        <a href="/donde-comprar-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
-        <a href="/colchones-para-dolor-espalda/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
+        <a href="/guia-compra-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
+        <a href="/luuna-vs-emma" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
+        <a href="/donde-comprar" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
+        <a href="/colchon-dolor-espalda" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
       </div>
     </div>
   </div>
   <div style="max-width:1100px;margin:2rem auto 0;padding-top:1.5rem;border-top:1px solid var(--rim);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
     <p style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3)">© 2026 Duerme Bien. Todos los derechos reservados.</p>
     <div style="display:flex;gap:1.5rem">
-      <a href="/aviso-legal/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
-      <a href="/politica-privacidad/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
-      <a href="/divulgacion-afiliados/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
     </div>
   </div>
-  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/divulgacion-afiliados/" style="color:var(--text3)">Más información</a>.</p>
+  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/" style="color:var(--text3)">Más información</a>.</p>
 </footer>
 <script>(function(){const o=new IntersectionObserver(function(e){e.forEach(function(i){if(i.isIntersecting){i.target.classList.add("visible");o.unobserve(i.target)}})},{threshold:.1});document.querySelectorAll(".fade-in").forEach(function(el){o.observe(el)})})();</script>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const btn=document.querySelector('.menu-btn');
+  const links=document.querySelector('.nav-links');
+  const overlay=document.querySelector('.nav-overlay');
+  if(!btn||!links)return;
+  const toggle=()=>{links.classList.toggle('open');if(overlay)overlay.classList.toggle('open');};
+  btn.addEventListener('click',toggle);
+  if(overlay)overlay.addEventListener('click',toggle);
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    links.classList.remove('open');if(overlay)overlay.classList.remove('open');
+  }));
+});
+</script>
+
 </body>
 </html>

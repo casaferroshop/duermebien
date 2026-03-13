@@ -32,7 +32,37 @@ img{max-width:100%;height:auto}a{color:inherit}
 @media(max-width:600px){.nav-links{display:none}.mob-btn{display:flex}.nav.mob-open .nav-links{display:flex;position:fixed;top:58px;left:0;right:0;bottom:0;background:rgba(255,255,255,.98);backdrop-filter:blur(24px);flex-direction:column;align-items:center;justify-content:center;gap:2rem}}
 .pcard{background:var(--surface);border:1px solid var(--rim);border-radius:var(--r2);overflow:hidden;transition:all .3s}.pcard:hover{background:var(--surface2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.06)}
 @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr!important}}@media(max-width:500px){.footer-grid{grid-template-columns:1fr!important}}
-  </style>
+  
+/* ═══ MOBILE MENU FIX ═══ */
+.nav{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid var(--rim)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 1rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-weight:700;font-size:1rem;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:.4rem}
+.nl-sq{width:20px;height:20px;border:2px solid var(--accent);border-radius:4px;display:inline-block}
+.nav-links{display:flex;gap:.3rem;align-items:center}
+.nav-lnk{font-size:.75rem;color:var(--text2);text-decoration:none;padding:.4rem .6rem;border-radius:var(--r);transition:all .15s}
+.nav-lnk:hover{background:var(--deep);color:var(--text)}
+.nav-cta{font-size:.7rem;background:var(--accent);color:#fff!important;padding:.4rem .8rem;border-radius:var(--r);text-decoration:none;font-weight:600;white-space:nowrap}
+.menu-btn{display:none;background:none;border:none;font-size:1.4rem;cursor:pointer;padding:.5rem;color:var(--text)}
+.nav-overlay{display:none}
+
+@media(max-width:768px){
+  .nav-links{
+    display:none;position:fixed;top:56px;left:0;right:0;bottom:0;
+    background:#fff;flex-direction:column;padding:1.5rem;gap:0;
+    overflow-y:auto;z-index:999;
+    border-top:1px solid var(--rim);
+    animation:slideDown .2s ease
+  }
+  .nav-links.open{display:flex}
+  .nav-lnk{font-size:.95rem;padding:.8rem 1rem;border-bottom:1px solid var(--rim);width:100%;border-radius:0}
+  .nav-cta{margin-top:.5rem;text-align:center;padding:.7rem 1rem;font-size:.9rem;border-radius:var(--r)}
+  .menu-btn{display:block}
+  .nav-overlay{position:fixed;top:56px;left:0;right:0;bottom:0;background:rgba(0,0,0,.3);z-index:998}
+  .nav-overlay.open{display:block}
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+</style>
 
   <meta property="og:title" content="Colchones En Walmart México 2026: Precios, Marcas Y Ofertas | Duerme Bien">
   <meta property="og:description" content="Guía de colchones en Walmart México. Marcas disponibles, precios desde $1,499, ofertas online y qué modelos vale la pena comprar.">
@@ -48,18 +78,21 @@ img{max-width:100%;height:auto}a{color:inherit}
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 </head>
 <body>
+<!-- NAV -->
+<div class="nav-overlay"></div>
 <nav class="nav" id="main-nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo"><span class="nl-sq"></span> Duerme Bien</a>
     <div class="nav-links">
-      <a href="/mejores-colchones/" class="nav-lnk">Mejores Colchones</a>
-      <a href="/colchones-matrimoniales/" class="nav-lnk">Matrimoniales</a>
-      <a href="/colchones-king-size/" class="nav-lnk">King Size</a>
-      <a href="/comparativas/" class="nav-lnk">Comparativas</a>
-      <a href="/guia-compra-colchones/" class="nav-lnk">Guía de Compra</a>
-      <a href="/mejores-colchones/" class="nav-cta">Ver Top 10</a>
+      <a href="/mejores-colchones" class="nav-lnk">Mejores Colchones</a>
+      <a href="/colchones-matrimoniales" class="nav-lnk">Matrimoniales</a>
+      <a href="/colchones-king-size" class="nav-lnk">King Size</a>
+      <a href="/luuna-vs-emma" class="nav-lnk">Comparativas</a>
+      <a href="/guia-compra-colchones" class="nav-lnk">Guía de Compra</a>
+      <a href="/marcas-de-colchones" class="nav-lnk">Marcas</a>
+      <a href="/mejores-colchones" class="nav-cta">Ver Top 10</a>
     </div>
-    <button class="mob-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="menu-btn" aria-label="Menú">☰</button>
   </div>
 </nav>
 <script>(function(){const n=document.getElementById("main-nav"),m=n.querySelector(".mob-btn");m.addEventListener("click",function(){n.classList.toggle("mob-open")});window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>50)})})()</script>
@@ -107,10 +140,10 @@ img{max-width:100%;height:auto}a{color:inherit}
 
       
 <h3>Spring Air En Walmart</h3>
-<p><a href="/spring-air-colchones/">Spring Air</a> es la marca premium principal en Walmart con modelos de resortes encapsulados desde $4,490 MXN en tamaño matrimonial. En Walmart generalmente encuentras la línea económica y media de Spring Air, no los modelos premium como Grand Hyatt que están en <a href="/colchones-liverpool/">Liverpool</a>. Los modelos Spring Air en Walmart ofrecen buena relación calidad-precio para quienes buscan la sensación de resortes sin pagar precio de tienda departamental premium. La ventaja de Walmart es que frecuentemente tiene descuentos de 10-20% respecto al precio sugerido del fabricante.</p>
+<p><a href="/spring-air-colchones">Spring Air</a> es la marca premium principal en Walmart con modelos de resortes encapsulados desde $4,490 MXN en tamaño matrimonial. En Walmart generalmente encuentras la línea económica y media de Spring Air, no los modelos premium como Grand Hyatt que están en <a href="/colchones-liverpool">Liverpool</a>. Los modelos Spring Air en Walmart ofrecen buena relación calidad-precio para quienes buscan la sensación de resortes sin pagar precio de tienda departamental premium. La ventaja de Walmart es que frecuentemente tiene descuentos de 10-20% respecto al precio sugerido del fabricante.</p>
 
 <h3>Restonic En Walmart</h3>
-<p><a href="/restonic-colchones/">Restonic</a> tiene presencia amplia en Walmart con modelos desde $3,990 MXN en matrimonial. Los modelos ComfortCare y Marvelous Middle (con zona central reforzada) son los más populares. Walmart generalmente tiene 3-5 modelos Restonic en exhibición dependiendo del tamaño de la tienda. La combinación de resortes Restonic con la disponibilidad inmediata de Walmart hace que esta sea una opción atractiva para quienes necesitan un colchón rápidamente sin esperar envío de marcas online.</p>
+<p><a href="/restonic-colchones">Restonic</a> tiene presencia amplia en Walmart con modelos desde $3,990 MXN en matrimonial. Los modelos ComfortCare y Marvelous Middle (con zona central reforzada) son los más populares. Walmart generalmente tiene 3-5 modelos Restonic en exhibición dependiendo del tamaño de la tienda. La combinación de resortes Restonic con la disponibilidad inmediata de Walmart hace que esta sea una opción atractiva para quienes necesitan un colchón rápidamente sin esperar envío de marcas online.</p>
 
 <h3>Marcas Económicas Y Amazon Marketplace</h3>
 <p>Walmart.com.mx funciona como marketplace donde vendedores terceros ofrecen colchones de marcas variadas desde $1,499 MXN individual. Marcas como Serenity, Dormia y otras menos conocidas compiten en precio pero la calidad varía enormemente. Para colchones de marketplace, revisa: número de reseñas (mínimo 20), calificación promedio (mínimo 4.0/5), y que el vendedor tenga buena reputación. Los colchones de marca desconocida por debajo de $2,000 generalmente usan espuma de baja densidad que se deformará en 2-3 años — la inversión extra hacia los $3,500-4,000 marca la diferencia entre un colchón que dura y uno que termina en la basura prematuramente.</p>
@@ -133,7 +166,7 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>Este es el rango donde Walmart ofrece el mejor valor. Por $4,000-6,000 accedes a Spring Air y Restonic con resortes encapsulados, capas de espuma de confort y garantías de fabricante de 5-10 años. Los modelos en este rango compiten directamente con las marcas online: un Spring Air matrimonial de $4,990 en Walmart es comparable en soporte a un Luuna de $5,990, aunque con diferente tecnología (resortes vs espuma pura). La decisión entre ambos depende de tu preferencia de material y si valoras más probar en tienda (Walmart) o tener 100 noches de prueba en casa (Luuna, Emma).</p>
 
 <h3>Más De $6,000: Considera Otras Opciones</h3>
-<p>Si tu presupuesto supera los $6,000 MXN, Walmart deja de ser la mejor opción para colchones. En ese rango, <a href="/colchones-liverpool/">Liverpool</a> tiene mejor selección de marcas premium (Sealy, Serta, Tempur-Pedic) con asesores especializados y servicio de entrega superior. Las marcas online como <a href="/luuna-colchones/">Luuna</a> y <a href="/emma-colchones/">Emma</a> ofrecen colchones de espuma premium con mejor relación calidad-precio y periodo de prueba generoso. Walmart sobresale en el rango económico y medio, pero para compras premium existen alternativas claramente superiores en experiencia de compra y opciones de producto.</p>
+<p>Si tu presupuesto supera los $6,000 MXN, Walmart deja de ser la mejor opción para colchones. En ese rango, <a href="/colchones-liverpool">Liverpool</a> tiene mejor selección de marcas premium (Sealy, Serta, Tempur-Pedic) con asesores especializados y servicio de entrega superior. Las marcas online como <a href="/luuna-colchones">Luuna</a> y <a href="/emma-colchones">Emma</a> ofrecen colchones de espuma premium con mejor relación calidad-precio y periodo de prueba generoso. Walmart sobresale en el rango económico y medio, pero para compras premium existen alternativas claramente superiores en experiencia de compra y opciones de producto.</p>
 
     </div>
   </div>
@@ -147,10 +180,10 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div class="prose" style="font-family:Inter,sans-serif;font-size:.88rem;line-height:1.75;color:var(--text2)">
       
 <h3>Precio Bajo Garantizado Y Igualación</h3>
-<p>Walmart tiene política de igualación de precios: si encuentras el mismo modelo más barato en otra tienda, Walmart iguala el precio. Esto aplica para modelos exactos de Spring Air, Restonic y otras marcas con código de modelo idéntico. En la práctica, Walmart ya tiene precios competitivos en colchones de marca — generalmente 5-15% más bajos que <a href="/colchones-liverpool/">Liverpool</a> para modelos equivalentes. La combinación de precio bajo base más la garantía de igualación hace que Walmart sea difícil de superar en valor puro para colchones de resortes de marcas tradicionales.</p>
+<p>Walmart tiene política de igualación de precios: si encuentras el mismo modelo más barato en otra tienda, Walmart iguala el precio. Esto aplica para modelos exactos de Spring Air, Restonic y otras marcas con código de modelo idéntico. En la práctica, Walmart ya tiene precios competitivos en colchones de marca — generalmente 5-15% más bajos que <a href="/colchones-liverpool">Liverpool</a> para modelos equivalentes. La combinación de precio bajo base más la garantía de igualación hace que Walmart sea difícil de superar en valor puro para colchones de resortes de marcas tradicionales.</p>
 
 <h3>Disponibilidad Inmediata En Todo México</h3>
-<p>Con más de 2,600 tiendas en México (incluyendo formatos Walmart Supercenter, Sam's Club y Bodega Aurrerá), Walmart tiene la mayor cobertura geográfica de cualquier retailer de colchones en el país. En ciudades pequeñas y medianas donde no hay Liverpool ni <a href="/colchones-coppel/">Coppel</a> grande con sección de colchones, Walmart frecuentemente es la única opción para comprar un colchón de marca reconocida en tienda física. La compra en tienda permite llevarte el colchón el mismo día si tienes transporte adecuado.</p>
+<p>Con más de 2,600 tiendas en México (incluyendo formatos Walmart Supercenter, Sam's Club y Bodega Aurrerá), Walmart tiene la mayor cobertura geográfica de cualquier retailer de colchones en el país. En ciudades pequeñas y medianas donde no hay Liverpool ni <a href="/colchones-coppel">Coppel</a> grande con sección de colchones, Walmart frecuentemente es la única opción para comprar un colchón de marca reconocida en tienda física. La compra en tienda permite llevarte el colchón el mismo día si tienes transporte adecuado.</p>
 
 <h3>Walmart Online: Mayor Variedad Que En Tienda</h3>
 <p>Walmart.com.mx tiene significativamente más opciones de colchones que las tiendas físicas. Online encuentras modelos que no están en exhibición en tienda, incluyendo opciones de colchones en caja similares a Luuna y Emma pero de marcas menos conocidas a precios más bajos. El envío a domicilio para colchones grandes generalmente cuesta $200-500 MXN o es gratuito en compras mayores a $3,000. La desventaja del canal online es que no puedes probar el colchón antes de comprar y la política de devolución para colchones es limitada una vez abierto el empaque.</p>
@@ -167,7 +200,7 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div class="prose" style="font-family:Inter,sans-serif;font-size:.88rem;line-height:1.75;color:var(--text2)">
       
 <h3>¿Cuándo Hay Mejores Ofertas En Walmart?</h3>
-<p>Las mejores temporadas para colchones en Walmart son: <a href="/hot-sale-colchones/">Hot Sale</a> (mayo-junio), Buen Fin (noviembre), y las liquidaciones de enero. Walmart también tiene eventos propios como "Días de Precios Bajos" y "Ofertas Flash" en su sitio web que pueden incluir descuentos de 20-35% en colchones seleccionados. A diferencia de Liverpool donde las ofertas son más predecibles, en Walmart las mejores ofertas pueden aparecer en cualquier momento como liquidaciones de inventario o precio especial en modelos de temporada anterior.</p>
+<p>Las mejores temporadas para colchones en Walmart son: <a href="/hot-sale-colchones">Hot Sale</a> (mayo-junio), Buen Fin (noviembre), y las liquidaciones de enero. Walmart también tiene eventos propios como "Días de Precios Bajos" y "Ofertas Flash" en su sitio web que pueden incluir descuentos de 20-35% en colchones seleccionados. A diferencia de Liverpool donde las ofertas son más predecibles, en Walmart las mejores ofertas pueden aparecer en cualquier momento como liquidaciones de inventario o precio especial en modelos de temporada anterior.</p>
 
 <h3>¿Walmart Tiene Meses Sin Intereses?</h3>
 <p>Sí, Walmart ofrece meses sin intereses con tarjetas bancarias participantes (generalmente 3-12 MSI) y con tarjeta Walmart de Inbursa (hasta 18 MSI en productos seleccionados). Las condiciones de MSI cambian frecuentemente, por lo que recomendamos verificar en tienda o walmart.com.mx las promociones vigentes al momento de tu compra. Para colchones de $5,000+, el financiamiento a 12 MSI es la opción más popular: pagos mensuales de $417 MXN que la mayoría de los presupuestos familiares pueden manejar sin estrés financiero.</p>
@@ -176,16 +209,16 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>Sam's Club (parte del grupo Walmart) frecuentemente tiene colchones a precios 10-20% menores que Walmart regular, pero requiere membresía anual ($500-1,100 MXN). La selección de marcas es diferente: Sam's Club tiende a tener más opciones de colchones en caja y marcas propias con buena relación calidad-precio. Si ya eres socio de Sam's Club, vale la pena comparar precios antes de comprar en Walmart regular. Si no eres socio, el ahorro en un solo colchón puede pagar la membresía anual dependiendo del modelo y la promoción vigente.</p>
 
 <h3>¿Walmart O Luuna Para Colchones?</h3>
-<p>Si buscas el menor precio posible en un colchón funcional, Walmart gana con opciones desde $1,499. Si buscas la mejor relación calidad-precio con periodo de prueba sin riesgo, <a href="/luuna-colchones/">Luuna</a> ($5,990 con 100 noches de prueba) es superior. Si prefieres resortes y probar en tienda, Walmart con Spring Air o Restonic es la opción correcta. La decisión final depende de tu presupuesto y preferencias: Walmart es para compradores que valoran precio y disponibilidad inmediata, Luuna es para compradores que valoran calidad premium y la seguridad de la prueba en casa sin compromiso financiero.</p>
+<p>Si buscas el menor precio posible en un colchón funcional, Walmart gana con opciones desde $1,499. Si buscas la mejor relación calidad-precio con periodo de prueba sin riesgo, <a href="/luuna-colchones">Luuna</a> ($5,990 con 100 noches de prueba) es superior. Si prefieres resortes y probar en tienda, Walmart con Spring Air o Restonic es la opción correcta. La decisión final depende de tu presupuesto y preferencias: Walmart es para compradores que valoran precio y disponibilidad inmediata, Luuna es para compradores que valoran calidad premium y la seguridad de la prueba en casa sin compromiso financiero.</p>
 
 <h3>¿Walmart Tiene Devoluciones De Colchones?</h3>
-<p>Walmart acepta devoluciones de colchones dentro de los primeros 15-30 días (dependiendo de la política vigente) con ticket de compra y empaque original sellado. Una vez que abres el empaque y usas el colchón, la devolución solo aplica por defecto de fábrica verificable. Esta política es más restrictiva que los 100 días de prueba de Luuna y Emma, y comparable a la de <a href="/colchones-coppel/">Coppel</a>. Para compras online en walmart.com.mx, la devolución puede gestionarse en cualquier tienda Walmart física presentando el número de pedido, lo que simplifica significativamente el proceso respecto a devolver por paquetería.</p>
+<p>Walmart acepta devoluciones de colchones dentro de los primeros 15-30 días (dependiendo de la política vigente) con ticket de compra y empaque original sellado. Una vez que abres el empaque y usas el colchón, la devolución solo aplica por defecto de fábrica verificable. Esta política es más restrictiva que los 100 días de prueba de Luuna y Emma, y comparable a la de <a href="/colchones-coppel">Coppel</a>. Para compras online en walmart.com.mx, la devolución puede gestionarse en cualquier tienda Walmart física presentando el número de pedido, lo que simplifica significativamente el proceso respecto a devolver por paquetería.</p>
 
 <h3>¿Walmart Entrega Colchones A Domicilio?</h3>
 <p>Sí, Walmart ofrece envío a domicilio para colchones comprados en tienda y online. En tienda, el costo de envío local generalmente es de $200-400 MXN dependiendo de la distancia. Para compras online, el envío puede ser gratuito en pedidos superiores a $3,000 MXN o con costo reducido para artículos voluminosos. La entrega no incluye instalación ni retiro del colchón anterior — el repartidor deja el colchón en la puerta o planta baja. Si necesitas que lo suban a pisos altos, tendrás que resolver la logística por tu cuenta o negociar directamente con el repartidor, una desventaja respecto a Liverpool que ofrece servicio de entrega e instalación más completo.</p>
 
 <h3>¿Qué Colchón Comprar En Walmart Con $5,000 MXN?</h3>
-<p>Con un presupuesto de $5,000 MXN en Walmart, tu mejor opción es un Spring Air o Restonic de resortes encapsulados en tamaño matrimonial. Busca modelos con al menos 500 resortes individuales (pocket coils), mínimo 22 cm de altura y garantía del fabricante de al menos 5 años. Evita modelos de resortes continuos (bonnell) que son tecnología más antigua con menor independencia de movimiento y durabilidad. Si encuentras un <a href="/restonic-colchones/">Restonic</a> ComfortCare matrimonial cerca de $5,000, es probablemente la mejor inversión en esa tienda para ese presupuesto: resortes encapsulados, espuma viscoelástica superior y 10 años de garantía.</p>
+<p>Con un presupuesto de $5,000 MXN en Walmart, tu mejor opción es un Spring Air o Restonic de resortes encapsulados en tamaño matrimonial. Busca modelos con al menos 500 resortes individuales (pocket coils), mínimo 22 cm de altura y garantía del fabricante de al menos 5 años. Evita modelos de resortes continuos (bonnell) que son tecnología más antigua con menor independencia de movimiento y durabilidad. Si encuentras un <a href="/restonic-colchones">Restonic</a> ComfortCare matrimonial cerca de $5,000, es probablemente la mejor inversión en esa tienda para ese presupuesto: resortes encapsulados, espuma viscoelástica superior y 10 años de garantía.</p>
 
 <h3>¿Los Colchones De Bodega Aurrerá Son Iguales?</h3>
 <p>No exactamente. Bodega Aurrerá (del mismo grupo Walmart) tiene colchones más económicos pero generalmente de gama más baja. Los modelos de marca reconocida como Spring Air y Restonic que encuentras en Bodega Aurrerá suelen ser de líneas exclusivas para este canal con especificaciones menores que los disponibles en Walmart Supercenter. Esto no significa que sean malos colchones, sino que están diseñados para un punto de precio más agresivo con materiales ajustados a ese costo. Si tu presupuesto es menor a $3,000 MXN, Bodega Aurrerá puede tener opciones funcionales, pero verifica la densidad de la espuma y el tipo de resortes antes de decidir.</p>
@@ -205,41 +238,57 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Categorías</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/mejores-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
-        <a href="/colchones-matrimoniales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
-        <a href="/colchones-king-size/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
-        <a href="/colchones-individuales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
+        <a href="/mejores-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
+        <a href="/colchones-matrimoniales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
+        <a href="/colchones-king-size" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
+        <a href="/colchones-individuales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Marcas</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/luuna-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
-        <a href="/emma-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
-        <a href="/nooz-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
-        <a href="/spring-air-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
+        <a href="/luuna-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
+        <a href="/emma-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
+        <a href="/nooz-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
+        <a href="/spring-air-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Recursos</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/guia-compra-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
-        <a href="/comparativas/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
-        <a href="/donde-comprar-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
-        <a href="/colchones-para-dolor-espalda/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
+        <a href="/guia-compra-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
+        <a href="/luuna-vs-emma" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
+        <a href="/donde-comprar" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
+        <a href="/colchon-dolor-espalda" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
       </div>
     </div>
   </div>
   <div style="max-width:1100px;margin:2rem auto 0;padding-top:1.5rem;border-top:1px solid var(--rim);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
     <p style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3)">© 2026 Duerme Bien. Todos los derechos reservados.</p>
     <div style="display:flex;gap:1.5rem">
-      <a href="/aviso-legal/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
-      <a href="/politica-privacidad/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
-      <a href="/divulgacion-afiliados/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
     </div>
   </div>
-  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/divulgacion-afiliados/" style="color:var(--text3)">Más información</a>.</p>
+  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/" style="color:var(--text3)">Más información</a>.</p>
 </footer>
 <script>(function(){const o=new IntersectionObserver(function(e){e.forEach(function(i){if(i.isIntersecting){i.target.classList.add("visible");o.unobserve(i.target)}})},{threshold:.1});document.querySelectorAll(".fade-in").forEach(function(el){o.observe(el)})})();</script>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const btn=document.querySelector('.menu-btn');
+  const links=document.querySelector('.nav-links');
+  const overlay=document.querySelector('.nav-overlay');
+  if(!btn||!links)return;
+  const toggle=()=>{links.classList.toggle('open');if(overlay)overlay.classList.toggle('open');};
+  btn.addEventListener('click',toggle);
+  if(overlay)overlay.addEventListener('click',toggle);
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    links.classList.remove('open');if(overlay)overlay.classList.remove('open');
+  }));
+});
+</script>
+
 </body>
 </html>

@@ -32,7 +32,37 @@ img{max-width:100%;height:auto}a{color:inherit}
 @media(max-width:600px){.nav-links{display:none}.mob-btn{display:flex}.nav.mob-open .nav-links{display:flex;position:fixed;top:58px;left:0;right:0;bottom:0;background:rgba(255,255,255,.98);backdrop-filter:blur(24px);flex-direction:column;align-items:center;justify-content:center;gap:2rem}}
 .pcard{background:var(--surface);border:1px solid var(--rim);border-radius:var(--r2);overflow:hidden;transition:all .3s}.pcard:hover{background:var(--surface2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.06)}
 @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr!important}}@media(max-width:500px){.footer-grid{grid-template-columns:1fr!important}}
-  </style>
+  
+/* ═══ MOBILE MENU FIX ═══ */
+.nav{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid var(--rim)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 1rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-weight:700;font-size:1rem;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:.4rem}
+.nl-sq{width:20px;height:20px;border:2px solid var(--accent);border-radius:4px;display:inline-block}
+.nav-links{display:flex;gap:.3rem;align-items:center}
+.nav-lnk{font-size:.75rem;color:var(--text2);text-decoration:none;padding:.4rem .6rem;border-radius:var(--r);transition:all .15s}
+.nav-lnk:hover{background:var(--deep);color:var(--text)}
+.nav-cta{font-size:.7rem;background:var(--accent);color:#fff!important;padding:.4rem .8rem;border-radius:var(--r);text-decoration:none;font-weight:600;white-space:nowrap}
+.menu-btn{display:none;background:none;border:none;font-size:1.4rem;cursor:pointer;padding:.5rem;color:var(--text)}
+.nav-overlay{display:none}
+
+@media(max-width:768px){
+  .nav-links{
+    display:none;position:fixed;top:56px;left:0;right:0;bottom:0;
+    background:#fff;flex-direction:column;padding:1.5rem;gap:0;
+    overflow-y:auto;z-index:999;
+    border-top:1px solid var(--rim);
+    animation:slideDown .2s ease
+  }
+  .nav-links.open{display:flex}
+  .nav-lnk{font-size:.95rem;padding:.8rem 1rem;border-bottom:1px solid var(--rim);width:100%;border-radius:0}
+  .nav-cta{margin-top:.5rem;text-align:center;padding:.7rem 1rem;font-size:.9rem;border-radius:var(--r)}
+  .menu-btn{display:block}
+  .nav-overlay{position:fixed;top:56px;left:0;right:0;bottom:0;background:rgba(0,0,0,.3);z-index:998}
+  .nav-overlay.open{display:block}
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+</style>
 
   <meta property="og:title" content="Spring Air Colchones: Review Completo y Mejores Modelos 2026 | Duerme Bien">
   <meta property="og:description" content="Review completo de Spring Air México. Modelos, precios, tecnología de resortes, dónde comprar y para quién es la marca más vendida del país.">
@@ -48,18 +78,21 @@ img{max-width:100%;height:auto}a{color:inherit}
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 </head>
 <body>
+<!-- NAV -->
+<div class="nav-overlay"></div>
 <nav class="nav" id="main-nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo"><span class="nl-sq"></span> Duerme Bien</a>
     <div class="nav-links">
-      <a href="/mejores-colchones/" class="nav-lnk">Mejores Colchones</a>
-      <a href="/colchones-matrimoniales/" class="nav-lnk">Matrimoniales</a>
-      <a href="/colchones-king-size/" class="nav-lnk">King Size</a>
-      <a href="/comparativas/" class="nav-lnk">Comparativas</a>
-      <a href="/guia-compra-colchones/" class="nav-lnk">Guía de Compra</a>
-      <a href="/mejores-colchones/" class="nav-cta">Ver Top 10</a>
+      <a href="/mejores-colchones" class="nav-lnk">Mejores Colchones</a>
+      <a href="/colchones-matrimoniales" class="nav-lnk">Matrimoniales</a>
+      <a href="/colchones-king-size" class="nav-lnk">King Size</a>
+      <a href="/luuna-vs-emma" class="nav-lnk">Comparativas</a>
+      <a href="/guia-compra-colchones" class="nav-lnk">Guía de Compra</a>
+      <a href="/marcas-de-colchones" class="nav-lnk">Marcas</a>
+      <a href="/mejores-colchones" class="nav-cta">Ver Top 10</a>
     </div>
-    <button class="mob-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="menu-btn" aria-label="Menú">☰</button>
   </div>
 </nav>
 <script>(function(){const n=document.getElementById("main-nav"),m=n.querySelector(".mob-btn");m.addEventListener("click",function(){n.classList.toggle("mob-open")});window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>50)})})()</script>
@@ -107,7 +140,7 @@ img{max-width:100%;height:auto}a{color:inherit}
 
       
 <h3>Historia Y Posicionamiento</h3>
-<p>Spring Air lleva más de 50 años en el mercado mexicano y es una de las marcas de colchones con mayor distribución en el país. A diferencia de marcas DTC como Luuna o Emma que venden exclusivamente en línea, Spring Air tiene presencia masiva en tiendas departamentales como <a href="/colchones-liverpool/">Liverpool</a>, Sears, <a href="/colchones-coppel/">Coppel</a>, <a href="/colchones-walmart/">Walmart</a> y cientos de mueblerías independientes en todo México. Esta distribución física les da una ventaja enorme: puedes probar el colchón antes de comprarlo.</p>
+<p>Spring Air lleva más de 50 años en el mercado mexicano y es una de las marcas de colchones con mayor distribución en el país. A diferencia de marcas DTC como Luuna o Emma que venden exclusivamente en línea, Spring Air tiene presencia masiva en tiendas departamentales como <a href="/colchones-liverpool">Liverpool</a>, Sears, <a href="/colchones-coppel">Coppel</a>, <a href="/colchones-walmart">Walmart</a> y cientos de mueblerías independientes en todo México. Esta distribución física les da una ventaja enorme: puedes probar el colchón antes de comprarlo.</p>
 
 <h3>Tecnología De Resortes: Su Diferencial</h3>
 <p>Mientras las marcas DTC popularizan la espuma memory foam como estándar, Spring Air mantiene los <strong>resortes encapsulados</strong> como tecnología central. Los resortes encapsulados (pocket coils) ofrecen ventajas específicas: mejor ventilación que la espuma sólida, soporte más reactivo que se adapta al peso sin hundirse y mayor durabilidad a largo plazo para personas de más de 80 kg. Para quienes prefieren una sensación más tradicional de "rebote" al acostarse, Spring Air es la opción natural frente a las marcas de espuma.</p>
@@ -173,7 +206,7 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>Las tiendas departamentales ofrecen los modelos de gama alta (Grand Hyatt, Resort) con hasta <strong>18 meses sin intereses</strong> y servicio de entrega a domicilio con instalación. La ventaja es poder probar el colchón en exhibición y recibir asesoría del personal. La desventaja es que el precio de lista suele ser el más alto de todos los canales de venta, aunque durante ventas nocturnas y eventos especiales los descuentos pueden llegar al 40% del precio original.</p>
 
 <h3>Coppel — Gama Media Con Crédito</h3>
-<p><a href="/colchones-coppel/">Coppel</a> es uno de los mayores distribuidores de Spring Air en México, especialmente de las líneas económica y media. La ventaja de Coppel es su sistema de crédito propio que no requiere tarjeta bancaria, haciéndolo accesible para compradores sin historial crediticio. Los precios son competitivos y frecuentemente tienen promociones de 2x1 en almohadas o bases con la compra del colchón.</p>
+<p><a href="/colchones-coppel">Coppel</a> es uno de los mayores distribuidores de Spring Air en México, especialmente de las líneas económica y media. La ventaja de Coppel es su sistema de crédito propio que no requiere tarjeta bancaria, haciéndolo accesible para compradores sin historial crediticio. Los precios son competitivos y frecuentemente tienen promociones de 2x1 en almohadas o bases con la compra del colchón.</p>
 
 <h3>Amazon Y MercadoLibre — Conveniencia Online</h3>
 <p>Algunos modelos de Spring Air están disponibles en línea con envío a domicilio. Amazon MX tiene selección limitada pero con envío Prime, mientras MercadoLibre tiene distribuidores autorizados con catálogo más amplio. La desventaja principal es que no puedes probar el colchón antes de comprarlo, lo cual es importante dado que Spring Air no ofrece período de prueba tipo 30 noches como las marcas DTC.</p>
@@ -196,13 +229,13 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>Los modelos de resortes encapsulados de gama media y alta duran <strong>8-12 años</strong> con uso diario, que es más que la mayoría de colchones de espuma en el mismo rango de precio. Los modelos de resortes Bonnell (línea económica) duran 6-8 años. La garantía oficial de Spring Air cubre defectos de fabricación pero no el desgaste normal por uso.</p>
 
 <h3>¿Spring Air Es Mejor Que Luuna O Emma?</h3>
-<p>No es mejor ni peor — es <strong>fundamentalmente diferente</strong>. Spring Air usa resortes, Luuna y Emma usan espuma. Si prefieres firmeza con rebote, buena ventilación y soporte para peso alto, Spring Air es mejor opción. Si prefieres la sensación envolvente de memory foam, facilidad de compra online con período de prueba y precio más predecible, Luuna o Emma son mejores. Lee nuestra <a href="/spring-air-vs-restonic/">comparativa Spring Air vs Restonic</a> para entender mejor el mundo de los resortes.</p>
+<p>No es mejor ni peor — es <strong>fundamentalmente diferente</strong>. Spring Air usa resortes, Luuna y Emma usan espuma. Si prefieres firmeza con rebote, buena ventilación y soporte para peso alto, Spring Air es mejor opción. Si prefieres la sensación envolvente de memory foam, facilidad de compra online con período de prueba y precio más predecible, Luuna o Emma son mejores. Lee nuestra <a href="/spring-air-vs-restonic">comparativa Spring Air vs Restonic</a> para entender mejor el mundo de los resortes.</p>
 
 <h3>¿Qué Garantía Tiene Spring Air?</h3>
 <p>Spring Air ofrece garantía de fábrica que varía según el modelo: 5 años en línea económica, 10 años en gama media y hasta 15 años en modelos premium como el Grand Hyatt. La garantía cubre hundimientos mayores a 4 cm y defectos en la estructura de resortes. No cubre manchas, daño por uso inadecuado ni desgaste natural. La garantía se gestiona a través de la tienda donde compraste el colchón.</p>
 
 <h3>¿Spring Air Necesita Base Especial?</h3>
-<p>Los colchones de resortes Spring Air funcionan mejor sobre una <a href="/base-colchon-matrimonial/">base box spring</a> o base de tarimas rígida que brinde soporte uniforme. A diferencia de los colchones de espuma que pueden colocarse sobre cualquier superficie plana, los resortes necesitan una base que no se flexione para mantener su estructura y garantía. No se recomienda usar sobre bases de listones separados más de 5 cm, ya que los resortes pueden deformarse en los espacios entre los listones con el paso del tiempo.</p>
+<p>Los colchones de resortes Spring Air funcionan mejor sobre una <a href="/base-colchon-matrimonial">base box spring</a> o base de tarimas rígida que brinde soporte uniforme. A diferencia de los colchones de espuma que pueden colocarse sobre cualquier superficie plana, los resortes necesitan una base que no se flexione para mantener su estructura y garantía. No se recomienda usar sobre bases de listones separados más de 5 cm, ya que los resortes pueden deformarse en los espacios entre los listones con el paso del tiempo.</p>
 
 <h3>¿Cuál Es El Mejor Spring Air Para Parejas?</h3>
 <p>Para parejas, los modelos con resortes encapsulados individuales (Resort Collection o Grand Hyatt) son la mejor opción porque cada resorte se comprime independientemente, reduciendo la transferencia de movimiento. Los modelos económicos con resortes Bonnell interconectados transfieren más vibración entre los durmientes, lo que puede ser molesto cuando uno se mueve o se levanta durante la noche. Si duermes en pareja y eliges Spring Air, invierte en el nivel Resort como mínimo para obtener independencia de movimiento adecuada.</p>
@@ -225,41 +258,57 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Categorías</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/mejores-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
-        <a href="/colchones-matrimoniales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
-        <a href="/colchones-king-size/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
-        <a href="/colchones-individuales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
+        <a href="/mejores-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
+        <a href="/colchones-matrimoniales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
+        <a href="/colchones-king-size" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
+        <a href="/colchones-individuales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Marcas</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/luuna-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
-        <a href="/emma-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
-        <a href="/nooz-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
-        <a href="/spring-air-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
+        <a href="/luuna-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
+        <a href="/emma-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
+        <a href="/nooz-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
+        <a href="/spring-air-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Recursos</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/guia-compra-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
-        <a href="/comparativas/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
-        <a href="/donde-comprar-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
-        <a href="/colchones-para-dolor-espalda/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
+        <a href="/guia-compra-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
+        <a href="/luuna-vs-emma" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
+        <a href="/donde-comprar" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
+        <a href="/colchon-dolor-espalda" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
       </div>
     </div>
   </div>
   <div style="max-width:1100px;margin:2rem auto 0;padding-top:1.5rem;border-top:1px solid var(--rim);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
     <p style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3)">© 2026 Duerme Bien. Todos los derechos reservados.</p>
     <div style="display:flex;gap:1.5rem">
-      <a href="/aviso-legal/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
-      <a href="/politica-privacidad/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
-      <a href="/divulgacion-afiliados/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
     </div>
   </div>
-  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/divulgacion-afiliados/" style="color:var(--text3)">Más información</a>.</p>
+  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/" style="color:var(--text3)">Más información</a>.</p>
 </footer>
 <script>(function(){const o=new IntersectionObserver(function(e){e.forEach(function(i){if(i.isIntersecting){i.target.classList.add("visible");o.unobserve(i.target)}})},{threshold:.1});document.querySelectorAll(".fade-in").forEach(function(el){o.observe(el)})})();</script>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const btn=document.querySelector('.menu-btn');
+  const links=document.querySelector('.nav-links');
+  const overlay=document.querySelector('.nav-overlay');
+  if(!btn||!links)return;
+  const toggle=()=>{links.classList.toggle('open');if(overlay)overlay.classList.toggle('open');};
+  btn.addEventListener('click',toggle);
+  if(overlay)overlay.addEventListener('click',toggle);
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    links.classList.remove('open');if(overlay)overlay.classList.remove('open');
+  }));
+});
+</script>
+
 </body>
 </html>

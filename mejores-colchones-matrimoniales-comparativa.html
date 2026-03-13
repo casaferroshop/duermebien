@@ -32,7 +32,37 @@ img{max-width:100%;height:auto}a{color:inherit}
 @media(max-width:600px){.nav-links{display:none}.mob-btn{display:flex}.nav.mob-open .nav-links{display:flex;position:fixed;top:58px;left:0;right:0;bottom:0;background:rgba(255,255,255,.98);backdrop-filter:blur(24px);flex-direction:column;align-items:center;justify-content:center;gap:2rem}}
 .pcard{background:var(--surface);border:1px solid var(--rim);border-radius:var(--r2);overflow:hidden;transition:all .3s}.pcard:hover{background:var(--surface2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.06)}
 @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr!important}}@media(max-width:500px){.footer-grid{grid-template-columns:1fr!important}}
-  </style>
+  
+/* ═══ MOBILE MENU FIX ═══ */
+.nav{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid var(--rim)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 1rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-weight:700;font-size:1rem;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:.4rem}
+.nl-sq{width:20px;height:20px;border:2px solid var(--accent);border-radius:4px;display:inline-block}
+.nav-links{display:flex;gap:.3rem;align-items:center}
+.nav-lnk{font-size:.75rem;color:var(--text2);text-decoration:none;padding:.4rem .6rem;border-radius:var(--r);transition:all .15s}
+.nav-lnk:hover{background:var(--deep);color:var(--text)}
+.nav-cta{font-size:.7rem;background:var(--accent);color:#fff!important;padding:.4rem .8rem;border-radius:var(--r);text-decoration:none;font-weight:600;white-space:nowrap}
+.menu-btn{display:none;background:none;border:none;font-size:1.4rem;cursor:pointer;padding:.5rem;color:var(--text)}
+.nav-overlay{display:none}
+
+@media(max-width:768px){
+  .nav-links{
+    display:none;position:fixed;top:56px;left:0;right:0;bottom:0;
+    background:#fff;flex-direction:column;padding:1.5rem;gap:0;
+    overflow-y:auto;z-index:999;
+    border-top:1px solid var(--rim);
+    animation:slideDown .2s ease
+  }
+  .nav-links.open{display:flex}
+  .nav-lnk{font-size:.95rem;padding:.8rem 1rem;border-bottom:1px solid var(--rim);width:100%;border-radius:0}
+  .nav-cta{margin-top:.5rem;text-align:center;padding:.7rem 1rem;font-size:.9rem;border-radius:var(--r)}
+  .menu-btn{display:block}
+  .nav-overlay{position:fixed;top:56px;left:0;right:0;bottom:0;background:rgba(0,0,0,.3);z-index:998}
+  .nav-overlay.open{display:block}
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+</style>
 
   <meta property="og:title" content="Los 8 Mejores Colchones Matrimoniales: Comparativa Precios 2026 | Duerme Bien">
   <meta property="og:description" content="Comparativa lado a lado de los 8 mejores colchones matrimoniales en México. Precios reales, firmeza, materiales y dónde comprar cada uno.">
@@ -48,18 +78,21 @@ img{max-width:100%;height:auto}a{color:inherit}
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 </head>
 <body>
+<!-- NAV -->
+<div class="nav-overlay"></div>
 <nav class="nav" id="main-nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo"><span class="nl-sq"></span> Duerme Bien</a>
     <div class="nav-links">
-      <a href="/mejores-colchones/" class="nav-lnk">Mejores Colchones</a>
-      <a href="/colchones-matrimoniales/" class="nav-lnk">Matrimoniales</a>
-      <a href="/colchones-king-size/" class="nav-lnk">King Size</a>
-      <a href="/comparativas/" class="nav-lnk">Comparativas</a>
-      <a href="/guia-compra-colchones/" class="nav-lnk">Guía de Compra</a>
-      <a href="/mejores-colchones/" class="nav-cta">Ver Top 10</a>
+      <a href="/mejores-colchones" class="nav-lnk">Mejores Colchones</a>
+      <a href="/colchones-matrimoniales" class="nav-lnk">Matrimoniales</a>
+      <a href="/colchones-king-size" class="nav-lnk">King Size</a>
+      <a href="/luuna-vs-emma" class="nav-lnk">Comparativas</a>
+      <a href="/guia-compra-colchones" class="nav-lnk">Guía de Compra</a>
+      <a href="/marcas-de-colchones" class="nav-lnk">Marcas</a>
+      <a href="/mejores-colchones" class="nav-cta">Ver Top 10</a>
     </div>
-    <button class="mob-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="menu-btn" aria-label="Menú">☰</button>
   </div>
 </nav>
 <script>(function(){const n=document.getElementById("main-nav"),m=n.querySelector(".mob-btn");m.addEventListener("click",function(){n.classList.toggle("mob-open")});window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>50)})})()</script>
@@ -109,7 +142,7 @@ img{max-width:100%;height:auto}a{color:inherit}
       
 <p>Para esta comparativa analizamos los <strong>8 colchones matrimoniales más vendidos</strong> en México durante el primer trimestre de 2026. Cada modelo fue evaluado en 6 criterios: firmeza medida en escala 1-10, calidad de materiales (densidad de espuma, tipo de resortes), precio real de venta (no precio de lista inflado), disponibilidad de compra, garantía y política de devolución, y reseñas de compradores verificados.</p>
 <p>Los precios que listamos son precios reales de venta, no los precios de lista que las marcas inflan artificialmente para mostrar "descuentos" del 60%. El precio que ves aquí es lo que realmente pagarás al momento de la compra en los canales que indicamos. Todos verificados en marzo 2026.</p>
-<p>No incluimos colchones de marcas sin presencia online verificable ni modelos descontinuados. Cada colchón aquí puede comprarse hoy mismo con envío a cualquier parte de México. Para la guía completa por presupuesto, consulta nuestra <a href="/colchones-matrimoniales/">guía de colchones matrimoniales</a>.</p>
+<p>No incluimos colchones de marcas sin presencia online verificable ni modelos descontinuados. Cada colchón aquí puede comprarse hoy mismo con envío a cualquier parte de México. Para la guía completa por presupuesto, consulta nuestra <a href="/colchones-matrimoniales">guía de colchones matrimoniales</a>.</p>
 
     </div>
   </div>
@@ -124,12 +157,12 @@ img{max-width:100%;height:auto}a{color:inherit}
       
 <h3>1. Nooz Essential — $2,919 MXN (Mejor Precio)</h3>
 <p>El Nooz Essential en tamaño matrimonial es la opción más accesible de una marca reconocida. A <strong>$2,919 MXN</strong> ofrece espuma de alta densidad que mantiene su forma durante al menos 5 años de uso regular. Es la marca asociada con Bodega Aurrera (Walmart), lo que le da un respaldo corporativo importante. Firmeza de 6/10, ideal para durmientes de lado y boca arriba con peso hasta 80 kg.</p>
-<p>Limitaciones: No tiene periodo de prueba extendido como Luuna o Emma, y la firmeza puede resultar insuficiente para personas de más de 90 kg. Pero si tu presupuesto está por debajo de $3,000, no encontrarás nada mejor en el mercado mexicano. Envío gratis a todo México desde <a href="/nooz-colchones/">nooz.com.mx</a> y Bodega Aurrera en línea.</p>
+<p>Limitaciones: No tiene periodo de prueba extendido como Luuna o Emma, y la firmeza puede resultar insuficiente para personas de más de 90 kg. Pero si tu presupuesto está por debajo de $3,000, no encontrarás nada mejor en el mercado mexicano. Envío gratis a todo México desde <a href="/nooz-colchones">nooz.com.mx</a> y Bodega Aurrera en línea.</p>
 
 <h3>2. Luuna Original — $6,099 MXN (Mejor Balance)</h3>
 <p>El Luuna Original matrimonial a <strong>$6,099 MXN</strong> es el colchón DTC más probado de México. Con tecnología AirCell que crea microcanales de ventilación en la espuma, ofrece adaptabilidad de memory foam sin la retención excesiva de calor. Firmeza de 6/10 que funciona para el 65% de los durmientes.</p>
       <div class="aff-cta" style="display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.5rem;padding:.8rem 1rem;background:rgba(255,255,255,.04);border:1px solid var(--rim);border-radius:12px"><a href="https://www.mercadolibre.com.mx/colchon-matrimonial-luuna-original-firme-en-caja-coolingtech/up/MLMU1487168702" target="_blank" rel="nofollow sponsored noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:Inter,sans-serif;font-size:.78rem;font-weight:600;color:#fff;background:#3483FA;padding:.5rem 1.2rem;border-radius:8px;text-decoration:none;letter-spacing:.02em;transition:all .2s">Ver en MercadoLibre <span style="font-size:.7rem">↗</span></a><a href="https://luuna.mx/comprar/colchon-luuna-original" target="_blank" rel="nofollow sponsored noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:Inter,sans-serif;font-size:.78rem;font-weight:600;color:#fff;background:#1a1a2e;padding:.5rem 1.2rem;border-radius:8px;text-decoration:none;letter-spacing:.02em;transition:all .2s">Ver en Luuna.mx <span style="font-size:.7rem">↗</span></a></div>
-<p>Su principal ventaja es el <strong>periodo de prueba de 100 noches</strong>: duermes en él durante más de 3 meses y si no te convence, te lo recogen gratis y te devuelven el 100%. Es la compra más segura del mercado porque literalmente no hay riesgo. Garantía de 10 años. Disponible en <a href="/luuna-colchones/">luuna.mx</a> y Amazon MX.</p>
+<p>Su principal ventaja es el <strong>periodo de prueba de 100 noches</strong>: duermes en él durante más de 3 meses y si no te convence, te lo recogen gratis y te devuelven el 100%. Es la compra más segura del mercado porque literalmente no hay riesgo. Garantía de 10 años. Disponible en <a href="/luuna-colchones">luuna.mx</a> y Amazon MX.</p>
 
 <h3>3. COLORDREAMS Pro Hybrid — $5,599 MXN (Mejor Calidad-Precio)</h3>
 <p>El COLORDREAMS Pro Hybrid matrimonial a <strong>$5,599 MXN</strong> ofrece tecnología híbrida (pocket coil + Memory Foam + Eurotop) a precio de colchón de espuma básico. Sus resortes encapsulados proporcionan soporte firme en la base mientras el Memory Foam superior se adapta a hombros y cadera.</p>
@@ -148,19 +181,19 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div class="prose" style="font-family:Inter,sans-serif;font-size:.88rem;line-height:1.75;color:var(--text2)">
       
 <h3>4. Spring Air Dreams Therapy — $3,349 MXN</h3>
-<p>La alternativa con <strong>respaldo Profeco</strong> al mejor precio. Firmeza de 7/10 enfocada en soporte ortopédico. Ideal para dolor de espalda y durmientes boca arriba. Disponible en Costco y Amazon MX. Si priorizas certificación institucional sobre diseño moderno, esta es tu opción. <a href="/spring-air-colchones/">Review completo de Spring Air</a>.</p>
+<p>La alternativa con <strong>respaldo Profeco</strong> al mejor precio. Firmeza de 7/10 enfocada en soporte ortopédico. Ideal para dolor de espalda y durmientes boca arriba. Disponible en Costco y Amazon MX. Si priorizas certificación institucional sobre diseño moderno, esta es tu opción. <a href="/spring-air-colchones">Review completo de Spring Air</a>.</p>
 
 <h3>5. Emma Hudson Plus — $5,114 MXN</h3>
-<p>La puerta de entrada al ecosistema Emma a precio competitivo. Espuma de alta densidad con firmeza 6/10. Incluye envío gratis y periodo de prueba generoso. Disponible en <a href="/emma-colchones/">emma.mx</a> y Liverpool con MSI hasta 18 meses. No tiene la tecnología híbrida del Premium, pero mantiene los estándares de calidad Emma.</p>
+<p>La puerta de entrada al ecosistema Emma a precio competitivo. Espuma de alta densidad con firmeza 6/10. Incluye envío gratis y periodo de prueba generoso. Disponible en <a href="/emma-colchones">emma.mx</a> y Liverpool con MSI hasta 18 meses. No tiene la tecnología híbrida del Premium, pero mantiene los estándares de calidad Emma.</p>
 
 <h3>6. Nooz Prime — $3,095 MXN</h3>
 <p>Un escalón arriba del Essential con materiales de mayor densidad. A <strong>$3,095 MXN en matrimonial</strong>, ofrece mejor soporte a largo plazo y firmeza más consistente. La diferencia de $176 sobre el Essential se nota en durabilidad: esperamos 6-7 años vs 5 del Essential. Mismo canal de compra: Bodega Aurrera y nooz.com.mx.</p>
 
 <h3>7. Sealy Siena — $4,799 MXN</h3>
-<p>Resortes encapsulados Posturepedic con tradición americana. Firmeza de 7/10, ideal para quienes prefieren la sensación clásica de resortes sobre espuma. Disponible en Costco (mejor precio) y Amazon MX. Si has dormido toda tu vida en colchones de resortes y quieres mantener esa sensación con calidad superior, el Siena es tu opción. <a href="/sealy-colchones/">Review de Sealy</a>.</p>
+<p>Resortes encapsulados Posturepedic con tradición americana. Firmeza de 7/10, ideal para quienes prefieren la sensación clásica de resortes sobre espuma. Disponible en Costco (mejor precio) y Amazon MX. Si has dormido toda tu vida en colchones de resortes y quieres mantener esa sensación con calidad superior, el Siena es tu opción. <a href="/sealy-colchones">Review de Sealy</a>.</p>
 
 <h3>8. Emma Hybrid Deluxe Cooling — $4,619 MXN</h3>
-<p>Diseñado para <strong>climas cálidos mexicanos</strong>. Su tecnología de enfriamiento dispersa el calor 30% más rápido que espuma convencional. A $4,619 en matrimonial es la opción más accesible con tecnología cooling activa. Si vives en MTY, GDL, Mérida o Cancún, este colchón fue literalmente diseñado para ti. <a href="/emma-colchones/">Ver gama Emma completa</a>.</p>
+<p>Diseñado para <strong>climas cálidos mexicanos</strong>. Su tecnología de enfriamiento dispersa el calor 30% más rápido que espuma convencional. A $4,619 en matrimonial es la opción más accesible con tecnología cooling activa. Si vives en MTY, GDL, Mérida o Cancún, este colchón fue literalmente diseñado para ti. <a href="/emma-colchones">Ver gama Emma completa</a>.</p>
       <div class="aff-cta" style="display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.5rem;padding:.8rem 1rem;background:rgba(255,255,255,.04);border:1px solid var(--rim);border-radius:12px"><a href="https://www.mercadolibre.com.mx/colchon-de-resortesmemory-foam-emma-premium-hybrid-matrimonial/p/MLM19361500" target="_blank" rel="nofollow sponsored noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:Inter,sans-serif;font-size:.78rem;font-weight:600;color:#fff;background:#3483FA;padding:.5rem 1.2rem;border-radius:8px;text-decoration:none;letter-spacing:.02em;transition:all .2s">Ver en MercadoLibre <span style="font-size:.7rem">↗</span></a><a href="https://www.emma-colchon.com.mx/product/emma-hybrid-premium/" target="_blank" rel="nofollow sponsored noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:Inter,sans-serif;font-size:.78rem;font-weight:600;color:#fff;background:#1a1a2e;padding:.5rem 1.2rem;border-radius:8px;text-decoration:none;letter-spacing:.02em;transition:all .2s">Ver en Emma.mx <span style="font-size:.7rem">↗</span></a></div>
 
     </div>
@@ -209,9 +242,9 @@ img{max-width:100%;height:auto}a{color:inherit}
       
 <p>Ya conoces los 8 mejores colchones matrimoniales del mercado. Tu siguiente paso depende de dónde estés en el proceso de compra:</p>
 <p><strong>Si ya decidiste el modelo:</strong> Visita la página de review específica para obtener el enlace de compra con el mejor precio disponible. Cada review incluye enlaces verificados a los canales oficiales.</p>
-<p><strong>Si aún dudas entre 2-3 opciones:</strong> Consulta nuestras <a href="/comparativas/">comparativas directas</a> (ej: <a href="/luuna-vs-emma/">Luuna vs Emma</a>) que analizan las diferencias cara a cara con recomendaciones para cada perfil de durmiente.</p>
-<p><strong>Si necesitas una talla diferente:</strong> Tenemos guías específicas para <a href="/colchones-king-size/">King Size</a> y <a href="/colchones-individuales/">Individuales</a> con los mismos modelos pero precios y recomendaciones ajustados al tamaño.</p>
-<p><strong>Si el presupuesto es tu principal preocupación:</strong> Lee nuestra <a href="/colchones-matrimoniales/">guía por presupuesto</a> que organiza exactamente estas mismas opciones en tres rangos: económico (<$5K), punto óptimo ($5K-$12K) y premium (>$12K).</p>
+<p><strong>Si aún dudas entre 2-3 opciones:</strong> Consulta nuestras <a href="/luuna-vs-emma">comparativas directas</a> (ej: <a href="/luuna-vs-emma">Luuna vs Emma</a>) que analizan las diferencias cara a cara con recomendaciones para cada perfil de durmiente.</p>
+<p><strong>Si necesitas una talla diferente:</strong> Tenemos guías específicas para <a href="/colchones-king-size">King Size</a> y <a href="/colchones-individuales">Individuales</a> con los mismos modelos pero precios y recomendaciones ajustados al tamaño.</p>
+<p><strong>Si el presupuesto es tu principal preocupación:</strong> Lee nuestra <a href="/colchones-matrimoniales">guía por presupuesto</a> que organiza exactamente estas mismas opciones en tres rangos: económico (<$5K), punto óptimo ($5K-$12K) y premium (>$12K).</p>
 
     </div>
   </div>
@@ -255,7 +288,7 @@ img{max-width:100%;height:auto}a{color:inherit}
       </details>
       <details style="background:var(--surface);border:1px solid var(--rim);border-radius:var(--r2);overflow:hidden">
         <summary style="padding:1rem 1.2rem;font-family:Inter,sans-serif;font-size:.88rem;font-weight:600;color:var(--text);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center">¿Cuánto mide un colchón matrimonial estándar?<span style="font-size:1.2rem;color:var(--text3)">+</span></summary>
-        <div style="padding:0 1.2rem 1rem;font-size:.85rem;color:var(--text2);line-height:1.7">El colchón matrimonial estándar en México mide 135 x 190 cm. Algunas marcas importadas usan 140 x 190 cm o 137 x 190 cm. Verifica siempre las medidas exactas antes de comprar para asegurar compatibilidad con tu base. Para una guía completa de medidas consulta nuestra página de <a href="/medidas-colchones/" style="color:var(--cyan)">medidas de colchones</a>.</div>
+        <div style="padding:0 1.2rem 1rem;font-size:.85rem;color:var(--text2);line-height:1.7">El colchón matrimonial estándar en México mide 135 x 190 cm. Algunas marcas importadas usan 140 x 190 cm o 137 x 190 cm. Verifica siempre las medidas exactas antes de comprar para asegurar compatibilidad con tu base. Para una guía completa de medidas consulta nuestra página de <a href="/medidas-de-colchones" style="color:var(--cyan)">medidas de colchones</a>.</div>
       </details>
       <details style="background:var(--surface);border:1px solid var(--rim);border-radius:var(--r2);overflow:hidden">
         <summary style="padding:1rem 1.2rem;font-family:Inter,sans-serif;font-size:.88rem;font-weight:600;color:var(--text);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center">¿Colchón de espuma o de resortes para matrimonial?<span style="font-size:1.2rem;color:var(--text3)">+</span></summary>
@@ -276,41 +309,57 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Categorías</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/mejores-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
-        <a href="/colchones-matrimoniales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
-        <a href="/colchones-king-size/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
-        <a href="/colchones-individuales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
+        <a href="/mejores-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
+        <a href="/colchones-matrimoniales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
+        <a href="/colchones-king-size" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
+        <a href="/colchones-individuales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Marcas</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/luuna-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
-        <a href="/emma-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
-        <a href="/nooz-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
-        <a href="/spring-air-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
+        <a href="/luuna-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
+        <a href="/emma-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
+        <a href="/nooz-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
+        <a href="/spring-air-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Recursos</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/guia-compra-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
-        <a href="/comparativas/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
-        <a href="/donde-comprar-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
-        <a href="/colchones-para-dolor-espalda/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
+        <a href="/guia-compra-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
+        <a href="/luuna-vs-emma" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
+        <a href="/donde-comprar" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
+        <a href="/colchon-dolor-espalda" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
       </div>
     </div>
   </div>
   <div style="max-width:1100px;margin:2rem auto 0;padding-top:1.5rem;border-top:1px solid var(--rim);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
     <p style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3)">© 2026 Duerme Bien. Todos los derechos reservados.</p>
     <div style="display:flex;gap:1.5rem">
-      <a href="/aviso-legal/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
-      <a href="/politica-privacidad/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
-      <a href="/divulgacion-afiliados/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
     </div>
   </div>
-  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/divulgacion-afiliados/" style="color:var(--text3)">Más información</a>.</p>
+  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/" style="color:var(--text3)">Más información</a>.</p>
 </footer>
 <script>(function(){const o=new IntersectionObserver(function(e){e.forEach(function(i){if(i.isIntersecting){i.target.classList.add("visible");o.unobserve(i.target)}})},{threshold:.1});document.querySelectorAll(".fade-in").forEach(function(el){o.observe(el)})})();</script>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const btn=document.querySelector('.menu-btn');
+  const links=document.querySelector('.nav-links');
+  const overlay=document.querySelector('.nav-overlay');
+  if(!btn||!links)return;
+  const toggle=()=>{links.classList.toggle('open');if(overlay)overlay.classList.toggle('open');};
+  btn.addEventListener('click',toggle);
+  if(overlay)overlay.addEventListener('click',toggle);
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    links.classList.remove('open');if(overlay)overlay.classList.remove('open');
+  }));
+});
+</script>
+
 </body>
 </html>

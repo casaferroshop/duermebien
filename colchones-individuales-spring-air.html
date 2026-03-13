@@ -32,7 +32,37 @@ img{max-width:100%;height:auto}a{color:inherit}
 @media(max-width:600px){.nav-links{display:none}.mob-btn{display:flex}.nav.mob-open .nav-links{display:flex;position:fixed;top:58px;left:0;right:0;bottom:0;background:rgba(255,255,255,.98);backdrop-filter:blur(24px);flex-direction:column;align-items:center;justify-content:center;gap:2rem}}
 .pcard{background:var(--surface);border:1px solid var(--rim);border-radius:var(--r2);overflow:hidden;transition:all .3s}.pcard:hover{background:var(--surface2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.06)}
 @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr!important}}@media(max-width:500px){.footer-grid{grid-template-columns:1fr!important}}
-  </style>
+  
+/* ═══ MOBILE MENU FIX ═══ */
+.nav{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid var(--rim)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 1rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-weight:700;font-size:1rem;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:.4rem}
+.nl-sq{width:20px;height:20px;border:2px solid var(--accent);border-radius:4px;display:inline-block}
+.nav-links{display:flex;gap:.3rem;align-items:center}
+.nav-lnk{font-size:.75rem;color:var(--text2);text-decoration:none;padding:.4rem .6rem;border-radius:var(--r);transition:all .15s}
+.nav-lnk:hover{background:var(--deep);color:var(--text)}
+.nav-cta{font-size:.7rem;background:var(--accent);color:#fff!important;padding:.4rem .8rem;border-radius:var(--r);text-decoration:none;font-weight:600;white-space:nowrap}
+.menu-btn{display:none;background:none;border:none;font-size:1.4rem;cursor:pointer;padding:.5rem;color:var(--text)}
+.nav-overlay{display:none}
+
+@media(max-width:768px){
+  .nav-links{
+    display:none;position:fixed;top:56px;left:0;right:0;bottom:0;
+    background:#fff;flex-direction:column;padding:1.5rem;gap:0;
+    overflow-y:auto;z-index:999;
+    border-top:1px solid var(--rim);
+    animation:slideDown .2s ease
+  }
+  .nav-links.open{display:flex}
+  .nav-lnk{font-size:.95rem;padding:.8rem 1rem;border-bottom:1px solid var(--rim);width:100%;border-radius:0}
+  .nav-cta{margin-top:.5rem;text-align:center;padding:.7rem 1rem;font-size:.9rem;border-radius:var(--r)}
+  .menu-btn{display:block}
+  .nav-overlay{position:fixed;top:56px;left:0;right:0;bottom:0;background:rgba(0,0,0,.3);z-index:998}
+  .nav-overlay.open{display:block}
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+</style>
 
   <meta property="og:title" content="Spring Air Individual Vs Luuna Vs Emma: Comparativa Colchones 2026 | Duerme Bien">
   <meta property="og:description" content="Comparativa detallada de colchones individuales: Spring Air vs Luuna vs Emma. Precios, materiales, firmeza y cuál conviene más en México.">
@@ -48,18 +78,21 @@ img{max-width:100%;height:auto}a{color:inherit}
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 </head>
 <body>
+<!-- NAV -->
+<div class="nav-overlay"></div>
 <nav class="nav" id="main-nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo"><span class="nl-sq"></span> Duerme Bien</a>
     <div class="nav-links">
-      <a href="/mejores-colchones/" class="nav-lnk">Mejores Colchones</a>
-      <a href="/colchones-matrimoniales/" class="nav-lnk">Matrimoniales</a>
-      <a href="/colchones-king-size/" class="nav-lnk">King Size</a>
-      <a href="/comparativas/" class="nav-lnk">Comparativas</a>
-      <a href="/guia-compra-colchones/" class="nav-lnk">Guía de Compra</a>
-      <a href="/mejores-colchones/" class="nav-cta">Ver Top 10</a>
+      <a href="/mejores-colchones" class="nav-lnk">Mejores Colchones</a>
+      <a href="/colchones-matrimoniales" class="nav-lnk">Matrimoniales</a>
+      <a href="/colchones-king-size" class="nav-lnk">King Size</a>
+      <a href="/luuna-vs-emma" class="nav-lnk">Comparativas</a>
+      <a href="/guia-compra-colchones" class="nav-lnk">Guía de Compra</a>
+      <a href="/marcas-de-colchones" class="nav-lnk">Marcas</a>
+      <a href="/mejores-colchones" class="nav-cta">Ver Top 10</a>
     </div>
-    <button class="mob-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="menu-btn" aria-label="Menú">☰</button>
   </div>
 </nav>
 <script>(function(){const n=document.getElementById("main-nav"),m=n.querySelector(".mob-btn");m.addEventListener("click",function(){n.classList.toggle("mob-open")});window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>50)})})()</script>
@@ -107,7 +140,7 @@ img{max-width:100%;height:auto}a{color:inherit}
 
       
 <h3>Tabla De Comparación</h3>
-<p>Los tres colchones más populares en tamaño individual en México son el Spring Air (resortes encapsulados), <a href="/luuna-colchones/">Luuna</a> Original (espuma multicapa) y <a href="/emma-colchones/">Emma</a> Original (espuma con Airgocell). El Spring Air individual arranca desde <strong>$3,990 MXN</strong> en tiendas departamentales, Luuna cuesta <strong>$5,990 MXN</strong> directo de fábrica, y Emma tiene precio lista de <strong>$7,499 MXN</strong> (frecuentemente en oferta por $5,999). La diferencia fundamental no es solo de precio sino de tecnología: Spring Air usa resortes para soporte y ventilación, mientras Luuna y Emma usan capas de espumas especializadas para adaptabilidad y reducción de puntos de presión.</p>
+<p>Los tres colchones más populares en tamaño individual en México son el Spring Air (resortes encapsulados), <a href="/luuna-colchones">Luuna</a> Original (espuma multicapa) y <a href="/emma-colchones">Emma</a> Original (espuma con Airgocell). El Spring Air individual arranca desde <strong>$3,990 MXN</strong> en tiendas departamentales, Luuna cuesta <strong>$5,990 MXN</strong> directo de fábrica, y Emma tiene precio lista de <strong>$7,499 MXN</strong> (frecuentemente en oferta por $5,999). La diferencia fundamental no es solo de precio sino de tecnología: Spring Air usa resortes para soporte y ventilación, mientras Luuna y Emma usan capas de espumas especializadas para adaptabilidad y reducción de puntos de presión.</p>
 
 <h3>¿Cuál Gana En Cada Categoría?</h3>
 <p><strong>Mejor precio:</strong> Spring Air individual desde $3,990. <strong>Mejor relación calidad-precio:</strong> Luuna Original $5,990. <strong>Mejor para durmientes de lado:</strong> Emma por su mayor adaptabilidad. <strong>Mejor ventilación:</strong> Spring Air resortes por flujo natural de aire. <strong>Mejor garantía:</strong> Empate — las tres marcas ofrecen 10 años. <strong>Mejor prueba sin riesgo:</strong> Luuna y Emma (100 noches con devolución gratuita); Spring Air no ofrece periodo de prueba en tiendas. <strong>Mejor para personas que duermen caliente:</strong> Spring Air resortes, seguido de Emma Airgocell.</p>
@@ -125,10 +158,10 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div class="prose" style="font-family:Inter,sans-serif;font-size:.88rem;line-height:1.75;color:var(--text2)">
       
 <h3>Spring Air: Sistema De Resortes Encapsulados</h3>
-<p>Los colchones <a href="/spring-air-colchones/">Spring Air</a> individuales usan resortes embolsados (pocket coils) como núcleo principal. Cada resorte está envuelto en tela individual y responde de forma independiente al peso del cuerpo. Esto proporciona soporte puntual: las zonas de mayor presión (caderas, hombros) se hunden más que las zonas ligeras. La ventaja de los resortes es la ventilación natural — el aire circula libremente entre los resortes, manteniendo el colchón fresco sin necesidad de espumas con gel o canales especiales. La desventaja es que los resortes pueden transmitir más movimiento y eventualmente producir ruido después de años de uso.</p>
+<p>Los colchones <a href="/spring-air-colchones">Spring Air</a> individuales usan resortes embolsados (pocket coils) como núcleo principal. Cada resorte está envuelto en tela individual y responde de forma independiente al peso del cuerpo. Esto proporciona soporte puntual: las zonas de mayor presión (caderas, hombros) se hunden más que las zonas ligeras. La ventaja de los resortes es la ventilación natural — el aire circula libremente entre los resortes, manteniendo el colchón fresco sin necesidad de espumas con gel o canales especiales. La desventaja es que los resortes pueden transmitir más movimiento y eventualmente producir ruido después de años de uso.</p>
 
 <h3>Luuna: Tres Capas De Espuma Especializada</h3>
-<p>Luuna Original usa tres capas de espuma: una capa superior de memory foam que se adapta a la forma del cuerpo, una capa intermedia de espuma de transición que evita la sensación de hundirse demasiado, y una base de espuma de alta densidad que proporciona soporte estructural. La combinación de tres densidades diferentes crea una sensación de firmeza media-firme (7/10) que funciona para la mayoría de las posiciones de sueño. La espuma de Luuna incluye infusión de gel para mitigar parcialmente la retención de calor inherente al <a href="/memory-foam-vs-resortes/">memory foam</a>.</p>
+<p>Luuna Original usa tres capas de espuma: una capa superior de memory foam que se adapta a la forma del cuerpo, una capa intermedia de espuma de transición que evita la sensación de hundirse demasiado, y una base de espuma de alta densidad que proporciona soporte estructural. La combinación de tres densidades diferentes crea una sensación de firmeza media-firme (7/10) que funciona para la mayoría de las posiciones de sueño. La espuma de Luuna incluye infusión de gel para mitigar parcialmente la retención de calor inherente al <a href="/memory-foam-vs-resortes">memory foam</a>.</p>
 
 <h3>Emma: Espuma Airgocell + HRX</h3>
 <p>Emma Original combina su espuma propietaria Airgocell (capa superior para adaptabilidad y ventilación) con espuma viscoelástica (capa media para alivio de presión) y espuma HRX fría (base de soporte). La diferencia clave de Emma respecto a Luuna es la capa Airgocell, que permite mayor flujo de aire a través de micro-burbujas en la espuma. En la práctica, Emma se siente ligeramente más suave que Luuna en la superficie, lo que beneficia a durmientes laterales que necesitan hundimiento en hombros y caderas sin resistencia excesiva.</p>
@@ -145,13 +178,13 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div class="prose" style="font-family:Inter,sans-serif;font-size:.88rem;line-height:1.75;color:var(--text2)">
       
 <h3>Spring Air: Rango Amplio De Firmezas</h3>
-<p>Spring Air ofrece individuales desde firmeza media (6/10) en modelos básicos hasta muy firme (8/10) en modelos con refuerzo perimetral. La ventaja de comprar en tienda es poder probar la firmeza en persona antes de decidir. Los modelos con pillow top agregan una capa suave encima de los resortes firmes, creando una sensación de superficie blanda con soporte firme debajo. Para personas con <a href="/colchon-dolor-espalda/">dolor de espalda</a>, los modelos firmes de Spring Air pueden ser la mejor opción entre estas tres marcas.</p>
+<p>Spring Air ofrece individuales desde firmeza media (6/10) en modelos básicos hasta muy firme (8/10) en modelos con refuerzo perimetral. La ventaja de comprar en tienda es poder probar la firmeza en persona antes de decidir. Los modelos con pillow top agregan una capa suave encima de los resortes firmes, creando una sensación de superficie blanda con soporte firme debajo. Para personas con <a href="/colchon-dolor-espalda">dolor de espalda</a>, los modelos firmes de Spring Air pueden ser la mejor opción entre estas tres marcas.</p>
 
 <h3>Luuna: Firmeza Media-Firme Universal</h3>
 <p>Luuna Original tiene firmeza 7/10 (media-firme), diseñada para satisfacer al mayor número de durmientes posible. No puedes elegir firmeza porque Luuna vende un solo modelo universal. Esto simplifica la decisión pero puede no ser ideal para quienes tienen preferencias extremas: personas que buscan algo muy suave (5/10 o menos) o muy firme (9/10 o más) podrían no estar satisfechas. El periodo de 100 noches de prueba mitiga este riesgo — si no te convence la firmeza, devuelves sin costo y pruebas otra opción.</p>
 
 <h3>Emma: Firmeza Media Con Mayor Adaptabilidad</h3>
-<p>Emma Original tiene firmeza 6.5/10, ligeramente más suave que Luuna. La diferencia es sutil pero perceptible: Emma se siente más acolchada en la superficie gracias a la capa Airgocell. Para durmientes de lado, esta diferencia es significativa porque reduce la presión en hombros y caderas. Para durmientes boca abajo que necesitan más firmeza para evitar que las caderas se hundan demasiado, Luuna puede ser mejor opción. Lee nuestra <a href="/colchon-firme-o-suave/">guía de firmeza de colchones</a> para entender cuál nivel conviene según tu posición de sueño.</p>
+<p>Emma Original tiene firmeza 6.5/10, ligeramente más suave que Luuna. La diferencia es sutil pero perceptible: Emma se siente más acolchada en la superficie gracias a la capa Airgocell. Para durmientes de lado, esta diferencia es significativa porque reduce la presión en hombros y caderas. Para durmientes boca abajo que necesitan más firmeza para evitar que las caderas se hundan demasiado, Luuna puede ser mejor opción. Lee nuestra <a href="/colchon-firme-o-suave">guía de firmeza de colchones</a> para entender cuál nivel conviene según tu posición de sueño.</p>
 
     </div>
   </div>
@@ -165,13 +198,13 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div class="prose" style="font-family:Inter,sans-serif;font-size:.88rem;line-height:1.75;color:var(--text2)">
       
 <h3>¿Cuál Colchón Individual Es Mejor Para Estudiantes?</h3>
-<p>Para estudiantes con presupuesto limitado, el <a href="/nooz-colchones/">Nooz</a> Essential ($3,499) o Spring Air básico ($3,990) son las opciones más accesibles de calidad aceptable. Si el presupuesto permite llegar a $5,990, Luuna Original es la inversión óptima que durará toda la carrera universitaria y más. Emma a precio completo ($7,499) es difícil de justificar para un estudiante, pero en temporada de ofertas como <a href="/hot-sale-colchones/">Hot Sale</a> baja a $4,999-5,999 y se convierte en opción competitiva.</p>
+<p>Para estudiantes con presupuesto limitado, el <a href="/nooz-colchones">Nooz</a> Essential ($3,499) o Spring Air básico ($3,990) son las opciones más accesibles de calidad aceptable. Si el presupuesto permite llegar a $5,990, Luuna Original es la inversión óptima que durará toda la carrera universitaria y más. Emma a precio completo ($7,499) es difícil de justificar para un estudiante, pero en temporada de ofertas como <a href="/hot-sale-colchones">Hot Sale</a> baja a $4,999-5,999 y se convierte en opción competitiva.</p>
 
 <h3>¿Puedo Probar Spring Air Antes De Comprar?</h3>
-<p>Sí, esa es la ventaja principal de Spring Air frente a Luuna y Emma. Puedes ir a <a href="/colchones-liverpool/">Liverpool</a>, <a href="/colchones-coppel/">Coppel</a>, <a href="/colchones-walmart/">Walmart</a> o tiendas especializadas y acostarte en el colchón antes de comprarlo. La desventaja es que 5 minutos en tienda no replican 8 horas de sueño real. Luuna y Emma compensan con 100 noches de prueba en tu propia casa con devolución gratuita si no quedas satisfecho. Ambos enfoques tienen mérito: probar en tienda da una primera impresión inmediata, mientras la prueba en casa da una experiencia completa y realista.</p>
+<p>Sí, esa es la ventaja principal de Spring Air frente a Luuna y Emma. Puedes ir a <a href="/colchones-liverpool">Liverpool</a>, <a href="/colchones-coppel">Coppel</a>, <a href="/colchones-walmart">Walmart</a> o tiendas especializadas y acostarte en el colchón antes de comprarlo. La desventaja es que 5 minutos en tienda no replican 8 horas de sueño real. Luuna y Emma compensan con 100 noches de prueba en tu propia casa con devolución gratuita si no quedas satisfecho. Ambos enfoques tienen mérito: probar en tienda da una primera impresión inmediata, mientras la prueba en casa da una experiencia completa y realista.</p>
 
 <h3>¿Spring Air Individual Es Bueno Para Literas?</h3>
-<p>Depende del modelo y la altura. Los Spring Air económicos de 20-22 cm de alto funcionan para la cama superior de una litera donde la altura máxima recomendada es 18-20 cm. Los modelos con pillow top de 30+ cm son demasiado altos para literas y reducirían la efectividad del riel de seguridad. Luuna (25 cm) y Emma (25 cm) también son demasiado altos para la cama superior de una litera. Para literas, busca modelos Spring Air de línea básica o considera opciones de espuma simple de 15-18 cm disponibles en <a href="/colchones-walmart/">Walmart</a> y Amazon MX.</p>
+<p>Depende del modelo y la altura. Los Spring Air económicos de 20-22 cm de alto funcionan para la cama superior de una litera donde la altura máxima recomendada es 18-20 cm. Los modelos con pillow top de 30+ cm son demasiado altos para literas y reducirían la efectividad del riel de seguridad. Luuna (25 cm) y Emma (25 cm) también son demasiado altos para la cama superior de una litera. Para literas, busca modelos Spring Air de línea básica o considera opciones de espuma simple de 15-18 cm disponibles en <a href="/colchones-walmart">Walmart</a> y Amazon MX.</p>
 
 <h3>¿Cuánto Tardan En Llegar Luuna Y Emma Individual?</h3>
 <p>Luuna y Emma envían a todo México con entrega gratuita. El tiempo de entrega promedio es de 3-7 días hábiles en zonas metropolitanas (CDMX, Monterrey, Guadalajara) y 7-14 días en ciudades más pequeñas y zonas rurales. El colchón llega comprimido al vacío en una caja de aproximadamente 40x40x100 cm que pesa entre 18-22 kg, lo que permite que una sola persona lo suba por escaleras y lo instale sin ayuda profesional. Al abrir la caja, el colchón se expande en 2-4 horas aunque puede tardar hasta 48 horas en alcanzar su forma definitiva. Spring Air en tienda tiene la ventaja de disponibilidad inmediata: pagas hoy y si tienen stock, te lo entregan mañana o incluso el mismo día en algunas tiendas.</p>
@@ -180,7 +213,7 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>Para personas de más de 90 kg, los colchones de resortes como Spring Air generalmente ofrecen mejor soporte estructural a largo plazo que los colchones de espuma pura. Los resortes encapsulados distribuyen el peso de manera más uniforme y no pierden firmeza con el tiempo de la misma forma que la espuma. Los modelos Spring Air con refuerzo perimetral evitan la sensación de rodar hacia los bordes que es común en colchones de espuma para personas de mayor peso. Luuna y Emma funcionan aceptablemente hasta 100-110 kg, pero más allá de ese rango, la espuma puede comprimirse excesivamente y perder soporte antes de los 10 años de garantía nominal.</p>
 
 <h3>¿Puedo Financiar La Compra A Meses Sin Intereses?</h3>
-<p>Spring Air en tiendas departamentales ofrece 6-18 meses sin intereses con tarjetas participantes — esta es una ventaja importante sobre las marcas online. Luuna ofrece hasta 12 meses sin intereses con tarjeta de crédito a través de su sitio web. Emma también ofrece meses sin intereses en compras directas. <a href="/colchones-coppel/">Coppel</a> ofrece planes de pago semanales o quincenales sin tarjeta de crédito, lo que lo hace accesible para personas sin historial crediticio. El financiamiento hace que la diferencia de precio entre las tres marcas sea manejable: la diferencia entre Spring Air (\$3,990) y Luuna (\$5,990) es de solo \$167 MXN mensuales a 12 meses, una cantidad que la mayoría de los presupuestos pueden absorber cómodamente.</p>
+<p>Spring Air en tiendas departamentales ofrece 6-18 meses sin intereses con tarjetas participantes — esta es una ventaja importante sobre las marcas online. Luuna ofrece hasta 12 meses sin intereses con tarjeta de crédito a través de su sitio web. Emma también ofrece meses sin intereses en compras directas. <a href="/colchones-coppel">Coppel</a> ofrece planes de pago semanales o quincenales sin tarjeta de crédito, lo que lo hace accesible para personas sin historial crediticio. El financiamiento hace que la diferencia de precio entre las tres marcas sea manejable: la diferencia entre Spring Air (\$3,990) y Luuna (\$5,990) es de solo \$167 MXN mensuales a 12 meses, una cantidad que la mayoría de los presupuestos pueden absorber cómodamente.</p>
 
     </div>
   </div>
@@ -197,41 +230,57 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Categorías</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/mejores-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
-        <a href="/colchones-matrimoniales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
-        <a href="/colchones-king-size/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
-        <a href="/colchones-individuales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
+        <a href="/mejores-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
+        <a href="/colchones-matrimoniales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
+        <a href="/colchones-king-size" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
+        <a href="/colchones-individuales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Marcas</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/luuna-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
-        <a href="/emma-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
-        <a href="/nooz-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
-        <a href="/spring-air-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
+        <a href="/luuna-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
+        <a href="/emma-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
+        <a href="/nooz-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
+        <a href="/spring-air-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Recursos</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/guia-compra-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
-        <a href="/comparativas/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
-        <a href="/donde-comprar-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
-        <a href="/colchones-para-dolor-espalda/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
+        <a href="/guia-compra-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
+        <a href="/luuna-vs-emma" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
+        <a href="/donde-comprar" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
+        <a href="/colchon-dolor-espalda" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
       </div>
     </div>
   </div>
   <div style="max-width:1100px;margin:2rem auto 0;padding-top:1.5rem;border-top:1px solid var(--rim);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
     <p style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3)">© 2026 Duerme Bien. Todos los derechos reservados.</p>
     <div style="display:flex;gap:1.5rem">
-      <a href="/aviso-legal/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
-      <a href="/politica-privacidad/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
-      <a href="/divulgacion-afiliados/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
     </div>
   </div>
-  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/divulgacion-afiliados/" style="color:var(--text3)">Más información</a>.</p>
+  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/" style="color:var(--text3)">Más información</a>.</p>
 </footer>
 <script>(function(){const o=new IntersectionObserver(function(e){e.forEach(function(i){if(i.isIntersecting){i.target.classList.add("visible");o.unobserve(i.target)}})},{threshold:.1});document.querySelectorAll(".fade-in").forEach(function(el){o.observe(el)})})();</script>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const btn=document.querySelector('.menu-btn');
+  const links=document.querySelector('.nav-links');
+  const overlay=document.querySelector('.nav-overlay');
+  if(!btn||!links)return;
+  const toggle=()=>{links.classList.toggle('open');if(overlay)overlay.classList.toggle('open');};
+  btn.addEventListener('click',toggle);
+  if(overlay)overlay.addEventListener('click',toggle);
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    links.classList.remove('open');if(overlay)overlay.classList.remove('open');
+  }));
+});
+</script>
+
 </body>
 </html>

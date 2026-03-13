@@ -32,7 +32,37 @@ img{max-width:100%;height:auto}a{color:inherit}
 @media(max-width:600px){.nav-links{display:none}.mob-btn{display:flex}.nav.mob-open .nav-links{display:flex;position:fixed;top:58px;left:0;right:0;bottom:0;background:rgba(255,255,255,.98);backdrop-filter:blur(24px);flex-direction:column;align-items:center;justify-content:center;gap:2rem}}
 .pcard{background:var(--surface);border:1px solid var(--rim);border-radius:var(--r2);overflow:hidden;transition:all .3s}.pcard:hover{background:var(--surface2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.06)}
 @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr!important}}@media(max-width:500px){.footer-grid{grid-template-columns:1fr!important}}
-  </style>
+  
+/* ═══ MOBILE MENU FIX ═══ */
+.nav{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid var(--rim)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 1rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-weight:700;font-size:1rem;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:.4rem}
+.nl-sq{width:20px;height:20px;border:2px solid var(--accent);border-radius:4px;display:inline-block}
+.nav-links{display:flex;gap:.3rem;align-items:center}
+.nav-lnk{font-size:.75rem;color:var(--text2);text-decoration:none;padding:.4rem .6rem;border-radius:var(--r);transition:all .15s}
+.nav-lnk:hover{background:var(--deep);color:var(--text)}
+.nav-cta{font-size:.7rem;background:var(--accent);color:#fff!important;padding:.4rem .8rem;border-radius:var(--r);text-decoration:none;font-weight:600;white-space:nowrap}
+.menu-btn{display:none;background:none;border:none;font-size:1.4rem;cursor:pointer;padding:.5rem;color:var(--text)}
+.nav-overlay{display:none}
+
+@media(max-width:768px){
+  .nav-links{
+    display:none;position:fixed;top:56px;left:0;right:0;bottom:0;
+    background:#fff;flex-direction:column;padding:1.5rem;gap:0;
+    overflow-y:auto;z-index:999;
+    border-top:1px solid var(--rim);
+    animation:slideDown .2s ease
+  }
+  .nav-links.open{display:flex}
+  .nav-lnk{font-size:.95rem;padding:.8rem 1rem;border-bottom:1px solid var(--rim);width:100%;border-radius:0}
+  .nav-cta{margin-top:.5rem;text-align:center;padding:.7rem 1rem;font-size:.9rem;border-radius:var(--r)}
+  .menu-btn{display:block}
+  .nav-overlay{position:fixed;top:56px;left:0;right:0;bottom:0;background:rgba(0,0,0,.3);z-index:998}
+  .nav-overlay.open{display:block}
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+</style>
 
   <meta property="og:title" content="Marcas de Colchones en México: Ranking y Comparativa Completa 2026 | Duerme Bien">
   <meta property="og:description" content="Ranking completo de las mejores marcas de colchones en México 2026. Luuna, Emma, Spring Air, Sealy, Nooz y más comparadas por calidad, precio y valor.">
@@ -48,18 +78,21 @@ img{max-width:100%;height:auto}a{color:inherit}
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 </head>
 <body>
+<!-- NAV -->
+<div class="nav-overlay"></div>
 <nav class="nav" id="main-nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo"><span class="nl-sq"></span> Duerme Bien</a>
     <div class="nav-links">
-      <a href="/mejores-colchones/" class="nav-lnk">Mejores Colchones</a>
-      <a href="/colchones-matrimoniales/" class="nav-lnk">Matrimoniales</a>
-      <a href="/colchones-king-size/" class="nav-lnk">King Size</a>
-      <a href="/comparativas/" class="nav-lnk">Comparativas</a>
-      <a href="/guia-compra-colchones/" class="nav-lnk">Guía de Compra</a>
-      <a href="/mejores-colchones/" class="nav-cta">Ver Top 10</a>
+      <a href="/mejores-colchones" class="nav-lnk">Mejores Colchones</a>
+      <a href="/colchones-matrimoniales" class="nav-lnk">Matrimoniales</a>
+      <a href="/colchones-king-size" class="nav-lnk">King Size</a>
+      <a href="/luuna-vs-emma" class="nav-lnk">Comparativas</a>
+      <a href="/guia-compra-colchones" class="nav-lnk">Guía de Compra</a>
+      <a href="/marcas-de-colchones" class="nav-lnk">Marcas</a>
+      <a href="/mejores-colchones" class="nav-cta">Ver Top 10</a>
     </div>
-    <button class="mob-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="menu-btn" aria-label="Menú">☰</button>
   </div>
 </nav>
 <script>(function(){const n=document.getElementById("main-nav"),m=n.querySelector(".mob-btn");m.addEventListener("click",function(){n.classList.toggle("mob-open")});window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>50)})})()</script>
@@ -109,16 +142,16 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>Después de analizar decenas de marcas, estas son las que consistentemente ofrecen la mejor relación calidad-precio-servicio en el mercado mexicano. No nos pagan por recomendarlas; las evaluamos por mérito propio.</p>
 
 <h3>Luuna — La Mejor Marca Mexicana DTC</h3>
-<p>Luuna es la marca DTC #1 de México por ventas y satisfacción. Fundada en México, con producción local y precios competitivos. Su modelo Original es el colchón en caja más vendido del país. Fortalezas: 101 noches de prueba, 10 años de garantía, servicio al cliente excepcional por WhatsApp, envío gratis nacional. Debilidades: solo disponible online (no puedes probar antes de comprar), opciones limitadas de firmeza. Rango: <strong>$6,899-$16,999 matrimonial</strong>. <a href="/luuna-colchones/">Review completo Luuna</a>.</p>
+<p>Luuna es la marca DTC #1 de México por ventas y satisfacción. Fundada en México, con producción local y precios competitivos. Su modelo Original es el colchón en caja más vendido del país. Fortalezas: 101 noches de prueba, 10 años de garantía, servicio al cliente excepcional por WhatsApp, envío gratis nacional. Debilidades: solo disponible online (no puedes probar antes de comprar), opciones limitadas de firmeza. Rango: <strong>$6,899-$16,999 matrimonial</strong>. <a href="/luuna-colchones">Review completo Luuna</a>.</p>
 
 <h3>Emma Sleep — La Mejor Tecnología Europea</h3>
-<p>Marca alemana con presencia global y tecnología patentada Airgocell. Ventaja única: disponible tanto online como en <strong>Liverpool y Palacio de Hierro</strong>, donde puedes probar antes de comprar y pagar con MSI. Fortalezas: mejor regulación de temperatura, disponibilidad retail, financiamiento hasta 18 MSI. Debilidades: precio más alto que Luuna por producto comparable. Rango: <strong>$7,999-$15,999 matrimonial</strong>. <a href="/emma-colchones/">Review completo Emma</a>.</p>
+<p>Marca alemana con presencia global y tecnología patentada Airgocell. Ventaja única: disponible tanto online como en <strong>Liverpool y Palacio de Hierro</strong>, donde puedes probar antes de comprar y pagar con MSI. Fortalezas: mejor regulación de temperatura, disponibilidad retail, financiamiento hasta 18 MSI. Debilidades: precio más alto que Luuna por producto comparable. Rango: <strong>$7,999-$15,999 matrimonial</strong>. <a href="/emma-colchones">Review completo Emma</a>.</p>
 
 <h3>Spring Air — El Rey De Los Resortes</h3>
-<p>La marca de resortes más vendida en México con presencia de décadas. Ideal para quienes prefieren la sensación tradicional de rebote. Fortalezas: red de tiendas de fábrica donde probar y comprar directo, precios competitivos en Costco, amplia gama de modelos. Debilidades: calidad inconsistente entre líneas (los Dreams son mediocres), sin periodo de prueba en casa. Rango: <strong>$4,000-$25,000 matrimonial</strong>. <a href="/spring-air-colchones/">Review Spring Air</a>.</p>
+<p>La marca de resortes más vendida en México con presencia de décadas. Ideal para quienes prefieren la sensación tradicional de rebote. Fortalezas: red de tiendas de fábrica donde probar y comprar directo, precios competitivos en Costco, amplia gama de modelos. Debilidades: calidad inconsistente entre líneas (los Dreams son mediocres), sin periodo de prueba en casa. Rango: <strong>$4,000-$25,000 matrimonial</strong>. <a href="/spring-air-colchones">Review Spring Air</a>.</p>
 
 <h3>Sealy Posturepedic — El Mejor Para La Espalda</h3>
-<p>La marca con mejor respaldo ortopédico del mercado. El sistema Posturepedic de soporte de zona central es genuinamente superior para alineación espinal. Fortalezas: tecnología ortopédica patentada, durabilidad excepcional, respaldo de ortopedistas. Debilidades: precio premium, disponibilidad limitada a departamentales. Rango: <strong>$8,000-$35,000 matrimonial</strong>. <a href="/sealy-vs-serta-vs-terapedic/">Comparativa Sealy vs Serta</a>.</p>
+<p>La marca con mejor respaldo ortopédico del mercado. El sistema Posturepedic de soporte de zona central es genuinamente superior para alineación espinal. Fortalezas: tecnología ortopédica patentada, durabilidad excepcional, respaldo de ortopedistas. Debilidades: precio premium, disponibilidad limitada a departamentales. Rango: <strong>$8,000-$35,000 matrimonial</strong>. <a href="/sealy-vs-serta-vs-terapedic">Comparativa Sealy vs Serta</a>.</p>
 
     </div>
   </div>
@@ -132,17 +165,17 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div class="prose" style="font-family:Inter,sans-serif;font-size:.88rem;line-height:1.75;color:var(--text2)">
       
 <h3>Nooz — La Mejor Opción Económica</h3>
-<p>Marca económica del grupo Luuna. El Essential matrimonial a $2,919 es el colchón más barato que genuinamente recomendamos. Espuma de calidad honesta a precio imbatible. 30 noches de prueba. Ideal para primer departamento, cuarto de visitas o presupuesto ajustado. Disponible en Bodega Aurrera, Amazon y nooz.com.mx. <a href="/nooz-colchones/">Review Nooz</a>.</p>
+<p>Marca económica del grupo Luuna. El Essential matrimonial a $2,919 es el colchón más barato que genuinamente recomendamos. Espuma de calidad honesta a precio imbatible. 30 noches de prueba. Ideal para primer departamento, cuarto de visitas o presupuesto ajustado. Disponible en Bodega Aurrera, Amazon y nooz.com.mx. <a href="/nooz-colchones">Review Nooz</a>.</p>
 
 <h3>COLORDREAMS — Sorpresa De Amazon</h3>
 <p>Marca mexicana que ha ganado terreno en Amazon MX con colchones híbridos a precios sorprendentes. El Pro Hybrid matrimonial a $5,599 compite con colchones de $8,000-$10,000. Más de 800 reseñas con 4.5/5 estrellas. Fortalezas: precio, disponibilidad en Amazon con envío Prime. Debilidades: marca joven sin historial de largo plazo, periodo de prueba corto.</p>
       <div class="aff-cta" style="display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.5rem;padding:.8rem 1rem;background:rgba(255,255,255,.04);border:1px solid var(--rim);border-radius:12px"><a href="https://amzn.to/4djaqH9" target="_blank" rel="nofollow sponsored noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:Inter,sans-serif;font-size:.78rem;font-weight:600;color:#fff;background:#FF9900;padding:.5rem 1.2rem;border-radius:8px;text-decoration:none;letter-spacing:.02em;transition:all .2s">Ver en Amazon <span style="font-size:.7rem">↗</span></a></div>
 
 <h3>Restonic — Premium Con Marvelous Middle</h3>
-<p>Su tecnología Marvelous Middle (refuerzo central) es genuinamente diferenciadora. El HealthRest es su modelo estrella. También distribuye Tempur-Pedic en México para el segmento ultra-premium. Liverpool es el mejor canal con MSI. Rango: <strong>$5,000-$60,000 matrimonial</strong>. <a href="/restonic-colchones/">Review Restonic</a> | <a href="/spring-air-vs-restonic/">Spring Air vs Restonic</a>.</p>
+<p>Su tecnología Marvelous Middle (refuerzo central) es genuinamente diferenciadora. El HealthRest es su modelo estrella. También distribuye Tempur-Pedic en México para el segmento ultra-premium. Liverpool es el mejor canal con MSI. Rango: <strong>$5,000-$60,000 matrimonial</strong>. <a href="/restonic-colchones">Review Restonic</a> | <a href="/spring-air-vs-restonic">Spring Air vs Restonic</a>.</p>
 
 <h3>Serta — Confort Premium</h3>
-<p>Tecnología iComfort con gel TempActiv para máxima regulación de temperatura. La sensación más lujosa del mercado para quienes duermen de lado. Disponible en Liverpool y Palacio de Hierro. Rango: <strong>$10,000-$45,000 matrimonial</strong>. <a href="/sealy-vs-serta-vs-terapedic/">Comparativa completa</a>.</p>
+<p>Tecnología iComfort con gel TempActiv para máxima regulación de temperatura. La sensación más lujosa del mercado para quienes duermen de lado. Disponible en Liverpool y Palacio de Hierro. Rango: <strong>$10,000-$45,000 matrimonial</strong>. <a href="/sealy-vs-serta-vs-terapedic">Comparativa completa</a>.</p>
 
 <h3>Terapedic — Valor Premium Escondido</h3>
 <p>La marca premium menos conocida pero con excelente relación calidad-precio. Tecnología de cobre antimicrobiano y resortes de zona múltiple. 90% de la calidad de Sealy al 70-80% del precio. Disponible en Sears y mueblerías.</p>
@@ -159,10 +192,10 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div class="prose" style="font-family:Inter,sans-serif;font-size:.88rem;line-height:1.75;color:var(--text2)">
       
 <h3>Colchones América</h3>
-<p>Marca mexicana tradicional con fuerte presencia en mueblerías y tiendas propias. Los modelos de gama media ($5,000-$8,000) ofrecen calidad aceptable, pero los económicos ($2,000-$4,000) usan espumas de baja densidad que se degradan rápido. Si compras América, invierte en línea media o alta. <a href="/colchones-america/">Review América</a>.</p>
+<p>Marca mexicana tradicional con fuerte presencia en mueblerías y tiendas propias. Los modelos de gama media ($5,000-$8,000) ofrecen calidad aceptable, pero los económicos ($2,000-$4,000) usan espumas de baja densidad que se degradan rápido. Si compras América, invierte en línea media o alta. <a href="/colchones-america">Review América</a>.</p>
 
 <h3>Colchones Atlas</h3>
-<p>Otra marca mexicana económica. Similar a América en posicionamiento. Productos de entrada accesibles pero con materiales básicos. Solo recomendable para uso temporal o presupuesto extremamente limitado. <a href="/colchones-atlas/">Review Atlas</a>.</p>
+<p>Otra marca mexicana económica. Similar a América en posicionamiento. Productos de entrada accesibles pero con materiales básicos. Solo recomendable para uso temporal o presupuesto extremamente limitado. <a href="/colchones-atlas">Review Atlas</a>.</p>
 
 <h3>Dormia</h3>
 <p>Marca económica disponible en Bodega Aurrera y Walmart. Precios atractivos pero calidad de materiales inferior a Nooz (que cuesta apenas un poco más). Si estás entre Dormia y Nooz, siempre elige Nooz por la diferencia marginal de precio.</p>
@@ -210,10 +243,10 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p><strong>Duermen de lado:</strong> Emma (suave, adaptable) o Serta iComfort. <strong>Duermen boca arriba:</strong> Luuna (firmeza media) o Sealy Posturepedic. <strong>Duermen boca abajo:</strong> Spring Air Lifetime (firme) o Terapedic. <strong>Combinan posiciones:</strong> Luuna Original o COLORDREAMS Hybrid.</p>
 
 <h3>Por Canal De Compra Preferido</h3>
-<p><strong>Online con prueba en casa:</strong> Luuna (101 noches), Emma (100 noches), Nooz (30 noches). <strong>Tienda física con MSI:</strong> Emma en Liverpool, Sealy en Liverpool/Palacio, Serta en Liverpool. <strong>Costco:</strong> Spring Air. <strong>Amazon:</strong> COLORDREAMS, Nooz. <strong>Tienda de fábrica:</strong> Spring Air. <a href="/donde-comprar-colchones/">Guía completa de dónde comprar</a>.</p>
+<p><strong>Online con prueba en casa:</strong> Luuna (101 noches), Emma (100 noches), Nooz (30 noches). <strong>Tienda física con MSI:</strong> Emma en Liverpool, Sealy en Liverpool/Palacio, Serta en Liverpool. <strong>Costco:</strong> Spring Air. <strong>Amazon:</strong> COLORDREAMS, Nooz. <strong>Tienda de fábrica:</strong> Spring Air. <a href="/donde-comprar">Guía completa de dónde comprar</a>.</p>
 
 <h3>Por Problema Específico</h3>
-<p><strong>Dolor de espalda:</strong> Sealy Posturepedic o <a href="/colchones-ortopedicos/">colchones ortopédicos</a>. <strong>Calor nocturno:</strong> Emma Airgocell o Serta TempActiv. <strong>Pareja que se mueve mucho:</strong> cualquier colchón de espuma (Luuna, Emma, Nooz) — los de resortes transmiten más movimiento. <strong>Alergias:</strong> Terapedic Copper Rest (antimicrobiano). <strong>Presupuesto ajustado:</strong> Nooz Essential.</p>
+<p><strong>Dolor de espalda:</strong> Sealy Posturepedic o <a href="/colchones-ortopedicos">colchones ortopédicos</a>. <strong>Calor nocturno:</strong> Emma Airgocell o Serta TempActiv. <strong>Pareja que se mueve mucho:</strong> cualquier colchón de espuma (Luuna, Emma, Nooz) — los de resortes transmiten más movimiento. <strong>Alergias:</strong> Terapedic Copper Rest (antimicrobiano). <strong>Presupuesto ajustado:</strong> Nooz Essential.</p>
 
     </div>
   </div>
@@ -227,10 +260,10 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div class="prose" style="font-family:Inter,sans-serif;font-size:.88rem;line-height:1.75;color:var(--text2)">
 
 <h3>¿Dónde comprar con el mejor financiamiento?</h3>
-<p>Para MSI sin intereses, <strong>Liverpool</strong> es imbatible: hasta 18 MSI en Emma, Sealy y Serta. <strong>Amazon</strong> ofrece 12 MSI con tarjetas participantes para COLORDREAMS y Nooz. <strong>Luuna.mx</strong> acepta Kueski Pay y Mercado Crédito para quienes no tienen tarjeta de crédito. <strong>Coppel</strong> es la mejor opción para pagos semanales sin tarjeta con modelos Spring Air y América. <a href="/donde-comprar-colchones/">Guía completa de dónde comprar</a>.</p>
+<p>Para MSI sin intereses, <strong>Liverpool</strong> es imbatible: hasta 18 MSI en Emma, Sealy y Serta. <strong>Amazon</strong> ofrece 12 MSI con tarjetas participantes para COLORDREAMS y Nooz. <strong>Luuna.mx</strong> acepta Kueski Pay y Mercado Crédito para quienes no tienen tarjeta de crédito. <strong>Coppel</strong> es la mejor opción para pagos semanales sin tarjeta con modelos Spring Air y América. <a href="/donde-comprar">Guía completa de dónde comprar</a>.</p>
 
 <h3>¿Cuál es el mejor momento para comprar colchón?</h3>
-<p>Los mejores descuentos llegan durante <a href="/hot-sale-colchones/">Hot Sale (mayo)</a> con 25-40% off en marcas DTC, y <strong>Buen Fin (noviembre)</strong> con descuentos + MSI combinados en departamentales. Enero y septiembre son meses de baja demanda donde las tiendas físicas ofrecen descuentos no anunciados para mover inventario. Comprar en temporada correcta puede ahorrarte \$2,000-\$8,000 MXN dependiendo del colchón.</p>
+<p>Los mejores descuentos llegan durante <a href="/hot-sale-colchones">Hot Sale (mayo)</a> con 25-40% off en marcas DTC, y <strong>Buen Fin (noviembre)</strong> con descuentos + MSI combinados en departamentales. Enero y septiembre son meses de baja demanda donde las tiendas físicas ofrecen descuentos no anunciados para mover inventario. Comprar en temporada correcta puede ahorrarte \$2,000-\$8,000 MXN dependiendo del colchón.</p>
 
 <h3>¿Cuál es la marca de colchones más vendida en México?</h3>
 <p>En el segmento online, <strong>Luuna</strong> lidera con más del 40% del mercado DTC. En tiendas físicas, <strong>Spring Air</strong> domina por volumen de ventas gracias a su presencia masiva en Costco, Sears y tiendas propias. En departamentales, <strong>Sealy</strong> y <strong>Emma</strong> compiten por el primer lugar dependiendo de la cadena.</p>
@@ -242,10 +275,10 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>Las marcas mexicanas son excelentes. <strong>Luuna</strong> y <strong>Nooz</strong> fabrican localmente con materiales competitivos a nivel global. <strong>Spring Air México</strong> produce con estándares internacionales en plantas locales. La producción local tiene ventajas: precios menores (sin costos de importación), servicio post-venta más accesible, y contribución a la economía mexicana. Las marcas importadas (Emma de Alemania, Sealy/Serta de EUA) justifican su precio con tecnología patentada no disponible en marcas locales.</p>
 
 <h3>¿Qué significa la densidad de la espuma y por qué importa?</h3>
-<p>La densidad de la espuma (medida en kg/m³) es el indicador más fiable de calidad y durabilidad de un colchón de espuma. Una espuma de <strong>30+ kg/m³</strong> es el mínimo aceptable para un colchón que dure más de 5 años. Las marcas Tier 1 (Luuna, Emma) usan espumas de 32-38 kg/m³. Las marcas económicas de calidad (Nooz, COLORDREAMS) usan 28-32 kg/m³. Los colchones sin marca de MercadoLibre típicamente usan 20-25 kg/m³, lo que explica por qué se hunden en meses. Cuando evalúes un colchón, la densidad de espuma te dice más sobre su calidad real que cualquier otro dato técnico. <a href="/memory-foam-vs-resortes/">Memory foam vs resortes: guía completa</a>.</p>
+<p>La densidad de la espuma (medida en kg/m³) es el indicador más fiable de calidad y durabilidad de un colchón de espuma. Una espuma de <strong>30+ kg/m³</strong> es el mínimo aceptable para un colchón que dure más de 5 años. Las marcas Tier 1 (Luuna, Emma) usan espumas de 32-38 kg/m³. Las marcas económicas de calidad (Nooz, COLORDREAMS) usan 28-32 kg/m³. Los colchones sin marca de MercadoLibre típicamente usan 20-25 kg/m³, lo que explica por qué se hunden en meses. Cuando evalúes un colchón, la densidad de espuma te dice más sobre su calidad real que cualquier otro dato técnico. <a href="/memory-foam-vs-resortes">Memory foam vs resortes: guía completa</a>.</p>
 
 <h3>¿Con qué frecuencia debo cambiar de colchón?</h3>
-<p>La recomendación general es cada <strong>7-10 años</strong>, pero depende de la calidad del colchón. Los económicos (Nooz, Dormia) duran 5-7 años. Los de gama media (Luuna Original, Spring Air Lifetime) duran 8-10 años. Los premium (Sealy Posturepedic, Emma Hybrid) pueden durar 10-12 años. Las señales de que necesitas cambiar: hundimiento visible, dolor al despertar que no tenías antes, o el colchón tiene más de 8 años. <a href="/cuanto-dura-colchon/">Guía completa de duración</a>.</p>
+<p>La recomendación general es cada <strong>7-10 años</strong>, pero depende de la calidad del colchón. Los económicos (Nooz, Dormia) duran 5-7 años. Los de gama media (Luuna Original, Spring Air Lifetime) duran 8-10 años. Los premium (Sealy Posturepedic, Emma Hybrid) pueden durar 10-12 años. Las señales de que necesitas cambiar: hundimiento visible, dolor al despertar que no tenías antes, o el colchón tiene más de 8 años. <a href="/cuanto-dura-colchon">Guía completa de duración</a>.</p>
 
     </div>
   </div>
@@ -262,41 +295,57 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Categorías</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/mejores-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
-        <a href="/colchones-matrimoniales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
-        <a href="/colchones-king-size/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
-        <a href="/colchones-individuales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
+        <a href="/mejores-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
+        <a href="/colchones-matrimoniales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
+        <a href="/colchones-king-size" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
+        <a href="/colchones-individuales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Marcas</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/luuna-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
-        <a href="/emma-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
-        <a href="/nooz-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
-        <a href="/spring-air-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
+        <a href="/luuna-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
+        <a href="/emma-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
+        <a href="/nooz-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
+        <a href="/spring-air-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Recursos</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/guia-compra-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
-        <a href="/comparativas/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
-        <a href="/donde-comprar-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
-        <a href="/colchones-para-dolor-espalda/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
+        <a href="/guia-compra-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
+        <a href="/luuna-vs-emma" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
+        <a href="/donde-comprar" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
+        <a href="/colchon-dolor-espalda" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
       </div>
     </div>
   </div>
   <div style="max-width:1100px;margin:2rem auto 0;padding-top:1.5rem;border-top:1px solid var(--rim);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
     <p style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3)">© 2026 Duerme Bien. Todos los derechos reservados.</p>
     <div style="display:flex;gap:1.5rem">
-      <a href="/aviso-legal/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
-      <a href="/politica-privacidad/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
-      <a href="/divulgacion-afiliados/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
     </div>
   </div>
-  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/divulgacion-afiliados/" style="color:var(--text3)">Más información</a>.</p>
+  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/" style="color:var(--text3)">Más información</a>.</p>
 </footer>
 <script>(function(){const o=new IntersectionObserver(function(e){e.forEach(function(i){if(i.isIntersecting){i.target.classList.add("visible");o.unobserve(i.target)}})},{threshold:.1});document.querySelectorAll(".fade-in").forEach(function(el){o.observe(el)})})();</script>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const btn=document.querySelector('.menu-btn');
+  const links=document.querySelector('.nav-links');
+  const overlay=document.querySelector('.nav-overlay');
+  if(!btn||!links)return;
+  const toggle=()=>{links.classList.toggle('open');if(overlay)overlay.classList.toggle('open');};
+  btn.addEventListener('click',toggle);
+  if(overlay)overlay.addEventListener('click',toggle);
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    links.classList.remove('open');if(overlay)overlay.classList.remove('open');
+  }));
+});
+</script>
+
 </body>
 </html>

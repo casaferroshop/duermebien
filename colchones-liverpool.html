@@ -32,7 +32,37 @@ img{max-width:100%;height:auto}a{color:inherit}
 @media(max-width:600px){.nav-links{display:none}.mob-btn{display:flex}.nav.mob-open .nav-links{display:flex;position:fixed;top:58px;left:0;right:0;bottom:0;background:rgba(255,255,255,.98);backdrop-filter:blur(24px);flex-direction:column;align-items:center;justify-content:center;gap:2rem}}
 .pcard{background:var(--surface);border:1px solid var(--rim);border-radius:var(--r2);overflow:hidden;transition:all .3s}.pcard:hover{background:var(--surface2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.06)}
 @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr!important}}@media(max-width:500px){.footer-grid{grid-template-columns:1fr!important}}
-  </style>
+  
+/* ═══ MOBILE MENU FIX ═══ */
+.nav{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid var(--rim)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 1rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-weight:700;font-size:1rem;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:.4rem}
+.nl-sq{width:20px;height:20px;border:2px solid var(--accent);border-radius:4px;display:inline-block}
+.nav-links{display:flex;gap:.3rem;align-items:center}
+.nav-lnk{font-size:.75rem;color:var(--text2);text-decoration:none;padding:.4rem .6rem;border-radius:var(--r);transition:all .15s}
+.nav-lnk:hover{background:var(--deep);color:var(--text)}
+.nav-cta{font-size:.7rem;background:var(--accent);color:#fff!important;padding:.4rem .8rem;border-radius:var(--r);text-decoration:none;font-weight:600;white-space:nowrap}
+.menu-btn{display:none;background:none;border:none;font-size:1.4rem;cursor:pointer;padding:.5rem;color:var(--text)}
+.nav-overlay{display:none}
+
+@media(max-width:768px){
+  .nav-links{
+    display:none;position:fixed;top:56px;left:0;right:0;bottom:0;
+    background:#fff;flex-direction:column;padding:1.5rem;gap:0;
+    overflow-y:auto;z-index:999;
+    border-top:1px solid var(--rim);
+    animation:slideDown .2s ease
+  }
+  .nav-links.open{display:flex}
+  .nav-lnk{font-size:.95rem;padding:.8rem 1rem;border-bottom:1px solid var(--rim);width:100%;border-radius:0}
+  .nav-cta{margin-top:.5rem;text-align:center;padding:.7rem 1rem;font-size:.9rem;border-radius:var(--r)}
+  .menu-btn{display:block}
+  .nav-overlay{position:fixed;top:56px;left:0;right:0;bottom:0;background:rgba(0,0,0,.3);z-index:998}
+  .nav-overlay.open{display:block}
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+</style>
 
   <meta property="og:title" content="Colchones En Liverpool 2026: Marcas Premium, Precios Y Ofertas | Duerme Bien">
   <meta property="og:description" content="Guía de colchones en Liverpool México. Sealy, Serta, Spring Air, Restonic. Precios, MSI, puntos Monedero y mejores ofertas.">
@@ -48,18 +78,21 @@ img{max-width:100%;height:auto}a{color:inherit}
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 </head>
 <body>
+<!-- NAV -->
+<div class="nav-overlay"></div>
 <nav class="nav" id="main-nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo"><span class="nl-sq"></span> Duerme Bien</a>
     <div class="nav-links">
-      <a href="/mejores-colchones/" class="nav-lnk">Mejores Colchones</a>
-      <a href="/colchones-matrimoniales/" class="nav-lnk">Matrimoniales</a>
-      <a href="/colchones-king-size/" class="nav-lnk">King Size</a>
-      <a href="/comparativas/" class="nav-lnk">Comparativas</a>
-      <a href="/guia-compra-colchones/" class="nav-lnk">Guía de Compra</a>
-      <a href="/mejores-colchones/" class="nav-cta">Ver Top 10</a>
+      <a href="/mejores-colchones" class="nav-lnk">Mejores Colchones</a>
+      <a href="/colchones-matrimoniales" class="nav-lnk">Matrimoniales</a>
+      <a href="/colchones-king-size" class="nav-lnk">King Size</a>
+      <a href="/luuna-vs-emma" class="nav-lnk">Comparativas</a>
+      <a href="/guia-compra-colchones" class="nav-lnk">Guía de Compra</a>
+      <a href="/marcas-de-colchones" class="nav-lnk">Marcas</a>
+      <a href="/mejores-colchones" class="nav-cta">Ver Top 10</a>
     </div>
-    <button class="mob-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="menu-btn" aria-label="Menú">☰</button>
   </div>
 </nav>
 <script>(function(){const n=document.getElementById("main-nav"),m=n.querySelector(".mob-btn");m.addEventListener("click",function(){n.classList.toggle("mob-open")});window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>50)})})()</script>
@@ -110,10 +143,10 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>Sealy es la marca premium insignia en Liverpool con modelos desde \$8,990 hasta \$35,000+ MXN en tamaño matrimonial. La tecnología Posturepedic de Sealy usa una zona de soporte reforzado en el centro del colchón donde recae el mayor peso corporal. Los modelos Sealy en Liverpool van desde la línea Essential (resortes con espuma básica) hasta la línea Hybrid Premium (resortes encapsulados con capas de memory foam y gel refrescante). Liverpool es uno de los pocos lugares en México donde puedes probar Sealy en persona antes de comprar.</p>
 
 <h3>Serta — Confort Clásico Americano</h3>
-<p>Serta ofrece colchones con tecnología iComfort (espuma con gel refrescante) y modelos de resortes tradicionales. Precios desde \$7,490 MXN matrimonial. La diferencia principal entre Serta y Sealy en Liverpool es que Serta tiende a ofrecer superficies más suaves y adaptables, mientras Sealy se enfoca en soporte firme. Lee nuestra <a href="/sealy-vs-serta-vs-terapedic/">comparativa Sealy vs Serta vs Terapédic</a> para entender las diferencias en detalle. Serta también ofrece líneas más accesibles desde \$5,990 que compiten directamente con Spring Air de gama media.</p>
+<p>Serta ofrece colchones con tecnología iComfort (espuma con gel refrescante) y modelos de resortes tradicionales. Precios desde \$7,490 MXN matrimonial. La diferencia principal entre Serta y Sealy en Liverpool es que Serta tiende a ofrecer superficies más suaves y adaptables, mientras Sealy se enfoca en soporte firme. Lee nuestra <a href="/sealy-vs-serta-vs-terapedic">comparativa Sealy vs Serta vs Terapédic</a> para entender las diferencias en detalle. Serta también ofrece líneas más accesibles desde \$5,990 que compiten directamente con Spring Air de gama media.</p>
 
 <h3>Spring Air Y Restonic En Liverpool</h3>
-<p><a href="/spring-air-colchones/">Spring Air</a> y <a href="/restonic-colchones/">Restonic</a> completan el catálogo de Liverpool con opciones desde \$4,990 MXN. En Liverpool encuentras los modelos premium de estas marcas que no están disponibles en Coppel o Walmart, incluyendo Spring Air Grand Hyatt (38 cm de alto, pillow top premium) y Restonic ComfortCare con espuma viscoelástica de alta densidad. La experiencia de compra en Liverpool es significativamente superior: asesores especializados, mayor variedad de modelos en exhibición y mejor ambiente para probar colchones sin presión de ventas agresivas.</p>
+<p><a href="/spring-air-colchones">Spring Air</a> y <a href="/restonic-colchones">Restonic</a> completan el catálogo de Liverpool con opciones desde \$4,990 MXN. En Liverpool encuentras los modelos premium de estas marcas que no están disponibles en Coppel o Walmart, incluyendo Spring Air Grand Hyatt (38 cm de alto, pillow top premium) y Restonic ComfortCare con espuma viscoelástica de alta densidad. La experiencia de compra en Liverpool es significativamente superior: asesores especializados, mayor variedad de modelos en exhibición y mejor ambiente para probar colchones sin presión de ventas agresivas.</p>
 
 <h3>Tempur-Pedic Y Marcas De Lujo</h3>
 <p>Algunas sucursales Liverpool de formato grande (como Perisur, Santa Fe y Polanco en CDMX) ofrecen Tempur-Pedic, la marca de colchones más cara del mercado con precios desde \$25,000 hasta \$80,000+ MXN. Tempur-Pedic usa espuma de memoria desarrollada originalmente por NASA que se adapta milímetricamente al cuerpo. Es una inversión significativa pero con garantía de 10 años y una experiencia de sueño premium que ninguna otra marca puede replicar. Si tu presupuesto lo permite, probar un Tempur-Pedic en Liverpool antes de decidir es altamente recomendable.</p>
@@ -130,13 +163,13 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div class="prose" style="font-family:Inter,sans-serif;font-size:.88rem;line-height:1.75;color:var(--text2)">
 
 <h3>Colchones Matrimoniales En Liverpool</h3>
-<p>El rango de precios para colchones <a href="/colchones-matrimoniales/">matrimoniales</a> en Liverpool va desde <strong>$4,990 MXN</strong> (Spring Air línea básica) hasta <strong>$45,000+ MXN</strong> (Tempur-Pedic premium). El punto medio más vendido está entre $8,000 y $15,000 MXN, donde encuentras modelos Sealy Posturepedic, Serta iComfort y Spring Air premium con excelente relación calidad-precio. Para parejas que buscan el balance ideal entre calidad y presupuesto, los modelos de $10,000-12,000 MXN ofrecen resortes encapsulados, capas de espuma viscoelástica y garantías de 10 años que justifican la inversión a largo plazo.</p>
+<p>El rango de precios para colchones <a href="/colchones-matrimoniales">matrimoniales</a> en Liverpool va desde <strong>$4,990 MXN</strong> (Spring Air línea básica) hasta <strong>$45,000+ MXN</strong> (Tempur-Pedic premium). El punto medio más vendido está entre $8,000 y $15,000 MXN, donde encuentras modelos Sealy Posturepedic, Serta iComfort y Spring Air premium con excelente relación calidad-precio. Para parejas que buscan el balance ideal entre calidad y presupuesto, los modelos de $10,000-12,000 MXN ofrecen resortes encapsulados, capas de espuma viscoelástica y garantías de 10 años que justifican la inversión a largo plazo.</p>
 
 <h3>Colchones King Size En Liverpool</h3>
-<p>Los colchones <a href="/colchones-king-size/">king size</a> en Liverpool arrancan desde $7,990 MXN en Spring Air hasta $65,000+ MXN en Tempur-Pedic. Liverpool tiene la mayor variedad de modelos king en exhibición de cualquier tienda en México, lo que es importante porque el king es una inversión significativa que justifica probar antes de comprar. Los modelos más populares en king están entre $12,000 y $22,000 MXN: Sealy Hybrid (resortes + espuma), Serta Perfect Sleeper y Spring Air Grand Hyatt. Para el king, Liverpool es donde realmente supera a la competencia por variedad y asesoría especializada.</p>
+<p>Los colchones <a href="/colchones-king-size">king size</a> en Liverpool arrancan desde $7,990 MXN en Spring Air hasta $65,000+ MXN en Tempur-Pedic. Liverpool tiene la mayor variedad de modelos king en exhibición de cualquier tienda en México, lo que es importante porque el king es una inversión significativa que justifica probar antes de comprar. Los modelos más populares en king están entre $12,000 y $22,000 MXN: Sealy Hybrid (resortes + espuma), Serta Perfect Sleeper y Spring Air Grand Hyatt. Para el king, Liverpool es donde realmente supera a la competencia por variedad y asesoría especializada.</p>
 
 <h3>Colchones Individuales En Liverpool</h3>
-<p>Los colchones <a href="/colchones-individuales/">individuales</a> tienen menor presencia en Liverpool respecto a matrimoniales y king. Precios desde $3,490 MXN en modelos básicos hasta $20,000+ en Tempur-Pedic individual. Para individuales de gama económica-media ($3,000-6,000), las marcas online como Luuna ($5,990) y Emma ($5,999 en oferta) ofrecen mejor relación calidad-precio que Liverpool. Donde Liverpool claramente sí gana en la categoría de individuales es en modelos ortopédicos premium de Sealy y Serta con soporte especializado para personas con problemas de espalda.</p>
+<p>Los colchones <a href="/colchones-individuales">individuales</a> tienen menor presencia en Liverpool respecto a matrimoniales y king. Precios desde $3,490 MXN en modelos básicos hasta $20,000+ en Tempur-Pedic individual. Para individuales de gama económica-media ($3,000-6,000), las marcas online como Luuna ($5,990) y Emma ($5,999 en oferta) ofrecen mejor relación calidad-precio que Liverpool. Donde Liverpool claramente sí gana en la categoría de individuales es en modelos ortopédicos premium de Sealy y Serta con soporte especializado para personas con problemas de espalda.</p>
 
     </div>
   </div>
@@ -150,7 +183,7 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div class="prose" style="font-family:Inter,sans-serif;font-size:.88rem;line-height:1.75;color:var(--text2)">
       
 <h3>Monedero Liverpool: Puntos Que Sí Valen</h3>
-<p>Cada compra en Liverpool genera <strong>puntos Monedero</strong> equivalentes al 3-5% del precio. En un colchón de \$15,000 MXN, eso son \$450-750 en puntos que puedes usar en tu siguiente compra de sábanas, almohadas o protectores. Con tarjeta Liverpool, los puntos aumentan al 5-7% y tienes acceso a preventa exclusiva en temporadas como <a href="/hot-sale-colchones/">Hot Sale</a> y Buen Fin. La tarjeta Liverpool también ofrece MSI exclusivos de 3-18 meses que no están disponibles con tarjetas bancarias regulares en muchos modelos premium.</p>
+<p>Cada compra en Liverpool genera <strong>puntos Monedero</strong> equivalentes al 3-5% del precio. En un colchón de \$15,000 MXN, eso son \$450-750 en puntos que puedes usar en tu siguiente compra de sábanas, almohadas o protectores. Con tarjeta Liverpool, los puntos aumentan al 5-7% y tienes acceso a preventa exclusiva en temporadas como <a href="/hot-sale-colchones">Hot Sale</a> y Buen Fin. La tarjeta Liverpool también ofrece MSI exclusivos de 3-18 meses que no están disponibles con tarjetas bancarias regulares en muchos modelos premium.</p>
 
 <h3>Experiencia De Compra Superior</h3>
 <p>Liverpool ofrece la mejor experiencia de compra de colchones en México: pisos de exhibición amplios donde puedes acostarte 10-15 minutos en cada modelo sin presión de vendedores, asesores capacitados por las marcas que conocen especificaciones técnicas, y garantía institucional que respalda cualquier problema post-venta. A diferencia de tiendas especializadas donde el vendedor trabaja por comisión, en Liverpool el ambiente es más relajado para tomar una decisión informada sobre una compra que usarás 8-10 años.</p>
@@ -170,10 +203,10 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div class="prose" style="font-family:Inter,sans-serif;font-size:.88rem;line-height:1.75;color:var(--text2)">
       
 <h3>¿Cuándo Hay Mejores Precios En Liverpool?</h3>
-<p>Las tres mejores temporadas para comprar colchones en Liverpool son: Venta Nocturna Liverpool (marzo y septiembre) con descuentos de 20-30% más MSI adicionales, <a href="/hot-sale-colchones/">Hot Sale</a> (mayo-junio) con descuentos de 25-40%, y Gran Barata Liverpool (julio) con liquidaciones de hasta 50% en modelos de temporada anterior. El Buen Fin (noviembre) también ofrece buenos descuentos pero con mayor afluencia y stock limitado. Nuestra recomendación es la Venta Nocturna de septiembre: buenos descuentos con menor competencia por los mejores modelos.</p>
+<p>Las tres mejores temporadas para comprar colchones en Liverpool son: Venta Nocturna Liverpool (marzo y septiembre) con descuentos de 20-30% más MSI adicionales, <a href="/hot-sale-colchones">Hot Sale</a> (mayo-junio) con descuentos de 25-40%, y Gran Barata Liverpool (julio) con liquidaciones de hasta 50% en modelos de temporada anterior. El Buen Fin (noviembre) también ofrece buenos descuentos pero con mayor afluencia y stock limitado. Nuestra recomendación es la Venta Nocturna de septiembre: buenos descuentos con menor competencia por los mejores modelos.</p>
 
 <h3>¿Liverpool Tiene Política De Devolución En Colchones?</h3>
-<p>Liverpool ofrece 30 días para cambios y devoluciones en colchones con ticket de compra y empaque original cuando es posible. La política es más flexible que Coppel pero no se compara con los 100 días de prueba de <a href="/luuna-colchones/">Luuna</a> y <a href="/emma-colchones/">Emma</a>. Para colchones premium de \$15,000+ MXN, recomendamos consultar con el asesor de ventas las condiciones específicas de devolución del modelo que estás considerando, ya que algunos modelos de lujo tienen políticas diferentes.</p>
+<p>Liverpool ofrece 30 días para cambios y devoluciones en colchones con ticket de compra y empaque original cuando es posible. La política es más flexible que Coppel pero no se compara con los 100 días de prueba de <a href="/luuna-colchones">Luuna</a> y <a href="/emma-colchones">Emma</a>. Para colchones premium de \$15,000+ MXN, recomendamos consultar con el asesor de ventas las condiciones específicas de devolución del modelo que estás considerando, ya que algunos modelos de lujo tienen políticas diferentes.</p>
 
 <h3>¿Liverpool O Compra Online Para Colchones?</h3>
 <p>Liverpool es ideal para: personas que necesitan probar firmeza antes de comprar, quienes buscan marcas premium como Sealy o Tempur-Pedic no disponibles online, y compradores que valoran el servicio post-venta institucional. Compra online (Luuna, Emma) es mejor para: presupuestos de \$5,000-12,000 MXN donde la relación calidad-precio es superior, personas cómodas comprando sin probar físicamente, y quienes valoran el periodo de prueba de 100 noches. Ambos canales tienen mérito — la mejor opción depende de tu perfil y prioridades como comprador.</p>
@@ -185,7 +218,7 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>En la mayoría de los casos, Liverpool ofrece el servicio de retiro de colchón anterior como parte del servicio de entrega, aunque puede tener un costo adicional de $300-500 MXN dependiendo de la sucursal y la zona. Este servicio es valioso porque deshacerte de un colchón viejo por tu cuenta es complicado: no cabe en la basura regular, los servicios de recolección de muebles pueden tardar semanas, y llevarlo a un centro de reciclaje requiere transporte que muchas familias no tienen. Pregunta al momento de la compra si el retiro está incluido o cuál es el costo para tu zona, ya que algunas promociones de temporada lo incluyen gratuitamente como incentivo adicional de compra.</p>
 
 <h3>¿Liverpool Tiene Colchones Ortopédicos?</h3>
-<p>Sí, Liverpool tiene la mejor selección de colchones <a href="/colchones-ortopedicos/">ortopédicos</a> en el mercado mexicano retail. Los modelos Sealy Posturepedic están diseñados específicamente para soporte ortopédico con zona reforzada en la columna. Serta Perfect Sleeper tiene certificación de la National Sleep Foundation americana. Para personas con <a href="/colchon-dolor-espalda/">dolor de espalda</a> crónico, la posibilidad de probar modelos ortopédicos premium en Liverpool antes de comprar es invaluable — un colchón que se siente bien 5 minutos en tienda generalmente se siente bien 8 horas en casa. Los precios de modelos ortopédicos premium arrancan desde $12,000 MXN en matrimonial.</p>
+<p>Sí, Liverpool tiene la mejor selección de colchones <a href="/colchones-ortopedicos">ortopédicos</a> en el mercado mexicano retail. Los modelos Sealy Posturepedic están diseñados específicamente para soporte ortopédico con zona reforzada en la columna. Serta Perfect Sleeper tiene certificación de la National Sleep Foundation americana. Para personas con <a href="/colchon-dolor-espalda">dolor de espalda</a> crónico, la posibilidad de probar modelos ortopédicos premium en Liverpool antes de comprar es invaluable — un colchón que se siente bien 5 minutos en tienda generalmente se siente bien 8 horas en casa. Los precios de modelos ortopédicos premium arrancan desde $12,000 MXN en matrimonial.</p>
 
 <h3>¿Cómo Elegir Entre Tantas Opciones En Liverpool?</h3>
 <p>Liverpool tiene la mayor variedad de colchones en México y eso puede ser abrumador. Nuestra recomendación para maximizar tu visita: primero, define tu presupuesto máximo antes de entrar a la tienda. Segundo, acuéstate en al menos 5 colchones diferentes durante mínimo 3 minutos cada uno en tu posición habitual de sueño. Tercero, pide al asesor que te muestre modelos específicamente en tu rango de precio — no permitas que te suba el presupuesto gradualmente con argumentos de venta sobre modelos más caros. Finalmente, toma nota de los modelos que te gustaron, ve a casa y compara precios online antes de regresar a comprar. La decisión sobre un colchón que usarás una década merece al menos 48 horas de reflexión personal después de probarlos detenidamente en tienda.</p>
@@ -205,41 +238,57 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Categorías</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/mejores-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
-        <a href="/colchones-matrimoniales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
-        <a href="/colchones-king-size/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
-        <a href="/colchones-individuales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
+        <a href="/mejores-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
+        <a href="/colchones-matrimoniales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
+        <a href="/colchones-king-size" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
+        <a href="/colchones-individuales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Marcas</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/luuna-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
-        <a href="/emma-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
-        <a href="/nooz-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
-        <a href="/spring-air-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
+        <a href="/luuna-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
+        <a href="/emma-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
+        <a href="/nooz-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
+        <a href="/spring-air-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Recursos</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/guia-compra-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
-        <a href="/comparativas/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
-        <a href="/donde-comprar-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
-        <a href="/colchones-para-dolor-espalda/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
+        <a href="/guia-compra-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
+        <a href="/luuna-vs-emma" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
+        <a href="/donde-comprar" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
+        <a href="/colchon-dolor-espalda" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
       </div>
     </div>
   </div>
   <div style="max-width:1100px;margin:2rem auto 0;padding-top:1.5rem;border-top:1px solid var(--rim);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
     <p style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3)">© 2026 Duerme Bien. Todos los derechos reservados.</p>
     <div style="display:flex;gap:1.5rem">
-      <a href="/aviso-legal/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
-      <a href="/politica-privacidad/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
-      <a href="/divulgacion-afiliados/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
     </div>
   </div>
-  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/divulgacion-afiliados/" style="color:var(--text3)">Más información</a>.</p>
+  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/" style="color:var(--text3)">Más información</a>.</p>
 </footer>
 <script>(function(){const o=new IntersectionObserver(function(e){e.forEach(function(i){if(i.isIntersecting){i.target.classList.add("visible");o.unobserve(i.target)}})},{threshold:.1});document.querySelectorAll(".fade-in").forEach(function(el){o.observe(el)})})();</script>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const btn=document.querySelector('.menu-btn');
+  const links=document.querySelector('.nav-links');
+  const overlay=document.querySelector('.nav-overlay');
+  if(!btn||!links)return;
+  const toggle=()=>{links.classList.toggle('open');if(overlay)overlay.classList.toggle('open');};
+  btn.addEventListener('click',toggle);
+  if(overlay)overlay.addEventListener('click',toggle);
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    links.classList.remove('open');if(overlay)overlay.classList.remove('open');
+  }));
+});
+</script>
+
 </body>
 </html>

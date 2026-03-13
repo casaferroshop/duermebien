@@ -33,7 +33,37 @@ a{color:inherit}
 .prose a{color:var(--cyan);text-decoration:underline;text-underline-offset:2px}
 .prose blockquote{border-left:3px solid var(--accent);padding:.5rem 1rem;margin:.8rem 0;background:var(--deep);border-radius:0 var(--r) var(--r) 0}
 @keyframes dotPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.4}}
-  </style>
+  
+/* ═══ MOBILE MENU FIX ═══ */
+.nav{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid var(--rim)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 1rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-weight:700;font-size:1rem;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:.4rem}
+.nl-sq{width:20px;height:20px;border:2px solid var(--accent);border-radius:4px;display:inline-block}
+.nav-links{display:flex;gap:.3rem;align-items:center}
+.nav-lnk{font-size:.75rem;color:var(--text2);text-decoration:none;padding:.4rem .6rem;border-radius:var(--r);transition:all .15s}
+.nav-lnk:hover{background:var(--deep);color:var(--text)}
+.nav-cta{font-size:.7rem;background:var(--accent);color:#fff!important;padding:.4rem .8rem;border-radius:var(--r);text-decoration:none;font-weight:600;white-space:nowrap}
+.menu-btn{display:none;background:none;border:none;font-size:1.4rem;cursor:pointer;padding:.5rem;color:var(--text)}
+.nav-overlay{display:none}
+
+@media(max-width:768px){
+  .nav-links{
+    display:none;position:fixed;top:56px;left:0;right:0;bottom:0;
+    background:#fff;flex-direction:column;padding:1.5rem;gap:0;
+    overflow-y:auto;z-index:999;
+    border-top:1px solid var(--rim);
+    animation:slideDown .2s ease
+  }
+  .nav-links.open{display:flex}
+  .nav-lnk{font-size:.95rem;padding:.8rem 1rem;border-bottom:1px solid var(--rim);width:100%;border-radius:0}
+  .nav-cta{margin-top:.5rem;text-align:center;padding:.7rem 1rem;font-size:.9rem;border-radius:var(--r)}
+  .menu-btn{display:block}
+  .nav-overlay{position:fixed;top:56px;left:0;right:0;bottom:0;background:rgba(0,0,0,.3);z-index:998}
+  .nav-overlay.open{display:block}
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+</style>
 
   <meta property="og:title" content="Los Mejores Colchones en México 2026 — Guía Independiente | Duerme Bien">
   <meta property="og:description" content="Comparamos los mejores colchones de México: Luuna, Emma, Spring Air, Nooz y más. Precios reales, pruebas de firmeza y datos de Profeco. Guía 100% independiente.">
@@ -51,18 +81,20 @@ a{color:inherit}
 <body>
 
 <!-- NAV -->
+<div class="nav-overlay"></div>
 <nav class="nav" id="main-nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo"><span class="nl-sq"></span> Duerme Bien</a>
     <div class="nav-links">
-      <a href="/mejores-colchones/" class="nav-lnk">Mejores Colchones</a>
-      <a href="/colchones-matrimoniales/" class="nav-lnk">Matrimoniales</a>
-      <a href="/colchones-king-size/" class="nav-lnk">King Size</a>
-      <a href="/comparativas/" class="nav-lnk">Comparativas</a>
-      <a href="/guia-compra-colchones/" class="nav-lnk">Guía de Compra</a>
-      <a href="/mejores-colchones/" class="nav-cta">Ver Top 10</a>
+      <a href="/mejores-colchones" class="nav-lnk">Mejores Colchones</a>
+      <a href="/colchones-matrimoniales" class="nav-lnk">Matrimoniales</a>
+      <a href="/colchones-king-size" class="nav-lnk">King Size</a>
+      <a href="/luuna-vs-emma" class="nav-lnk">Comparativas</a>
+      <a href="/guia-compra-colchones" class="nav-lnk">Guía de Compra</a>
+      <a href="/marcas-de-colchones" class="nav-lnk">Marcas</a>
+      <a href="/mejores-colchones" class="nav-cta">Ver Top 10</a>
     </div>
-    <button class="mob-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="menu-btn" aria-label="Menú">☰</button>
   </div>
 </nav>
 <style>
@@ -150,16 +182,16 @@ a{color:inherit}
       <h3>Cómo Evaluamos Cada Colchón</h3>
       <p>Nuestra metodología de evaluación se basa en cinco criterios ponderados que reflejan lo que realmente importa al momento de elegir un colchón. Primero analizamos la <strong>calidad de materiales</strong> (25% del puntaje): tipo de espuma, densidad, certificaciones como CertiPUR-US, y durabilidad reportada por usuarios después de 12+ meses de uso. Un colchón de memory foam con densidad menor a 40 kg/m³ pierde puntos automáticamente porque se deforma más rápido.</p>
 
-      <p>El segundo criterio es <strong>soporte y firmeza</strong> (25%): evaluamos si el colchón mantiene la columna vertebral alineada en las tres posiciones principales de sueño — de lado, boca arriba y boca abajo. Los colchones que solo funcionan bien en una posición pierden puntos. Por ejemplo, el <a href="/reviews-marcas/luuna/">Luuna Original</a> destaca en posición de lado gracias a sus 3 capas de espuma progresiva, pero puede sentirse demasiado suave para quienes duermen boca abajo y pesan más de 90 kg.</p>
+      <p>El segundo criterio es <strong>soporte y firmeza</strong> (25%): evaluamos si el colchón mantiene la columna vertebral alineada en las tres posiciones principales de sueño — de lado, boca arriba y boca abajo. Los colchones que solo funcionan bien en una posición pierden puntos. Por ejemplo, el <a href="/luuna-colchones">Luuna Original</a> destaca en posición de lado gracias a sus 3 capas de espuma progresiva, pero puede sentirse demasiado suave para quienes duermen boca abajo y pesan más de 90 kg.</p>
       <div class="aff-cta" style="display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0 1rem;padding:.6rem .8rem;background:rgba(255,255,255,.04);border:1px solid var(--rim);border-radius:10px"><a href="https://www.mercadolibre.com.mx/colchon-matrimonial-luuna-original-firme-en-caja-coolingtech/up/MLMU1487168702" target="_blank" rel="nofollow sponsored noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:Inter,sans-serif;font-size:.75rem;font-weight:600;color:#fff;background:#3483FA;padding:.4rem 1rem;border-radius:8px;text-decoration:none;letter-spacing:.02em;transition:all .2s">Ver en MercadoLibre <span style="font-size:.65rem">↗</span></a><a href="https://luuna.mx/comprar/colchon-luuna-original" target="_blank" rel="nofollow sponsored noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:Inter,sans-serif;font-size:.75rem;font-weight:600;color:#fff;background:#1a1a2e;padding:.4rem 1rem;border-radius:8px;text-decoration:none;letter-spacing:.02em;transition:all .2s">Ver en Luuna.mx <span style="font-size:.65rem">↗</span></a></div>
 
-      <p>Tercero, evaluamos la <strong>relación precio-valor</strong> (20%): un colchón de $45,000 MXN puede ser excelente, pero si un modelo de $10,000 ofrece el 85% de la experiencia, el más barato gana en esta categoría. Aquí es donde marcas como <a href="/reviews-marcas/nooz/">Nooz</a> (desde $2,919 MXN) y <a href="/reviews-marcas/luuna/">Luuna Basics</a> (desde $3,095 MXN) brillan particularmente.</p>
+      <p>Tercero, evaluamos la <strong>relación precio-valor</strong> (20%): un colchón de $45,000 MXN puede ser excelente, pero si un modelo de $10,000 ofrece el 85% de la experiencia, el más barato gana en esta categoría. Aquí es donde marcas como <a href="/nooz-colchones">Nooz</a> (desde $2,919 MXN) y <a href="/luuna-colchones">Luuna Basics</a> (desde $3,095 MXN) brillan particularmente.</p>
       <div class="aff-cta" style="display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0 1rem;padding:.6rem .8rem;background:rgba(255,255,255,.04);border:1px solid var(--rim);border-radius:10px"><a href="https://www.mercadolibre.com.mx/colchon-en-caja-luuna-basics-1-100-espuma-matrimonial-color-azul-marino/p/MLM23606237" target="_blank" rel="nofollow sponsored noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:Inter,sans-serif;font-size:.75rem;font-weight:600;color:#fff;background:#3483FA;padding:.4rem 1rem;border-radius:8px;text-decoration:none;letter-spacing:.02em;transition:all .2s">Ver en MercadoLibre <span style="font-size:.65rem">↗</span></a><a href="https://luuna.mx/comprar/colchon-luuna-basics-1" target="_blank" rel="nofollow sponsored noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:Inter,sans-serif;font-size:.75rem;font-weight:600;color:#fff;background:#1a1a2e;padding:.4rem 1rem;border-radius:8px;text-decoration:none;letter-spacing:.02em;transition:all .2s">Ver en Luuna.mx <span style="font-size:.65rem">↗</span></a></div>
 
       <p>Cuarto, la <strong>experiencia de compra</strong> (15%): período de prueba (100 noches es el estándar en marcas DTC), política de devolución, garantía (10 años mínimo aceptable), y disponibilidad en tiendas físicas para quien quiera probarlo antes. Finalmente, las <strong>reseñas reales de usuarios</strong> (15%): no las del sitio de la marca (que pueden ser filtradas), sino las de Amazon MX, MercadoLibre, y foros como Reddit donde los usuarios comparten experiencias honestas después de meses de uso.</p>
 
       <h3>Datos de Profeco que Deberías Conocer</h3>
-      <p>La Procuraduría Federal del Consumidor (Profeco) ha realizado múltiples estudios sobre colchones en México. En su revista del consumidor, Profeco evaluó marcas como <a href="/marcas-tradicionales/spring-air/">Spring Air</a>, <a href="/comparativas/sealy-vs-serta-vs-terapedic/">Sealy</a> y Restonic en criterios de durabilidad, soporte lumbar y resistencia al hundimiento. Las marcas que consistentemente obtienen buenas evaluaciones de Profeco reciben un distintivo especial en nuestras comparativas. Esto te da una capa extra de confianza más allá de nuestra propia evaluación.</p>
+      <p>La Procuraduría Federal del Consumidor (Profeco) ha realizado múltiples estudios sobre colchones en México. En su revista del consumidor, Profeco evaluó marcas como <a href="/spring-air-colchones">Spring Air</a>, <a href="/luuna-vs-emmasealy-vs-serta-vs-terapedic">Sealy</a> y Restonic en criterios de durabilidad, soporte lumbar y resistencia al hundimiento. Las marcas que consistentemente obtienen buenas evaluaciones de Profeco reciben un distintivo especial en nuestras comparativas. Esto te da una capa extra de confianza más allá de nuestra propia evaluación.</p>
     </div>
   </div>
 </section>
@@ -206,8 +238,8 @@ a{color:inherit}
             <div style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--red);display:flex;gap:.3rem;margin-bottom:.15rem"><span>-</span> Puede sentirse suave para personas de +95 kg</div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:.4rem">
-            <a href="/reviews-marcas/luuna/" style="display:block;text-align:center;font-family:Inter,sans-serif;font-size:.72rem;font-weight:700;padding:.5rem;border-radius:100px;text-decoration:none;transition:all .2s;background:var(--accent);color:#fff;border:1px solid var(--accent)">Ver Review</a>
-            <a href="/mejores-colchones/" style="display:block;text-align:center;font-family:Inter,sans-serif;font-size:.72rem;font-weight:700;padding:.5rem;border-radius:100px;text-decoration:none;transition:all .2s;background:transparent;color:var(--accent);border:1px solid var(--accent)">Comparar</a>
+            <a href="/luuna-colchones" style="display:block;text-align:center;font-family:Inter,sans-serif;font-size:.72rem;font-weight:700;padding:.5rem;border-radius:100px;text-decoration:none;transition:all .2s;background:var(--accent);color:#fff;border:1px solid var(--accent)">Ver Review</a>
+            <a href="/mejores-colchones" style="display:block;text-align:center;font-family:Inter,sans-serif;font-size:.72rem;font-weight:700;padding:.5rem;border-radius:100px;text-decoration:none;transition:all .2s;background:transparent;color:var(--accent);border:1px solid var(--accent)">Comparar</a>
           </div>
         </div>
       </div>
@@ -241,8 +273,8 @@ a{color:inherit}
             <div style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--red);display:flex;gap:.3rem;margin-bottom:.15rem"><span>-</span> Precio elevado vs competencia DTC</div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:.4rem">
-            <a href="/reviews-marcas/emma/" style="display:block;text-align:center;font-family:Inter,sans-serif;font-size:.72rem;font-weight:700;padding:.5rem;border-radius:100px;text-decoration:none;transition:all .2s;background:var(--accent);color:#fff;border:1px solid var(--accent)">Ver Review</a>
-            <a href="/comparativas/luuna-vs-emma-vs-nooz/" style="display:block;text-align:center;font-family:Inter,sans-serif;font-size:.72rem;font-weight:700;padding:.5rem;border-radius:100px;text-decoration:none;transition:all .2s;background:transparent;color:var(--accent);border:1px solid var(--accent)">Comparar</a>
+            <a href="/emma-colchones" style="display:block;text-align:center;font-family:Inter,sans-serif;font-size:.72rem;font-weight:700;padding:.5rem;border-radius:100px;text-decoration:none;transition:all .2s;background:var(--accent);color:#fff;border:1px solid var(--accent)">Ver Review</a>
+            <a href="/luuna-vs-emmaluuna-vs-emma-vs-nooz" style="display:block;text-align:center;font-family:Inter,sans-serif;font-size:.72rem;font-weight:700;padding:.5rem;border-radius:100px;text-decoration:none;transition:all .2s;background:transparent;color:var(--accent);border:1px solid var(--accent)">Comparar</a>
           </div>
         </div>
       </div>
@@ -276,15 +308,15 @@ a{color:inherit}
             <div style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--red);display:flex;gap:.3rem;margin-bottom:.15rem"><span>-</span> Menos capas de soporte que Luuna/Emma</div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:.4rem">
-            <a href="/reviews-marcas/nooz/" style="display:block;text-align:center;font-family:Inter,sans-serif;font-size:.72rem;font-weight:700;padding:.5rem;border-radius:100px;text-decoration:none;transition:all .2s;background:var(--accent);color:#fff;border:1px solid var(--accent)">Ver Review</a>
-            <a href="/comparativas/luuna-vs-emma-vs-nooz/" style="display:block;text-align:center;font-family:Inter,sans-serif;font-size:.72rem;font-weight:700;padding:.5rem;border-radius:100px;text-decoration:none;transition:all .2s;background:transparent;color:var(--accent);border:1px solid var(--accent)">Comparar</a>
+            <a href="/nooz-colchones" style="display:block;text-align:center;font-family:Inter,sans-serif;font-size:.72rem;font-weight:700;padding:.5rem;border-radius:100px;text-decoration:none;transition:all .2s;background:var(--accent);color:#fff;border:1px solid var(--accent)">Ver Review</a>
+            <a href="/luuna-vs-emmaluuna-vs-emma-vs-nooz" style="display:block;text-align:center;font-family:Inter,sans-serif;font-size:.72rem;font-weight:700;padding:.5rem;border-radius:100px;text-decoration:none;transition:all .2s;background:transparent;color:var(--accent);border:1px solid var(--accent)">Comparar</a>
           </div>
         </div>
       </div>
 
     </div>
 
-    <p style="font-family:Inter,sans-serif;font-size:.85rem;color:var(--text2);margin-top:1.5rem;text-align:center">Consulta nuestra <a href="/mejores-colchones/" style="color:var(--cyan);text-decoration:underline">comparativa completa de los 13 mejores colchones en México</a> con tabla detallada.</p>
+    <p style="font-family:Inter,sans-serif;font-size:.85rem;color:var(--text2);margin-top:1.5rem;text-align:center">Consulta nuestra <a href="/mejores-colchones" style="color:var(--cyan);text-decoration:underline">comparativa completa de los 13 mejores colchones en México</a> con tabla detallada.</p>
       <div class="aff-cta" style="display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0 1rem;padding:.6rem .8rem;background:rgba(255,255,255,.04);border:1px solid var(--rim);border-radius:10px"><a href="https://www.mercadolibre.com.mx/colchon-de-resortesmemory-foam-emma-premium-hybrid-matrimonial/p/MLM19361500" target="_blank" rel="nofollow sponsored noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:Inter,sans-serif;font-size:.75rem;font-weight:600;color:#fff;background:#3483FA;padding:.4rem 1rem;border-radius:8px;text-decoration:none;letter-spacing:.02em;transition:all .2s">Ver en MercadoLibre <span style="font-size:.65rem">↗</span></a><a href="https://www.emma-colchon.com.mx/product/emma-hybrid-premium/" target="_blank" rel="nofollow sponsored noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:Inter,sans-serif;font-size:.75rem;font-weight:600;color:#fff;background:#1a1a2e;padding:.4rem 1rem;border-radius:8px;text-decoration:none;letter-spacing:.02em;transition:all .2s">Ver en Emma.mx <span style="font-size:.65rem">↗</span></a></div>
   </div>
 </section>
@@ -302,25 +334,25 @@ a{color:inherit}
     </div>
     <h2 style="font-family:Bebas Neue,sans-serif;font-size:clamp(2rem,5vw,3.5rem);letter-spacing:.03em;line-height:.9;color:var(--text);margin-bottom:1.5rem">¿Cómo Elegir el Colchón Perfecto?</h2>
     <div class="prose" style="font-family:Inter,sans-serif;font-size:.88rem;font-weight:300;color:var(--text2);line-height:1.7">
-      <p>Elegir un colchón en México puede ser abrumador. Hay más de 40 marcas compitiendo por tu atención, desde las tradicionales como <a href="/marcas-tradicionales/spring-air/">Spring Air</a> y <a href="/marcas-tradicionales/restonic/">Restonic</a> (con décadas en el mercado) hasta las nuevas marcas directas al consumidor (DTC) como <a href="/reviews-marcas/luuna/">Luuna</a>, <a href="/reviews-marcas/emma/">Emma</a> y <a href="/reviews-marcas/nooz/">Nooz</a> que venden exclusivamente en línea a precios 30-50% menores.</p>
+      <p>Elegir un colchón en México puede ser abrumador. Hay más de 40 marcas compitiendo por tu atención, desde las tradicionales como <a href="/spring-air-colchones">Spring Air</a> y <a href="/restonic-colchones">Restonic</a> (con décadas en el mercado) hasta las nuevas marcas directas al consumidor (DTC) como <a href="/luuna-colchones">Luuna</a>, <a href="/emma-colchones">Emma</a> y <a href="/nooz-colchones">Nooz</a> que venden exclusivamente en línea a precios 30-50% menores.</p>
 
       <h3>Paso 1: Define Tu Presupuesto Real</h3>
       <p>El rango de precios de colchones matrimoniales en México es enorme: va desde $2,919 MXN (Nooz Essential) hasta $45,829 MXN (Emma Hybrid Premium). Pero la buena noticia es que no necesitas gastar una fortuna para dormir bien. Nuestro análisis muestra que el punto óptimo de relación calidad-precio está entre <strong>$5,000 y $15,000 MXN</strong> para un colchón matrimonial. En este rango encuentras modelos con memory foam de calidad, períodos de prueba de 100 noches, y garantías de 10+ años.</p>
 
-      <p>Si tu presupuesto es más ajustado, modelos como el <a href="/reviews-marcas/nooz/">Nooz Essential</a> (desde $2,919 MXN) o el <a href="/reviews-marcas/luuna/">Luuna Basics 1</a> (desde $3,095 MXN) ofrecen una experiencia de sueño significativamente mejor que los colchones de resortes básicos que encontrarías en una mueblería local al mismo precio. Si puedes estirar el presupuesto por encima de $15,000, el <a href="/reviews-marcas/emma/">Emma Hybrid Premium</a> combina resortes ensacados con espuma premium — una combinación que las marcas tradicionales cobran arriba de $25,000.</p>
+      <p>Si tu presupuesto es más ajustado, modelos como el <a href="/nooz-colchones">Nooz Essential</a> (desde $2,919 MXN) o el <a href="/luuna-colchones">Luuna Basics 1</a> (desde $3,095 MXN) ofrecen una experiencia de sueño significativamente mejor que los colchones de resortes básicos que encontrarías en una mueblería local al mismo precio. Si puedes estirar el presupuesto por encima de $15,000, el <a href="/emma-colchones">Emma Hybrid Premium</a> combina resortes ensacados con espuma premium — una combinación que las marcas tradicionales cobran arriba de $25,000.</p>
 
       <h3>Paso 2: Identifica Tu Posición de Sueño</h3>
       <p>Tu posición al dormir determina qué nivel de firmeza necesitas, y esto no es negociable. Un colchón demasiado firme para tu posición causa puntos de presión en hombros y caderas; uno demasiado suave deja que tu columna se curve de forma antinatural, generando dolor de espalda que empeora con el tiempo.</p>
 
-      <p>Si duermes <strong>de lado</strong> (la posición más común — alrededor del 60% de los mexicanos la prefieren), necesitas un colchón medio-suave a medio. Las capas superiores deben ceder lo suficiente para que tus hombros y caderas se hundan ligeramente, manteniendo tu columna recta. El <a href="/reviews-marcas/luuna/">Luuna Original</a> y el <a href="/reviews-marcas/emma/">Emma Hybrid Deluxe Cooling</a> son especialmente buenos para esta posición.</p>
+      <p>Si duermes <strong>de lado</strong> (la posición más común — alrededor del 60% de los mexicanos la prefieren), necesitas un colchón medio-suave a medio. Las capas superiores deben ceder lo suficiente para que tus hombros y caderas se hundan ligeramente, manteniendo tu columna recta. El <a href="/luuna-colchones">Luuna Original</a> y el <a href="/emma-colchones">Emma Hybrid Deluxe Cooling</a> son especialmente buenos para esta posición.</p>
       <div class="aff-cta" style="display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0 1rem;padding:.6rem .8rem;background:rgba(255,255,255,.04);border:1px solid var(--rim);border-radius:10px"><a href="https://www.emma-colchon.com.mx/product/colchon-deluxe-cooling/" target="_blank" rel="nofollow sponsored noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:Inter,sans-serif;font-size:.75rem;font-weight:600;color:#fff;background:#1a1a2e;padding:.4rem 1rem;border-radius:8px;text-decoration:none;letter-spacing:.02em;transition:all .2s">Ver en Emma.mx <span style="font-size:.65rem">↗</span></a></div>
 
-      <p>Si duermes <strong>boca arriba</strong>, la firmeza media es tu mejor opción. Necesitas soporte lumbar suficiente para que no se forme un hueco bajo tu espalda baja. El <a href="/marcas-tradicionales/spring-air/">Spring Air Dreams In A Box Therapy</a> fue diseñado específicamente para esto — su capa terapéutica refuerza la zona lumbar.</p>
+      <p>Si duermes <strong>boca arriba</strong>, la firmeza media es tu mejor opción. Necesitas soporte lumbar suficiente para que no se forme un hueco bajo tu espalda baja. El <a href="/spring-air-colchones">Spring Air Dreams In A Box Therapy</a> fue diseñado específicamente para esto — su capa terapéutica refuerza la zona lumbar.</p>
 
-      <p>Si duermes <strong>boca abajo</strong>, necesitas firmeza media-alta. Un colchón suave hundirá tu pelvis hacia abajo, arqueando tu columna en la dirección incorrecta. Aquí las marcas tradicionales de resortes como <a href="/comparativas/sealy-vs-serta-vs-terapedic/">Sealy</a> y <a href="/marcas-tradicionales/restonic/">Restonic</a> pueden ser mejor opción que las marcas DTC de espuma pura.</p>
+      <p>Si duermes <strong>boca abajo</strong>, necesitas firmeza media-alta. Un colchón suave hundirá tu pelvis hacia abajo, arqueando tu columna en la dirección incorrecta. Aquí las marcas tradicionales de resortes como <a href="/luuna-vs-emmasealy-vs-serta-vs-terapedic">Sealy</a> y <a href="/restonic-colchones">Restonic</a> pueden ser mejor opción que las marcas DTC de espuma pura.</p>
 
       <h3>Paso 3: Elige el Tamaño Correcto</h3>
-      <p>Las <a href="/medidas-colchones/">medidas de colchones en México</a> siguen un estándar ligeramente diferente al de Estados Unidos. Un colchón matrimonial estándar mide 135 x 190 cm, mientras que el King Size mide 200 x 200 cm. Si duermes en pareja y ambos miden más de 1.70 m, el matrimonial les va a quedar corto — considera al menos un Queen (150 x 200 cm) o idealmente un <a href="/colchones-king-size/">King Size</a>. La diferencia de precio entre matrimonial y King suele ser de $2,000-5,000 MXN, una inversión que vale la pena considerando que pasarás 8 horas diarias en ese colchón durante los próximos 8-10 años.</p>
+      <p>Las <a href="/medidas-de-colchones">medidas de colchones en México</a> siguen un estándar ligeramente diferente al de Estados Unidos. Un colchón matrimonial estándar mide 135 x 190 cm, mientras que el King Size mide 200 x 200 cm. Si duermes en pareja y ambos miden más de 1.70 m, el matrimonial les va a quedar corto — considera al menos un Queen (150 x 200 cm) o idealmente un <a href="/colchones-king-size">King Size</a>. La diferencia de precio entre matrimonial y King suele ser de $2,000-5,000 MXN, una inversión que vale la pena considerando que pasarás 8 horas diarias en ese colchón durante los próximos 8-10 años.</p>
     </div>
   </div>
 </section>
@@ -337,16 +369,16 @@ a{color:inherit}
       <p>No todos los colchones son iguales, y no existe un "mejor colchón" universal. Lo que funciona perfecto para una pareja joven puede ser terrible para alguien con dolor de espalda crónico. Por eso organizamos nuestras comparativas en categorías específicas que te ayudan a encontrar exactamente lo que necesitas sin leer 50 páginas de contenido irrelevante.</p>
 
       <h3>Colchones Matrimoniales</h3>
-      <p>La categoría más buscada en México con más de 135,000 búsquedas mensuales. Nuestro <a href="/colchones-matrimoniales/">ranking de colchones matrimoniales</a> compara los 8 mejores modelos disponibles, desde el Nooz Essential ($2,919 MXN) hasta el Emma Hybrid Premium ($19,149 MXN). Incluimos una guía especial sobre si vale la pena comprar el combo <a href="/colchones-matrimoniales/colchon-matrimonial-con-box/">colchón matrimonial con box</a> — en algunos casos la base no aporta nada al soporte real del colchón y solo incrementa el precio.</p>
+      <p>La categoría más buscada en México con más de 135,000 búsquedas mensuales. Nuestro <a href="/colchones-matrimoniales">ranking de colchones matrimoniales</a> compara los 8 mejores modelos disponibles, desde el Nooz Essential ($2,919 MXN) hasta el Emma Hybrid Premium ($19,149 MXN). Incluimos una guía especial sobre si vale la pena comprar el combo <a href="/box-colchon-matrimonial">colchón matrimonial con box</a> — en algunos casos la base no aporta nada al soporte real del colchón y solo incrementa el precio.</p>
 
       <h3>Colchones King Size</h3>
-      <p>Si tienes el espacio y el presupuesto, un <a href="/colchones-king-size/">colchón King Size</a> transforma completamente tu experiencia de sueño en pareja. Con 200 x 200 cm, cada persona tiene el equivalente a un colchón individual completo. Nuestro análisis muestra que el diferencial de precio promedio entre matrimonial y King es del 35-45% — en marcas DTC como Luuna, esto significa pasar de $10,319 a $15,999, una diferencia de $5,680 que se amortiza en menos de $2 por noche durante la vida útil del colchón.</p>
+      <p>Si tienes el espacio y el presupuesto, un <a href="/colchones-king-size">colchón King Size</a> transforma completamente tu experiencia de sueño en pareja. Con 200 x 200 cm, cada persona tiene el equivalente a un colchón individual completo. Nuestro análisis muestra que el diferencial de precio promedio entre matrimonial y King es del 35-45% — en marcas DTC como Luuna, esto significa pasar de $10,319 a $15,999, una diferencia de $5,680 que se amortiza en menos de $2 por noche durante la vida útil del colchón.</p>
 
       <h3>Comparativas Head-to-Head</h3>
-      <p>Las búsquedas tipo "Marca A vs Marca B" son las que más resolvemos en Duerme Bien. Las tres comparativas más populares son <a href="/comparativas/luuna-vs-emma-vs-nooz/">Luuna vs Emma vs Nooz</a> (las tres grandes DTC), <a href="/comparativas/spring-air-vs-restonic/">Spring Air vs Restonic</a> (las tradicionales) y <a href="/comparativas/sealy-vs-serta-vs-terapedic/">Sealy vs Serta vs Terapedic</a> (las premium importadas). En cada comparativa incluimos tabla de especificaciones, diferencias de precio por tamaño, y una recomendación clara de cuál es mejor según tu perfil.</p>
+      <p>Las búsquedas tipo "Marca A vs Marca B" son las que más resolvemos en Duerme Bien. Las tres comparativas más populares son <a href="/luuna-vs-emmaluuna-vs-emma-vs-nooz">Luuna vs Emma vs Nooz</a> (las tres grandes DTC), <a href="/luuna-vs-emmaspring-air-vs-restonic">Spring Air vs Restonic</a> (las tradicionales) y <a href="/luuna-vs-emmasealy-vs-serta-vs-terapedic">Sealy vs Serta vs Terapedic</a> (las premium importadas). En cada comparativa incluimos tabla de especificaciones, diferencias de precio por tamaño, y una recomendación clara de cuál es mejor según tu perfil.</p>
 
       <h3>Colchones por Necesidad Especial</h3>
-      <p>Si tu prioridad es aliviar dolor de espalda, nuestra <a href="/salud-sueno/colchon-dolor-de-espalda/">guía de colchones para dolor de espalda</a> analiza qué firmeza, materiales y marcas recomiendan los ortopedistas mexicanos según el tipo de dolor — lumbar, cervical, ciática. También tenemos guías especializadas: <a href="/tipos-colchones/colchones-ortopedicos/">colchones ortopédicos</a>, <a href="/tipos-colchones/memory-foam-vs-resortes/">memory foam vs resortes</a>, y hasta <a href="/tipos-colchones/colchones-inflables/">colchones inflables</a> para visitas y camping.</p>
+      <p>Si tu prioridad es aliviar dolor de espalda, nuestra <a href="/colchon-dolor-espalda">guía de colchones para dolor de espalda</a> analiza qué firmeza, materiales y marcas recomiendan los ortopedistas mexicanos según el tipo de dolor — lumbar, cervical, ciática. También tenemos guías especializadas: <a href="/colchones-ortopedicos">colchones ortopédicos</a>, <a href="/memory-foam-vs-resortes">memory foam vs resortes</a>, y hasta <a href="/colchones-inflables">colchones inflables</a> para visitas y camping.</p>
     </div>
   </div>
 </section>
@@ -366,14 +398,14 @@ a{color:inherit}
       <p>Las marcas como Luuna, Emma y Nooz venden directamente desde sus sitios web. La ventaja principal es el precio: al eliminar intermediarios, ofrecen 30-50% menos que en tiendas departamentales. Además, sus períodos de prueba son los más generosos — 100 noches es el estándar, con devolución gratuita si no te convence. La desventaja es obvia: no puedes probar el colchón antes de comprarlo. Sin embargo, con el período de prueba extendido, realmente tienes más de 3 meses para decidir, lo cual es más tiempo del que tendrías con cualquier tienda física.</p>
 
       <h3>Liverpool y Coppel: MSI y Showroom</h3>
-      <p>Si prefieres ver y tocar antes de comprar, <a href="/donde-comprar/colchones-liverpool/">Liverpool</a> es tu mejor opción. Tienen exhibición de marcas como Emma, Spring Air y Sealy, y ofrecen meses sin intereses con tarjetas propias. <a href="/donde-comprar/colchones-coppel/">Coppel</a> es particularmente popular para presupuestos ajustados y ofrece su sistema de crédito Coppel Pay con hasta 24 quincenas. Los precios en ambas tiendas suelen ser 15-25% más altos que comprar directo con la marca, pero para muchos consumidores mexicanos, la tranquilidad de comprar en tienda física y pagar en mensualidades vale ese diferencial.</p>
+      <p>Si prefieres ver y tocar antes de comprar, <a href="/colchones-liverpool">Liverpool</a> es tu mejor opción. Tienen exhibición de marcas como Emma, Spring Air y Sealy, y ofrecen meses sin intereses con tarjetas propias. <a href="/colchones-coppel">Coppel</a> es particularmente popular para presupuestos ajustados y ofrece su sistema de crédito Coppel Pay con hasta 24 quincenas. Los precios en ambas tiendas suelen ser 15-25% más altos que comprar directo con la marca, pero para muchos consumidores mexicanos, la tranquilidad de comprar en tienda física y pagar en mensualidades vale ese diferencial.</p>
 
       <h3>Amazon MX y MercadoLibre</h3>
-      <p>Amazon México tiene una selección creciente de colchones en caja, especialmente de marcas como Luuna, COLORDREAMS y SLEEPLUX. La ventaja es la conveniencia de Prime (envío en 1-2 días) y la política de devolución de Amazon que es notoriamente generosa. MercadoLibre, por su parte, ofrece la compra protegida y opciones de pago con Mercado Crédito. Nuestra guía de <a href="/donde-comprar/colchones-walmart-vs-bodega-aurrera/">Walmart vs Bodega Aurrerá</a> compara precios de colchones idénticos en ambas tiendas — la diferencia puede sorprenderte.</p>
+      <p>Amazon México tiene una selección creciente de colchones en caja, especialmente de marcas como Luuna, COLORDREAMS y SLEEPLUX. La ventaja es la conveniencia de Prime (envío en 1-2 días) y la política de devolución de Amazon que es notoriamente generosa. MercadoLibre, por su parte, ofrece la compra protegida y opciones de pago con Mercado Crédito. Nuestra guía de <a href="/colchones-walmart">Walmart vs Bodega Aurrerá</a> compara precios de colchones idénticos en ambas tiendas — la diferencia puede sorprenderte.</p>
       <div class="aff-cta" style="display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0 1rem;padding:.6rem .8rem;background:rgba(255,255,255,.04);border:1px solid var(--rim);border-radius:10px"><a href="https://amzn.to/4djaqH9" target="_blank" rel="nofollow sponsored noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:Inter,sans-serif;font-size:.75rem;font-weight:600;color:#fff;background:#FF9900;padding:.4rem 1rem;border-radius:8px;text-decoration:none;letter-spacing:.02em;transition:all .2s">Ver en Amazon <span style="font-size:.65rem">↗</span></a></div>
 
       <h3>Hot Sale y Ofertas Estacionales</h3>
-      <p>Si puedes esperar, el <a href="/donde-comprar/hot-sale-colchones/">Hot Sale</a> (mayo-junio) y el Buen Fin (noviembre) son los mejores momentos para comprar colchones en México. Los descuentos reales (no inflados) suelen ser del 20-40% adicional. Las marcas DTC como Luuna y Emma ofrecen sus mejores precios del año durante estos eventos. En nuestro Hot Sale 2026 publicaremos una guía en tiempo real con los mejores descuentos verificados.</p>
+      <p>Si puedes esperar, el <a href="/hot-sale-colchones">Hot Sale</a> (mayo-junio) y el Buen Fin (noviembre) son los mejores momentos para comprar colchones en México. Los descuentos reales (no inflados) suelen ser del 20-40% adicional. Las marcas DTC como Luuna y Emma ofrecen sus mejores precios del año durante estos eventos. En nuestro Hot Sale 2026 publicaremos una guía en tiempo real con los mejores descuentos verificados.</p>
     </div>
   </div>
 </section>
@@ -390,13 +422,13 @@ a{color:inherit}
       <p>El tipo de colchón que elijas afecta directamente tu calidad de sueño, y en México las tres tecnologías principales compiten agresivamente por tu atención. Cada una tiene ventajas reales y desventajas que las marcas prefieren no mencionar. Aquí te damos la versión sin filtro.</p>
 
       <h3>Memory Foam (Espuma Viscoelástica)</h3>
-      <p>Es la tecnología detrás de Luuna, Nooz y la línea básica de Emma. El memory foam se adapta a la forma de tu cuerpo distribuyendo el peso de forma uniforme — esto elimina los puntos de presión que causan que te despiertes con hombros y caderas adoloridos. La densidad de la espuma es clave: busca espumas de 40-60 kg/m3 para durabilidad de 8+ años. Las espumas de menor densidad (comunes en colchones baratos de supermercado) se deforman en 2-3 años. La desventaja principal del memory foam en México es la retención de calor — en ciudades como Monterrey, Mérida o Acapulco donde las temperaturas nocturnas superan los 25 grados, un colchón de espuma pura puede sentirse incómodamente caliente. Marcas como Emma abordan esto con su modelo <a href="/reviews-marcas/emma/">Hybrid Deluxe Cooling</a> que incluye una capa de enfriamiento especial.</p>
+      <p>Es la tecnología detrás de Luuna, Nooz y la línea básica de Emma. El memory foam se adapta a la forma de tu cuerpo distribuyendo el peso de forma uniforme — esto elimina los puntos de presión que causan que te despiertes con hombros y caderas adoloridos. La densidad de la espuma es clave: busca espumas de 40-60 kg/m3 para durabilidad de 8+ años. Las espumas de menor densidad (comunes en colchones baratos de supermercado) se deforman en 2-3 años. La desventaja principal del memory foam en México es la retención de calor — en ciudades como Monterrey, Mérida o Acapulco donde las temperaturas nocturnas superan los 25 grados, un colchón de espuma pura puede sentirse incómodamente caliente. Marcas como Emma abordan esto con su modelo <a href="/emma-colchones">Hybrid Deluxe Cooling</a> que incluye una capa de enfriamiento especial.</p>
 
       <h3>Resortes Encapsulados (Pocket Coil)</h3>
-      <p>La tecnología tradicional modernizada. En vez de resortes conectados (los que chirrían y transfieren movimiento), los colchones modernos de resortes usan bobinas individuales envueltas en tela que se mueven independientemente. Esto significa que cuando tu pareja se mueve, tú no lo sientes. Marcas como <a href="/marcas-tradicionales/spring-air/">Spring Air</a> y <a href="/comparativas/sealy-vs-serta-vs-terapedic/">Sealy</a> han perfeccionado esta tecnología en México. Las ventajas son mayor soporte para personas de peso alto (+90 kg), mejor ventilación natural (el aire circula entre los resortes), y mayor durabilidad verificable. La desventaja es que suelen ser más caros, más pesados, y no se comprimen en caja para envío — lo que significa que necesitas delivery tradicional.</p>
+      <p>La tecnología tradicional modernizada. En vez de resortes conectados (los que chirrían y transfieren movimiento), los colchones modernos de resortes usan bobinas individuales envueltas en tela que se mueven independientemente. Esto significa que cuando tu pareja se mueve, tú no lo sientes. Marcas como <a href="/spring-air-colchones">Spring Air</a> y <a href="/luuna-vs-emmasealy-vs-serta-vs-terapedic">Sealy</a> han perfeccionado esta tecnología en México. Las ventajas son mayor soporte para personas de peso alto (+90 kg), mejor ventilación natural (el aire circula entre los resortes), y mayor durabilidad verificable. La desventaja es que suelen ser más caros, más pesados, y no se comprimen en caja para envío — lo que significa que necesitas delivery tradicional.</p>
 
       <h3>Híbrido: Lo Mejor de Ambos Mundos</h3>
-      <p>Los colchones híbridos combinan una base de resortes ensacados con capas superiores de espuma. El <a href="/reviews-marcas/emma/">Emma Hybrid Premium</a> ($19,149 MXN) y el COLORDREAMS Pro Hybrid ($8,999 MXN) son los mejores ejemplos en México. Obtienes el soporte estructural de los resortes con la adaptación corporal de la espuma. En nuestra evaluación, los híbridos obtuvieron los puntajes más altos en satisfacción general — pero también son los más caros. Si tu presupuesto lo permite, un híbrido es casi siempre la mejor opción. Lee nuestra <a href="/tipos-colchones/memory-foam-vs-resortes/">comparativa detallada Memory Foam vs Resortes</a> para decidir.</p>
+      <p>Los colchones híbridos combinan una base de resortes ensacados con capas superiores de espuma. El <a href="/emma-colchones">Emma Hybrid Premium</a> ($19,149 MXN) y el COLORDREAMS Pro Hybrid ($8,999 MXN) son los mejores ejemplos en México. Obtienes el soporte estructural de los resortes con la adaptación corporal de la espuma. En nuestra evaluación, los híbridos obtuvieron los puntajes más altos en satisfacción general — pero también son los más caros. Si tu presupuesto lo permite, un híbrido es casi siempre la mejor opción. Lee nuestra <a href="/memory-foam-vs-resortes">comparativa detallada Memory Foam vs Resortes</a> para decidir.</p>
     </div>
   </div>
 </section>
@@ -443,7 +475,7 @@ a{color:inherit}
           <span class="faq-icon" style="width:24px;height:24px;border-radius:50%;border:1.5px solid var(--rim2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.82rem;transition:all .3s;color:var(--text3)">+</span>
         </button>
         <div class="faq-a" style="max-height:0;overflow:hidden;transition:max-height .3s ease">
-          <div style="padding:0 0 1rem;font-family:Inter,sans-serif;font-size:.85rem;font-weight:300;color:var(--text2);line-height:1.7">La regla general es cada <strong>8-10 años</strong>, pero depende del material. Los colchones de espuma de alta densidad (Luuna, Emma) mantienen sus propiedades por 8-12 años. Los colchones de resortes de calidad (Spring Air, Sealy) duran 10-15 años. Los colchones económicos de espuma baja densidad (los de supermercado a $1,500 MXN) pueden deformarse en solo 2-3 años. Señales de que necesitas cambiar: te despiertas con dolor que no tenías antes, el colchón tiene hundimientos visibles de más de 3 cm, o duermes mejor en hoteles que en tu propia cama. Lee nuestra guía completa sobre <a href="/salud-sueno/cuanto-dura-un-colchon/" style="color:var(--cyan)">cuánto dura un colchón</a>.</div>
+          <div style="padding:0 0 1rem;font-family:Inter,sans-serif;font-size:.85rem;font-weight:300;color:var(--text2);line-height:1.7">La regla general es cada <strong>8-10 años</strong>, pero depende del material. Los colchones de espuma de alta densidad (Luuna, Emma) mantienen sus propiedades por 8-12 años. Los colchones de resortes de calidad (Spring Air, Sealy) duran 10-15 años. Los colchones económicos de espuma baja densidad (los de supermercado a $1,500 MXN) pueden deformarse en solo 2-3 años. Señales de que necesitas cambiar: te despiertas con dolor que no tenías antes, el colchón tiene hundimientos visibles de más de 3 cm, o duermes mejor en hoteles que en tu propia cama. Lee nuestra guía completa sobre <a href="/cuanto-dura-colchon" style="color:var(--cyan)">cuánto dura un colchón</a>.</div>
         </div>
       </div>
       <div class="faq-item" style="border-bottom:1px solid var(--rim)">
@@ -452,7 +484,7 @@ a{color:inherit}
           <span class="faq-icon" style="width:24px;height:24px;border-radius:50%;border:1.5px solid var(--rim2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.82rem;transition:all .3s;color:var(--text3)">+</span>
         </button>
         <div class="faq-a" style="max-height:0;overflow:hidden;transition:max-height .3s ease">
-          <div style="padding:0 0 1rem;font-family:Inter,sans-serif;font-size:.85rem;font-weight:300;color:var(--text2);line-height:1.7">Depende de tu prioridad. <strong>Luuna</strong> gana en relación precio-valor: su modelo Original ofrece memory foam de calidad a $10,319 MXN con la mejor experiencia de compra DTC en México. <strong>Emma</strong> gana en tecnología: su Hybrid Premium combina resortes ensacados con espuma de manera superior, pero cuesta casi el doble. Si tu presupuesto es de $10,000-12,000, elige Luuna. Si puedes gastar $19,000+, elige Emma Hybrid. Lee nuestra <a href="/comparativas/luuna-vs-emma-vs-nooz/" style="color:var(--cyan)">comparativa completa Luuna vs Emma vs Nooz</a> para todos los detalles.</div>
+          <div style="padding:0 0 1rem;font-family:Inter,sans-serif;font-size:.85rem;font-weight:300;color:var(--text2);line-height:1.7">Depende de tu prioridad. <strong>Luuna</strong> gana en relación precio-valor: su modelo Original ofrece memory foam de calidad a $10,319 MXN con la mejor experiencia de compra DTC en México. <strong>Emma</strong> gana en tecnología: su Hybrid Premium combina resortes ensacados con espuma de manera superior, pero cuesta casi el doble. Si tu presupuesto es de $10,000-12,000, elige Luuna. Si puedes gastar $19,000+, elige Emma Hybrid. Lee nuestra <a href="/luuna-vs-emmaluuna-vs-emma-vs-nooz" style="color:var(--cyan)">comparativa completa Luuna vs Emma vs Nooz</a> para todos los detalles.</div>
         </div>
       </div>
     </div>
@@ -487,24 +519,24 @@ document.querySelectorAll(".faq-q").forEach(function(btn){
     </div>
     <div>
       <h4 style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--text);margin-bottom:.8rem">Categorías</h4>
-      <a href="/mejores-colchones/" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem">Mejores Colchones</a>
-      <a href="/colchones-matrimoniales/" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem">Matrimoniales</a>
-      <a href="/colchones-king-size/" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem">King Size</a>
-      <a href="/colchones-individuales/" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem">Individuales</a>
+      <a href="/mejores-colchones" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem">Mejores Colchones</a>
+      <a href="/colchones-matrimoniales" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem">Matrimoniales</a>
+      <a href="/colchones-king-size" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem">King Size</a>
+      <a href="/colchones-individuales" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem">Individuales</a>
     </div>
     <div>
       <h4 style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--text);margin-bottom:.8rem">Marcas</h4>
-      <a href="/reviews-marcas/luuna/" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem">Luuna</a>
-      <a href="/reviews-marcas/emma/" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem">Emma</a>
-      <a href="/reviews-marcas/nooz/" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem">Nooz</a>
-      <a href="/marcas-tradicionales/spring-air/" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem">Spring Air</a>
+      <a href="/luuna-colchones" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem">Luuna</a>
+      <a href="/emma-colchones" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem">Emma</a>
+      <a href="/nooz-colchones" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem">Nooz</a>
+      <a href="/spring-air-colchones" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem">Spring Air</a>
     </div>
     <div>
       <h4 style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--text);margin-bottom:.8rem">Guías</h4>
-      <a href="/tipos-colchones/memory-foam-vs-resortes/" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem">Foam vs Resortes</a>
-      <a href="/medidas-colchones/" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem">Medidas</a>
-      <a href="/salud-sueno/colchon-dolor-de-espalda/" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem">Dolor de Espalda</a>
-      <a href="/donde-comprar/hot-sale-colchones/" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem">Hot Sale 2026</a>
+      <a href="/memory-foam-vs-resortes" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem">Foam vs Resortes</a>
+      <a href="/medidas-de-colchones" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem">Medidas</a>
+      <a href="/colchon-dolor-espalda" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem">Dolor de Espalda</a>
+      <a href="/hot-sale-colchones" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem">Hot Sale 2026</a>
     </div>
   </div>
   <div style="max-width:1440px;margin:1.5rem auto 0;padding-top:1rem;border-top:1px solid var(--rim);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
@@ -525,6 +557,22 @@ const observer=new IntersectionObserver(function(entries){
   });
 },{threshold:0.1});
 document.querySelectorAll('.fade-in').forEach(function(el){observer.observe(el)});
+</script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const btn=document.querySelector('.menu-btn');
+  const links=document.querySelector('.nav-links');
+  const overlay=document.querySelector('.nav-overlay');
+  if(!btn||!links)return;
+  const toggle=()=>{links.classList.toggle('open');if(overlay)overlay.classList.toggle('open');};
+  btn.addEventListener('click',toggle);
+  if(overlay)overlay.addEventListener('click',toggle);
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    links.classList.remove('open');if(overlay)overlay.classList.remove('open');
+  }));
+});
 </script>
 
 </body>

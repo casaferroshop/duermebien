@@ -32,7 +32,37 @@ img{max-width:100%;height:auto}a{color:inherit}
 @media(max-width:600px){.nav-links{display:none}.mob-btn{display:flex}.nav.mob-open .nav-links{display:flex;position:fixed;top:58px;left:0;right:0;bottom:0;background:rgba(255,255,255,.98);backdrop-filter:blur(24px);flex-direction:column;align-items:center;justify-content:center;gap:2rem}}
 .pcard{background:var(--surface);border:1px solid var(--rim);border-radius:var(--r2);overflow:hidden;transition:all .3s}.pcard:hover{background:var(--surface2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.06)}
 @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr!important}}@media(max-width:500px){.footer-grid{grid-template-columns:1fr!important}}
-  </style>
+  
+/* ═══ MOBILE MENU FIX ═══ */
+.nav{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid var(--rim)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 1rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-weight:700;font-size:1rem;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:.4rem}
+.nl-sq{width:20px;height:20px;border:2px solid var(--accent);border-radius:4px;display:inline-block}
+.nav-links{display:flex;gap:.3rem;align-items:center}
+.nav-lnk{font-size:.75rem;color:var(--text2);text-decoration:none;padding:.4rem .6rem;border-radius:var(--r);transition:all .15s}
+.nav-lnk:hover{background:var(--deep);color:var(--text)}
+.nav-cta{font-size:.7rem;background:var(--accent);color:#fff!important;padding:.4rem .8rem;border-radius:var(--r);text-decoration:none;font-weight:600;white-space:nowrap}
+.menu-btn{display:none;background:none;border:none;font-size:1.4rem;cursor:pointer;padding:.5rem;color:var(--text)}
+.nav-overlay{display:none}
+
+@media(max-width:768px){
+  .nav-links{
+    display:none;position:fixed;top:56px;left:0;right:0;bottom:0;
+    background:#fff;flex-direction:column;padding:1.5rem;gap:0;
+    overflow-y:auto;z-index:999;
+    border-top:1px solid var(--rim);
+    animation:slideDown .2s ease
+  }
+  .nav-links.open{display:flex}
+  .nav-lnk{font-size:.95rem;padding:.8rem 1rem;border-bottom:1px solid var(--rim);width:100%;border-radius:0}
+  .nav-cta{margin-top:.5rem;text-align:center;padding:.7rem 1rem;font-size:.9rem;border-radius:var(--r)}
+  .menu-btn{display:block}
+  .nav-overlay{position:fixed;top:56px;left:0;right:0;bottom:0;background:rgba(0,0,0,.3);z-index:998}
+  .nav-overlay.open{display:block}
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+</style>
 
   <meta property="og:title" content="Colchones América: Review Completo y Precios 2026 | Duerme Bien">
   <meta property="og:description" content="Review completo de Colchones América. La marca mexicana más tradicional: modelos, precios, calidad real y si vale la pena en 2026.">
@@ -48,18 +78,21 @@ img{max-width:100%;height:auto}a{color:inherit}
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 </head>
 <body>
+<!-- NAV -->
+<div class="nav-overlay"></div>
 <nav class="nav" id="main-nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo"><span class="nl-sq"></span> Duerme Bien</a>
     <div class="nav-links">
-      <a href="/mejores-colchones/" class="nav-lnk">Mejores Colchones</a>
-      <a href="/colchones-matrimoniales/" class="nav-lnk">Matrimoniales</a>
-      <a href="/colchones-king-size/" class="nav-lnk">King Size</a>
-      <a href="/comparativas/" class="nav-lnk">Comparativas</a>
-      <a href="/guia-compra-colchones/" class="nav-lnk">Guía de Compra</a>
-      <a href="/mejores-colchones/" class="nav-cta">Ver Top 10</a>
+      <a href="/mejores-colchones" class="nav-lnk">Mejores Colchones</a>
+      <a href="/colchones-matrimoniales" class="nav-lnk">Matrimoniales</a>
+      <a href="/colchones-king-size" class="nav-lnk">King Size</a>
+      <a href="/luuna-vs-emma" class="nav-lnk">Comparativas</a>
+      <a href="/guia-compra-colchones" class="nav-lnk">Guía de Compra</a>
+      <a href="/marcas-de-colchones" class="nav-lnk">Marcas</a>
+      <a href="/mejores-colchones" class="nav-cta">Ver Top 10</a>
     </div>
-    <button class="mob-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="menu-btn" aria-label="Menú">☰</button>
   </div>
 </nav>
 <script>(function(){const n=document.getElementById("main-nav"),m=n.querySelector(".mob-btn");m.addEventListener("click",function(){n.classList.toggle("mob-open")});window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>50)})})()</script>
@@ -110,7 +143,7 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>Colchones América es una de las marcas más antiguas y reconocidas del mercado mexicano de colchones. Con más de 70 años de historia, la marca tiene una presencia masiva en todo el país con tiendas propias, distribuidores independientes y presencia en cadenas comerciales. Para muchas familias mexicanas, Colchones América es sinónimo de colchón porque fue la marca con la que crecieron y la que recuerdan en la casa de sus padres y abuelos. Su nombre es parte del vocabulario cotidiano del hogar mexicano y su logo resulta familiar en prácticamente cualquier ciudad del país, desde las grandes metrópolis hasta las poblaciones medianas donde otras marcas simplemente no tienen presencia.</p>
 
 <h3>Posicionamiento Actual</h3>
-<p>Colchones América se posiciona en el segmento de precio medio a económico, compitiendo principalmente con Atlas, las líneas económicas de <a href="/spring-air-colchones/">Spring Air</a> y los colchones sin marca de mueblerías. Su ventaja competitiva es la <strong>amplia red de distribución y financiamiento propio</strong> que permite comprar a crédito sin tarjeta bancaria. Para compradores que priorizan el precio y la facilidad de compra sobre la tecnología más avanzada, América sigue siendo una opción relevante en el mercado.</p>
+<p>Colchones América se posiciona en el segmento de precio medio a económico, compitiendo principalmente con Atlas, las líneas económicas de <a href="/spring-air-colchones">Spring Air</a> y los colchones sin marca de mueblerías. Su ventaja competitiva es la <strong>amplia red de distribución y financiamiento propio</strong> que permite comprar a crédito sin tarjeta bancaria. Para compradores que priorizan el precio y la facilidad de compra sobre la tecnología más avanzada, América sigue siendo una opción relevante en el mercado.</p>
 
 <h3>Tecnología Y Materiales</h3>
 <p>Los colchones América utilizan principalmente resortes tipo Bonnell (interconectados) en sus líneas económicas y resortes encapsulados en las líneas premium. Las capas de confort varían entre espuma convencional y memory foam según el modelo. La densidad de las espumas tiende a ser menor que la de marcas premium como Restonic o Sealy, lo que se refleja en el precio más accesible pero también en una durabilidad estimada menor. Los materiales son honestos para su rango de precio y la fabricación es completamente nacional, lo que elimina costos de importación y aranceles que encarecen las marcas extranjeras. Esto se traduce directamente en precios finales más competitivos para el consumidor mexicano.</p>
@@ -127,13 +160,13 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div class="prose" style="font-family:Inter,sans-serif;font-size:.88rem;line-height:1.75;color:var(--text2)">
       
 <h3>América Premium Collection</h3>
-<p>La línea de mayor calidad de la marca con resortes encapsulados y capas de memory foam. Precios matrimoniales: <strong>\,990-\,990 MXN</strong>. Esta línea compite directamente con las gamas medias de Spring Air y <a href="/restonic-colchones/">Restonic</a>. Incluye telas con tratamiento antimicrobiano y alturas de 28-32 cm. Para quienes quieren un colchón de resortes encapsulados sin pagar los precios de marca premium, la Premium Collection de América ofrece una alternativa respetable.</p>
+<p>La línea de mayor calidad de la marca con resortes encapsulados y capas de memory foam. Precios matrimoniales: <strong>\,990-\,990 MXN</strong>. Esta línea compite directamente con las gamas medias de Spring Air y <a href="/restonic-colchones">Restonic</a>. Incluye telas con tratamiento antimicrobiano y alturas de 28-32 cm. Para quienes quieren un colchón de resortes encapsulados sin pagar los precios de marca premium, la Premium Collection de América ofrece una alternativa respetable.</p>
 
 <h3>América Confort Plus</h3>
 <p>Línea de gama media con resortes Bonnell y capas de espuma de confort. Precios matrimoniales: <strong>\,990-\,990</strong>. Es el modelo más vendido de la marca por su equilibrio entre precio y comodidad. Los resortes Bonnell no ofrecen la independencia de movimiento de los encapsulados, pero brindan buena ventilación y durabilidad razonable para uso individual o parejas que no son sensibles al movimiento del otro.</p>
 
 <h3>América Económica</h3>
-<p>La línea de entrada con resortes Bonnell básicos y capa de espuma delgada. Precios matrimoniales: <strong>\,500-\,500</strong>. Esta línea compite contra colchones sin marca y contra el <a href="/nooz-colchones/">Nooz Essential</a> de Luuna. La durabilidad es de 4-6 años con uso diario. Es una opción válida como solución temporal, cuarto de visitas o presupuesto extremadamente limitado donde cualquier colchón con marca es mejor que las alternativas sin marca en el mismo precio.</p>
+<p>La línea de entrada con resortes Bonnell básicos y capa de espuma delgada. Precios matrimoniales: <strong>\,500-\,500</strong>. Esta línea compite contra colchones sin marca y contra el <a href="/nooz-colchones">Nooz Essential</a> de Luuna. La durabilidad es de 4-6 años con uso diario. Es una opción válida como solución temporal, cuarto de visitas o presupuesto extremadamente limitado donde cualquier colchón con marca es mejor que las alternativas sin marca en el mismo precio.</p>
 
     </div>
   </div>
@@ -170,7 +203,7 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>Colchones América tiene una red de tiendas propias en las principales ciudades del país. La ventaja de comprar directamente es acceso al catálogo completo, financiamiento directo sin tarjeta bancaria y la posibilidad de probar todos los modelos en exhibición. Los plazos de financiamiento pueden extenderse hasta 24 meses, lo que hace accesible incluso los modelos de mayor precio.</p>
 
 <h3>Coppel, Walmart Y Cadenas Comerciales</h3>
-<p>Los modelos de gama económica y media de América están disponibles en <a href="/colchones-coppel/">Coppel</a>, <a href="/colchones-walmart/">Walmart</a> y Bodega Aurrera. En Coppel puedes usar su crédito propio, mientras en Walmart y Bodega Aurrera el precio de contado suele ser el más competitivo del mercado. La desventaja es que en cadenas comerciales solo encuentras los modelos más populares, no el catálogo completo.</p>
+<p>Los modelos de gama económica y media de América están disponibles en <a href="/colchones-coppel">Coppel</a>, <a href="/colchones-walmart">Walmart</a> y Bodega Aurrera. En Coppel puedes usar su crédito propio, mientras en Walmart y Bodega Aurrera el precio de contado suele ser el más competitivo del mercado. La desventaja es que en cadenas comerciales solo encuentras los modelos más populares, no el catálogo completo.</p>
 
 <h3>Mueblerías Independientes</h3>
 <p>Miles de mueblerías en todo México distribuyen Colchones América, especialmente en ciudades medianas y pequeñas donde las tiendas departamentales no tienen presencia. Los precios en mueblerías pueden ser negociables y frecuentemente incluyen la entrega gratuita en la zona como parte de la venta. Es común encontrar promociones de colchón + base + almohadas a precio de paquete.</p>
@@ -190,22 +223,22 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>Sí. La garantía varía según el modelo: 3-5 años en la línea Económica, 5-8 años en Confort Plus y hasta 10 años en la Premium Collection. La garantía cubre defectos de fabricación y hundimientos excesivos. Se gestiona a través de la tienda donde compraste o directamente con la marca si fue en tienda propia. Es importante conservar tu factura o ticket de compra como comprobante.</p>
 
 <h3>¿Colchones América Es Buena Marca?</h3>
-<p>América es una marca honesta para su rango de precio. No compite en tecnología con <a href="/marcas-de-colchones/">marcas premium</a> como Sealy o Restonic, ni en innovación con las DTC como Luuna o Emma. Su fortaleza está en ofrecer colchones funcionales a precios accesibles con amplia disponibilidad y opciones de crédito que otras marcas no tienen. Para presupuestos de \,000-\,000, es una opción respetable que cumple con necesidades básicas de confort y soporte.</p>
+<p>América es una marca honesta para su rango de precio. No compite en tecnología con <a href="/marcas-de-colchones">marcas premium</a> como Sealy o Restonic, ni en innovación con las DTC como Luuna o Emma. Su fortaleza está en ofrecer colchones funcionales a precios accesibles con amplia disponibilidad y opciones de crédito que otras marcas no tienen. Para presupuestos de \,000-\,000, es una opción respetable que cumple con necesidades básicas de confort y soporte.</p>
 
 <h3>¿América O Nooz: Cuál Es Mejor Por Menos De \,000?</h3>
-<p>Por menos de \,000, el <a href="/nooz-colchones/">Nooz Essential</a> (\,919 matrimonial) ofrece espuma de mayor densidad y mejor diseño que la línea Económica de América. Sin embargo, América tiene la ventaja de que puedes probarla en tienda y comprar a crédito sin tarjeta. Si puedes comprar en línea y esperar la entrega, Nooz es mejor producto. Si necesitas crédito y probar antes de comprar, América es la opción práctica.</p>
+<p>Por menos de \,000, el <a href="/nooz-colchones">Nooz Essential</a> (\,919 matrimonial) ofrece espuma de mayor densidad y mejor diseño que la línea Económica de América. Sin embargo, América tiene la ventaja de que puedes probarla en tienda y comprar a crédito sin tarjeta. Si puedes comprar en línea y esperar la entrega, Nooz es mejor producto. Si necesitas crédito y probar antes de comprar, América es la opción práctica.</p>
 
 <h3>¿Se Puede Voltear Un Colchón América?</h3>
 <p>Los modelos sin pillow top de la línea Económica y Confort Plus generalmente son de doble cara y pueden voltearse cada 3-4 meses para distribuir el desgaste. Los modelos Premium con pillow top son de un solo lado y solo deben rotarse 180 grados periódicamente. Consulta la etiqueta del colchón o pregunta al vendedor al momento de la compra para confirmar si tu modelo específico es volteable.</p>
 
 <h3>¿Colchones América Sirve Para Parejas?</h3>
-<p>Los modelos Premium con resortes encapsulados ofrecen aceptable independencia de movimiento para parejas. Los modelos con resortes Bonnell (Confort Plus y Económica) transfieren más vibración entre durmientes, lo que puede ser un problema si uno de los dos tiene sueño ligero o se mueve mucho durante la noche. Para parejas que duermen en un América de línea económica y uno despierta frecuentemente al otro, la solución más efectiva es upgradear a la Premium Collection con resortes encapsulados o considerar una marca DTC de espuma como <a href="/luuna-colchones/">Luuna</a> que ofrece mejor absorción de movimiento.</p>
+<p>Los modelos Premium con resortes encapsulados ofrecen aceptable independencia de movimiento para parejas. Los modelos con resortes Bonnell (Confort Plus y Económica) transfieren más vibración entre durmientes, lo que puede ser un problema si uno de los dos tiene sueño ligero o se mueve mucho durante la noche. Para parejas que duermen en un América de línea económica y uno despierta frecuentemente al otro, la solución más efectiva es upgradear a la Premium Collection con resortes encapsulados o considerar una marca DTC de espuma como <a href="/luuna-colchones">Luuna</a> que ofrece mejor absorción de movimiento.</p>
 
 <h3>¿Colchones América Es Ortopédico?</h3>
-<p>Algunos modelos de la línea Premium se comercializan como \"ortopédicos\" por tener firmeza alta y soporte reforzado en la zona lumbar. Sin embargo, ningún colchón América tiene certificación ortopédica oficial ni tecnología específica como el <a href="/colchon-dolor-espalda/">Marvelous Middle de Restonic</a>. Si buscas un colchón específicamente para dolor de espalda, las marcas con tecnologías de soporte zonal como Restonic o Sealy Posturepedic son opciones más respaldadas técnicamente para necesidades ortopédicas específicas.</p>
+<p>Algunos modelos de la línea Premium se comercializan como \"ortopédicos\" por tener firmeza alta y soporte reforzado en la zona lumbar. Sin embargo, ningún colchón América tiene certificación ortopédica oficial ni tecnología específica como el <a href="/colchon-dolor-espalda">Marvelous Middle de Restonic</a>. Si buscas un colchón específicamente para dolor de espalda, las marcas con tecnologías de soporte zonal como Restonic o Sealy Posturepedic son opciones más respaldadas técnicamente para necesidades ortopédicas específicas.</p>
 
 <h3>¿Cuánto Cuesta Un Colchón América Matrimonial?</h3>
-<p>Los precios matrimoniales de Colchones América en 2026 van desde <strong>\$2,500 MXN</strong> en la línea Económica hasta <strong>\$9,990 MXN</strong> en la Premium Collection. El modelo más vendido es el Confort Plus en su variante matrimonial de aproximadamente <strong>\$4,500 MXN</strong>, que ofrece buen equilibrio entre precio y calidad para el comprador promedio mexicano. Durante eventos como <a href="/hot-sale-colchones/">Hot Sale</a> y Buen Fin, los descuentos pueden llegar hasta 30% sobre el precio de lista en tiendas propias y cadenas comerciales participantes.</p>
+<p>Los precios matrimoniales de Colchones América en 2026 van desde <strong>\$2,500 MXN</strong> en la línea Económica hasta <strong>\$9,990 MXN</strong> en la Premium Collection. El modelo más vendido es el Confort Plus en su variante matrimonial de aproximadamente <strong>\$4,500 MXN</strong>, que ofrece buen equilibrio entre precio y calidad para el comprador promedio mexicano. Durante eventos como <a href="/hot-sale-colchones">Hot Sale</a> y Buen Fin, los descuentos pueden llegar hasta 30% sobre el precio de lista en tiendas propias y cadenas comerciales participantes.</p>
 
 <h3>¿Qué Diferencia Hay Entre América Y Atlas?</h3>
 <p>Ambas son marcas mexicanas tradicionales de rango de precio similar. Atlas tiende a posicionarse ligeramente más económico que América en sus líneas de entrada, mientras América tiene una gama Premium más desarrollada. En calidad de materiales para modelos comparables, las diferencias son mínimas. La decisión entre ambas suele depender de disponibilidad local (qué marca tiene mejor distribución en tu ciudad) y las condiciones de financiamiento que cada marca o tienda ofrezca al momento de la compra.</p>
@@ -225,41 +258,57 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Categorías</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/mejores-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
-        <a href="/colchones-matrimoniales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
-        <a href="/colchones-king-size/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
-        <a href="/colchones-individuales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
+        <a href="/mejores-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
+        <a href="/colchones-matrimoniales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
+        <a href="/colchones-king-size" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
+        <a href="/colchones-individuales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Marcas</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/luuna-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
-        <a href="/emma-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
-        <a href="/nooz-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
-        <a href="/spring-air-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
+        <a href="/luuna-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
+        <a href="/emma-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
+        <a href="/nooz-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
+        <a href="/spring-air-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Recursos</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/guia-compra-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
-        <a href="/comparativas/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
-        <a href="/donde-comprar-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
-        <a href="/colchones-para-dolor-espalda/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
+        <a href="/guia-compra-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
+        <a href="/luuna-vs-emma" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
+        <a href="/donde-comprar" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
+        <a href="/colchon-dolor-espalda" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
       </div>
     </div>
   </div>
   <div style="max-width:1100px;margin:2rem auto 0;padding-top:1.5rem;border-top:1px solid var(--rim);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
     <p style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3)">© 2026 Duerme Bien. Todos los derechos reservados.</p>
     <div style="display:flex;gap:1.5rem">
-      <a href="/aviso-legal/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
-      <a href="/politica-privacidad/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
-      <a href="/divulgacion-afiliados/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
     </div>
   </div>
-  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/divulgacion-afiliados/" style="color:var(--text3)">Más información</a>.</p>
+  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/" style="color:var(--text3)">Más información</a>.</p>
 </footer>
 <script>(function(){const o=new IntersectionObserver(function(e){e.forEach(function(i){if(i.isIntersecting){i.target.classList.add("visible");o.unobserve(i.target)}})},{threshold:.1});document.querySelectorAll(".fade-in").forEach(function(el){o.observe(el)})})();</script>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const btn=document.querySelector('.menu-btn');
+  const links=document.querySelector('.nav-links');
+  const overlay=document.querySelector('.nav-overlay');
+  if(!btn||!links)return;
+  const toggle=()=>{links.classList.toggle('open');if(overlay)overlay.classList.toggle('open');};
+  btn.addEventListener('click',toggle);
+  if(overlay)overlay.addEventListener('click',toggle);
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    links.classList.remove('open');if(overlay)overlay.classList.remove('open');
+  }));
+});
+</script>
+
 </body>
 </html>

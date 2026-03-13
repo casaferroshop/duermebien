@@ -32,7 +32,37 @@ img{max-width:100%;height:auto}a{color:inherit}
 @media(max-width:600px){.nav-links{display:none}.mob-btn{display:flex}.nav.mob-open .nav-links{display:flex;position:fixed;top:58px;left:0;right:0;bottom:0;background:rgba(255,255,255,.98);backdrop-filter:blur(24px);flex-direction:column;align-items:center;justify-content:center;gap:2rem}}
 .pcard{background:var(--surface);border:1px solid var(--rim);border-radius:var(--r2);overflow:hidden;transition:all .3s}.pcard:hover{background:var(--surface2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.06)}
 @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr!important}}@media(max-width:500px){.footer-grid{grid-template-columns:1fr!important}}
-  </style>
+  
+/* ═══ MOBILE MENU FIX ═══ */
+.nav{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid var(--rim)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 1rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-weight:700;font-size:1rem;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:.4rem}
+.nl-sq{width:20px;height:20px;border:2px solid var(--accent);border-radius:4px;display:inline-block}
+.nav-links{display:flex;gap:.3rem;align-items:center}
+.nav-lnk{font-size:.75rem;color:var(--text2);text-decoration:none;padding:.4rem .6rem;border-radius:var(--r);transition:all .15s}
+.nav-lnk:hover{background:var(--deep);color:var(--text)}
+.nav-cta{font-size:.7rem;background:var(--accent);color:#fff!important;padding:.4rem .8rem;border-radius:var(--r);text-decoration:none;font-weight:600;white-space:nowrap}
+.menu-btn{display:none;background:none;border:none;font-size:1.4rem;cursor:pointer;padding:.5rem;color:var(--text)}
+.nav-overlay{display:none}
+
+@media(max-width:768px){
+  .nav-links{
+    display:none;position:fixed;top:56px;left:0;right:0;bottom:0;
+    background:#fff;flex-direction:column;padding:1.5rem;gap:0;
+    overflow-y:auto;z-index:999;
+    border-top:1px solid var(--rim);
+    animation:slideDown .2s ease
+  }
+  .nav-links.open{display:flex}
+  .nav-lnk{font-size:.95rem;padding:.8rem 1rem;border-bottom:1px solid var(--rim);width:100%;border-radius:0}
+  .nav-cta{margin-top:.5rem;text-align:center;padding:.7rem 1rem;font-size:.9rem;border-radius:var(--r)}
+  .menu-btn{display:block}
+  .nav-overlay{position:fixed;top:56px;left:0;right:0;bottom:0;background:rgba(0,0,0,.3);z-index:998}
+  .nav-overlay.open{display:block}
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+</style>
 
   <meta property="og:title" content="Spring Air vs Restonic: ¿Cuál Elegir en México? Comparativa 2026 | Duerme Bien">
   <meta property="og:description" content="Comparativa Spring Air vs Restonic: precios, modelos, durabilidad y dónde comprar en México. Análisis imparcial de dos marcas tradicionales.">
@@ -48,18 +78,21 @@ img{max-width:100%;height:auto}a{color:inherit}
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 </head>
 <body>
+<!-- NAV -->
+<div class="nav-overlay"></div>
 <nav class="nav" id="main-nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo"><span class="nl-sq"></span> Duerme Bien</a>
     <div class="nav-links">
-      <a href="/mejores-colchones/" class="nav-lnk">Mejores Colchones</a>
-      <a href="/colchones-matrimoniales/" class="nav-lnk">Matrimoniales</a>
-      <a href="/colchones-king-size/" class="nav-lnk">King Size</a>
-      <a href="/comparativas/" class="nav-lnk">Comparativas</a>
-      <a href="/guia-compra-colchones/" class="nav-lnk">Guía de Compra</a>
-      <a href="/mejores-colchones/" class="nav-cta">Ver Top 10</a>
+      <a href="/mejores-colchones" class="nav-lnk">Mejores Colchones</a>
+      <a href="/colchones-matrimoniales" class="nav-lnk">Matrimoniales</a>
+      <a href="/colchones-king-size" class="nav-lnk">King Size</a>
+      <a href="/luuna-vs-emma" class="nav-lnk">Comparativas</a>
+      <a href="/guia-compra-colchones" class="nav-lnk">Guía de Compra</a>
+      <a href="/marcas-de-colchones" class="nav-lnk">Marcas</a>
+      <a href="/mejores-colchones" class="nav-cta">Ver Top 10</a>
     </div>
-    <button class="mob-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="menu-btn" aria-label="Menú">☰</button>
   </div>
 </nav>
 <script>(function(){const n=document.getElementById("main-nav"),m=n.querySelector(".mob-btn");m.addEventListener("click",function(){n.classList.toggle("mob-open")});window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>50)})})()</script>
@@ -130,13 +163,13 @@ img{max-width:100%;height:auto}a{color:inherit}
       
 <h3>Spring Air: Línea De Modelos 2026</h3>
 <p><strong>Dreams ($4,000-$6,000 matrimonial):</strong> Línea de entrada. Resortes Bonnell convencionales, acolchado básico. Ideal para presupuesto ajustado. Disponible en Bodega Aurrera y tiendas de fábrica.</p>
-<p><strong>Lifetime ($7,000-$12,000 matrimonial):</strong> La línea más vendida. Resortes individuales encapsulados, pillow top de espuma viscoelástica. El Sweet Dreams de Costco pertenece a esta línea. Excelente relación calidad-precio. <a href="/spring-air-colchones/">Review completo Spring Air</a>.</p>
+<p><strong>Lifetime ($7,000-$12,000 matrimonial):</strong> La línea más vendida. Resortes individuales encapsulados, pillow top de espuma viscoelástica. El Sweet Dreams de Costco pertenece a esta línea. Excelente relación calidad-precio. <a href="/spring-air-colchones">Review completo Spring Air</a>.</p>
 <p><strong>Mediterranean ($12,000-$18,000 matrimonial):</strong> Línea premium. Resortes de zona diferenciada (más firmes al centro, más suaves en hombros y pies), gel memory foam y cubierta premium. Solo en tiendas de fábrica y Costco.</p>
 <p><strong>Grand Resort ($18,000-$25,000 matrimonial):</strong> Tope de línea. Doble capa de resortes (pocketed coil + micro coils), materiales premium. Competencia directa con Sealy y Serta premium.</p>
 
 <h3>Restonic: Línea De Modelos 2026</h3>
 <p><strong>Comfort Care ($5,000-$8,000 matrimonial):</strong> Línea de entrada. Resortes offset con acolchado de espuma. Buena construcción básica pero sin tecnología diferenciadora.</p>
-<p><strong>HealthRest ($8,000-$14,000 matrimonial):</strong> Línea media. Incluye la tecnología <strong>Marvelous Middle</strong> que refuerza el tercio central del colchón. Es su producto insignia y el principal diferenciador vs Spring Air. <a href="/restonic-colchones/">Review completo Restonic</a>.</p>
+<p><strong>HealthRest ($8,000-$14,000 matrimonial):</strong> Línea media. Incluye la tecnología <strong>Marvelous Middle</strong> que refuerza el tercio central del colchón. Es su producto insignia y el principal diferenciador vs Spring Air. <a href="/restonic-colchones">Review completo Restonic</a>.</p>
 <p><strong>Scott Living ($14,000-$20,000 matrimonial):</strong> Línea premium en colaboración con los hermanos Scott (HGTV). Diseño estético superior con materiales de alta gama. Disponible en Liverpool y Palacio de Hierro.</p>
 <p><strong>Tempur-Pedic ($25,000-$60,000 matrimonial):</strong> Aunque técnicamente es marca separada, Restonic maneja su distribución en México. Colchones 100% espuma viscoelástica de la más alta calidad. Segmento ultra-premium.</p>
 
@@ -182,7 +215,7 @@ img{max-width:100%;height:auto}a{color:inherit}
 <h3>Veredicto: ¿Cuál Elegir?</h3>
 <p><strong>Elige Spring Air si:</strong> quieres la mejor relación calidad-precio en resortes, compras en Costco o tienda de fábrica, prefieres proceso de compra simple sin complicaciones, y tu presupuesto es $7,000-$15,000.</p>
 <p><strong>Elige Restonic si:</strong> priorizas soporte lumbar (Marvelous Middle), compras con MSI en Liverpool, buscas opciones premium (Scott Living, Tempur-Pedic), y valoras garantía extendida.</p>
-<p>Para el <strong>80% de los compradores</strong> en el rango de $7,000-$12,000, Spring Air Lifetime ofrece mejor valor. En el rango premium $15,000+, Restonic Scott Living y Tempur-Pedic son superiores. <a href="/marcas-de-colchones/">Ver ranking completo de marcas</a> | <a href="/sealy-vs-serta-vs-terapedic/">Comparativa Sealy vs Serta</a>.</p>
+<p>Para el <strong>80% de los compradores</strong> en el rango de $7,000-$12,000, Spring Air Lifetime ofrece mejor valor. En el rango premium $15,000+, Restonic Scott Living y Tempur-Pedic son superiores. <a href="/marcas-de-colchones">Ver ranking completo de marcas</a> | <a href="/sealy-vs-serta-vs-terapedic">Comparativa Sealy vs Serta</a>.</p>
 
     </div>
   </div>
@@ -202,13 +235,13 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>Las políticas de devolución dependen del canal de venta, no de la marca. <strong>Costco</strong> acepta devoluciones prácticamente sin límite de tiempo. <strong>Liverpool</strong> ofrece 30 días con nota de compra. <strong>Tiendas de fábrica Spring Air</strong> generalmente ofrecen 15-30 días pero varían por sucursal. Ni Spring Air ni Restonic ofrecen periodo de prueba tipo "100 noches" como las marcas DTC; la prueba es en tienda.</p>
 
 <h3>¿Son mejores que los colchones en caja como Luuna o Emma?</h3>
-<p>Depende de tu preferencia. Los colchones de resortes (Spring Air, Restonic) ofrecen <strong>mejor soporte de bordes, mayor ventilación y sensación tradicional de rebote</strong>. Los colchones de espuma (Luuna, Emma) ofrecen <strong>mejor aislamiento de movimiento, adaptabilidad al cuerpo y proceso de compra más cómodo</strong>. Si prefieres la sensación firme y fresca de los resortes, Spring Air o Restonic son la opción correcta. Si prefieres el abrazo envolvente de la espuma, mira nuestra <a href="/luuna-vs-emma/">comparativa Luuna vs Emma vs Nooz</a>.</p>
+<p>Depende de tu preferencia. Los colchones de resortes (Spring Air, Restonic) ofrecen <strong>mejor soporte de bordes, mayor ventilación y sensación tradicional de rebote</strong>. Los colchones de espuma (Luuna, Emma) ofrecen <strong>mejor aislamiento de movimiento, adaptabilidad al cuerpo y proceso de compra más cómodo</strong>. Si prefieres la sensación firme y fresca de los resortes, Spring Air o Restonic son la opción correcta. Si prefieres el abrazo envolvente de la espuma, mira nuestra <a href="/luuna-vs-emma">comparativa Luuna vs Emma vs Nooz</a>.</p>
 
 <h3>¿Spring Air y Restonic usan los mismos resortes?</h3>
 <p>No exactamente. Ambas usan resortes fabricados en México pero con especificaciones diferentes. Spring Air usa principalmente resortes encapsulados (pocket coils) en sus líneas media y alta. Restonic usa resortes offset en su línea de entrada y pocket coils en HealthRest y superiores, añadiendo su sistema <strong>Marvelous Middle</strong> con resortes de mayor calibre en el tercio central. Esta es la diferencia técnica más importante entre ambas marcas.</p>
 
 <h3>¿Necesito cambiar mi box spring al comprar un nuevo colchón de resortes?</h3>
-<p>Si tu box spring actual tiene más de 8 años o muestra signos de desgaste (hundimientos, ruidos), sí deberías cambiarlo. Un box spring viejo puede reducir la vida útil de tu colchón nuevo hasta un 40%. Ambas marcas venden sets (colchón + box) con descuento de 10-20% vs piezas individuales. <a href="/box-colchon-matrimonial/">Guía de box springs</a>.</p>
+<p>Si tu box spring actual tiene más de 8 años o muestra signos de desgaste (hundimientos, ruidos), sí deberías cambiarlo. Un box spring viejo puede reducir la vida útil de tu colchón nuevo hasta un 40%. Ambas marcas venden sets (colchón + box) con descuento de 10-20% vs piezas individuales. <a href="/box-colchon-matrimonial">Guía de box springs</a>.</p>
 
     </div>
   </div>
@@ -225,41 +258,57 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Categorías</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/mejores-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
-        <a href="/colchones-matrimoniales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
-        <a href="/colchones-king-size/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
-        <a href="/colchones-individuales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
+        <a href="/mejores-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
+        <a href="/colchones-matrimoniales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
+        <a href="/colchones-king-size" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
+        <a href="/colchones-individuales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Marcas</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/luuna-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
-        <a href="/emma-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
-        <a href="/nooz-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
-        <a href="/spring-air-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
+        <a href="/luuna-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
+        <a href="/emma-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
+        <a href="/nooz-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
+        <a href="/spring-air-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Recursos</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/guia-compra-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
-        <a href="/comparativas/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
-        <a href="/donde-comprar-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
-        <a href="/colchones-para-dolor-espalda/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
+        <a href="/guia-compra-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
+        <a href="/luuna-vs-emma" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
+        <a href="/donde-comprar" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
+        <a href="/colchon-dolor-espalda" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
       </div>
     </div>
   </div>
   <div style="max-width:1100px;margin:2rem auto 0;padding-top:1.5rem;border-top:1px solid var(--rim);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
     <p style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3)">© 2026 Duerme Bien. Todos los derechos reservados.</p>
     <div style="display:flex;gap:1.5rem">
-      <a href="/aviso-legal/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
-      <a href="/politica-privacidad/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
-      <a href="/divulgacion-afiliados/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
     </div>
   </div>
-  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/divulgacion-afiliados/" style="color:var(--text3)">Más información</a>.</p>
+  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/" style="color:var(--text3)">Más información</a>.</p>
 </footer>
 <script>(function(){const o=new IntersectionObserver(function(e){e.forEach(function(i){if(i.isIntersecting){i.target.classList.add("visible");o.unobserve(i.target)}})},{threshold:.1});document.querySelectorAll(".fade-in").forEach(function(el){o.observe(el)})})();</script>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const btn=document.querySelector('.menu-btn');
+  const links=document.querySelector('.nav-links');
+  const overlay=document.querySelector('.nav-overlay');
+  if(!btn||!links)return;
+  const toggle=()=>{links.classList.toggle('open');if(overlay)overlay.classList.toggle('open');};
+  btn.addEventListener('click',toggle);
+  if(overlay)overlay.addEventListener('click',toggle);
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    links.classList.remove('open');if(overlay)overlay.classList.remove('open');
+  }));
+});
+</script>
+
 </body>
 </html>

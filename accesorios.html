@@ -24,6 +24,36 @@ img{max-width:100%;height:auto}
 a{color:inherit}
 .fade-in{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
 .fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* ═══ MOBILE MENU FIX ═══ */
+.nav{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid var(--rim)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 1rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-weight:700;font-size:1rem;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:.4rem}
+.nl-sq{width:20px;height:20px;border:2px solid var(--accent);border-radius:4px;display:inline-block}
+.nav-links{display:flex;gap:.3rem;align-items:center}
+.nav-lnk{font-size:.75rem;color:var(--text2);text-decoration:none;padding:.4rem .6rem;border-radius:var(--r);transition:all .15s}
+.nav-lnk:hover{background:var(--deep);color:var(--text)}
+.nav-cta{font-size:.7rem;background:var(--accent);color:#fff!important;padding:.4rem .8rem;border-radius:var(--r);text-decoration:none;font-weight:600;white-space:nowrap}
+.menu-btn{display:none;background:none;border:none;font-size:1.4rem;cursor:pointer;padding:.5rem;color:var(--text)}
+.nav-overlay{display:none}
+
+@media(max-width:768px){
+  .nav-links{
+    display:none;position:fixed;top:56px;left:0;right:0;bottom:0;
+    background:#fff;flex-direction:column;padding:1.5rem;gap:0;
+    overflow-y:auto;z-index:999;
+    border-top:1px solid var(--rim);
+    animation:slideDown .2s ease
+  }
+  .nav-links.open{display:flex}
+  .nav-lnk{font-size:.95rem;padding:.8rem 1rem;border-bottom:1px solid var(--rim);width:100%;border-radius:0}
+  .nav-cta{margin-top:.5rem;text-align:center;padding:.7rem 1rem;font-size:.9rem;border-radius:var(--r)}
+  .menu-btn{display:block}
+  .nav-overlay{position:fixed;top:56px;left:0;right:0;bottom:0;background:rgba(0,0,0,.3);z-index:998}
+  .nav-overlay.open{display:block}
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
 </style>
 
   <meta property="og:title" content="Accesorios de Colchón — Almohadas, Bases y Protectores México 2026 | Duerme Bien México">
@@ -40,17 +70,21 @@ a{color:inherit}
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 </head>
 <body>
+<!-- NAV -->
+<div class="nav-overlay"></div>
 <nav class="nav" id="main-nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo"><span class="nl-sq"></span> Duerme Bien</a>
     <div class="nav-links">
-      <a href="/mejores-colchones/" class="nav-lnk">Mejores Colchones</a>
-<a href="/comparativas/luuna-vs-emma/" class="nav-lnk">Comparativas</a>
-<a href="/guias/colchon-dolor-espalda/" class="nav-lnk">Guías</a>
-<a href="/marcas/luuna/" class="nav-lnk">Marcas</a>
-      <a href="/mejores-colchones/" class="nav-cta">Ver Top Colchones</a>
+      <a href="/mejores-colchones" class="nav-lnk">Mejores Colchones</a>
+      <a href="/colchones-matrimoniales" class="nav-lnk">Matrimoniales</a>
+      <a href="/colchones-king-size" class="nav-lnk">King Size</a>
+      <a href="/luuna-vs-emma" class="nav-lnk">Comparativas</a>
+      <a href="/guia-compra-colchones" class="nav-lnk">Guía de Compra</a>
+      <a href="/marcas-de-colchones" class="nav-lnk">Marcas</a>
+      <a href="/mejores-colchones" class="nav-cta">Ver Top 10</a>
     </div>
-    <button class="mob-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="menu-btn" aria-label="Menú">☰</button>
   </div>
 </nav>
 <style>
@@ -125,7 +159,7 @@ a{color:inherit}
     <h3>Bases y box springs</h3>
     <p>Si compras un colchón en caja, necesitas una base firme y plana. Las opciones van desde bases de tarimas ($2,000-$5,000) hasta bases tapizadas de marca ($3,000-$8,000). Luuna y Emma venden bases compatibles en sus sitios.</p>
     <h3>Ropa de cama</h3>
-    <p>Invierte en sábanas de algodón con 300+ hilos para maximizar la comodidad. Las sábanas de microfibra son más económicas pero menos transpirables. Complementar con un buen <a href="/mejores-colchones/">colchón</a> y buenas sábanas marca la diferencia.</p>
+    <p>Invierte en sábanas de algodón con 300+ hilos para maximizar la comodidad. Las sábanas de microfibra son más económicas pero menos transpirables. Complementar con un buen <a href="/mejores-colchones">colchón</a> y buenas sábanas marca la diferencia.</p>
     </div>
   </div>
 </section>
@@ -147,7 +181,7 @@ a{color:inherit}
       </div>
       <p style="font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);line-height:1.6;max-width:280px">Tu guía independiente para encontrar el colchón perfecto en México</p>
     </div>
-    <div><h4 style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--text);margin-bottom:.8rem">Categorías</h4><a href="/mejores-colchones/" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem;transition:color .2s" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text3)'">Mejores Colchones</a><a href="/colchones-matrimoniales/" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem;transition:color .2s" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text3)'">Matrimoniales</a><a href="/colchones-king-size/" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem;transition:color .2s" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text3)'">King Size</a><a href="/colchones-individuales/" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem;transition:color .2s" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text3)'">Individuales</a></div><div><h4 style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--text);margin-bottom:.8rem">Marcas</h4><a href="/marcas/luuna/" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem;transition:color .2s" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text3)'">Luuna</a><a href="/marcas/emma/" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem;transition:color .2s" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text3)'">Emma</a><a href="/marcas/spring-air/" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem;transition:color .2s" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text3)'">Spring Air</a><a href="/marcas/nooz/" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem;transition:color .2s" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text3)'">Nooz</a></div><div><h4 style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--text);margin-bottom:.8rem">Guías</h4><a href="/guias/colchon-dolor-espalda/" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem;transition:color .2s" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text3)'">Dolor de Espalda</a><a href="/guias/medidas-colchones/" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem;transition:color .2s" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text3)'">Medidas</a><a href="/guias/colchones-por-presupuesto/" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem;transition:color .2s" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text3)'">Por Presupuesto</a><a href="/comparativas/luuna-vs-emma/" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem;transition:color .2s" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text3)'">Comparativas</a></div>
+    <div><h4 style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--text);margin-bottom:.8rem">Categorías</h4><a href="/mejores-colchones" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem;transition:color .2s" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text3)'">Mejores Colchones</a><a href="/colchones-matrimoniales" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem;transition:color .2s" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text3)'">Matrimoniales</a><a href="/colchones-king-size" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem;transition:color .2s" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text3)'">King Size</a><a href="/colchones-individuales" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem;transition:color .2s" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text3)'">Individuales</a></div><div><h4 style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--text);margin-bottom:.8rem">Marcas</h4><a href="/luuna-colchones" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem;transition:color .2s" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text3)'">Luuna</a><a href="/emma-colchones" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem;transition:color .2s" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text3)'">Emma</a><a href="/spring-air-colchones" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem;transition:color .2s" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text3)'">Spring Air</a><a href="/nooz-colchones" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem;transition:color .2s" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text3)'">Nooz</a></div><div><h4 style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--text);margin-bottom:.8rem">Guías</h4><a href="/guias-colchon-dolor-espalda" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem;transition:color .2s" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text3)'">Dolor de Espalda</a><a href="/guias-medidas-colchones" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem;transition:color .2s" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text3)'">Medidas</a><a href="/guias-colchones-por-presupuesto" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem;transition:color .2s" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text3)'">Por Presupuesto</a><a href="/luuna-vs-emmaluuna-vs-emma" style="display:block;font-family:Inter,sans-serif;font-size:.82rem;font-weight:300;color:var(--text3);text-decoration:none;margin-bottom:.4rem;transition:color .2s" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text3)'">Comparativas</a></div>
   </div>
   <div style="max-width:1440px;margin:1.5rem auto 0;padding-top:1rem;border-top:1px solid var(--rim);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem">
     <span style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3)">&copy; 2026 Duerme Bien</span>
@@ -162,5 +196,21 @@ a{color:inherit}
 const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:0.1});
 document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
 </script>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const btn=document.querySelector('.menu-btn');
+  const links=document.querySelector('.nav-links');
+  const overlay=document.querySelector('.nav-overlay');
+  if(!btn||!links)return;
+  const toggle=()=>{links.classList.toggle('open');if(overlay)overlay.classList.toggle('open');};
+  btn.addEventListener('click',toggle);
+  if(overlay)overlay.addEventListener('click',toggle);
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    links.classList.remove('open');if(overlay)overlay.classList.remove('open');
+  }));
+});
+</script>
+
 </body>
 </html>

@@ -32,7 +32,37 @@ img{max-width:100%;height:auto}a{color:inherit}
 @media(max-width:600px){.nav-links{display:none}.mob-btn{display:flex}.nav.mob-open .nav-links{display:flex;position:fixed;top:58px;left:0;right:0;bottom:0;background:rgba(255,255,255,.98);backdrop-filter:blur(24px);flex-direction:column;align-items:center;justify-content:center;gap:2rem}}
 .pcard{background:var(--surface);border:1px solid var(--rim);border-radius:var(--r2);overflow:hidden;transition:all .3s}.pcard:hover{background:var(--surface2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.06)}
 @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr!important}}@media(max-width:500px){.footer-grid{grid-template-columns:1fr!important}}
-  </style>
+  
+/* ═══ MOBILE MENU FIX ═══ */
+.nav{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid var(--rim)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 1rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-weight:700;font-size:1rem;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:.4rem}
+.nl-sq{width:20px;height:20px;border:2px solid var(--accent);border-radius:4px;display:inline-block}
+.nav-links{display:flex;gap:.3rem;align-items:center}
+.nav-lnk{font-size:.75rem;color:var(--text2);text-decoration:none;padding:.4rem .6rem;border-radius:var(--r);transition:all .15s}
+.nav-lnk:hover{background:var(--deep);color:var(--text)}
+.nav-cta{font-size:.7rem;background:var(--accent);color:#fff!important;padding:.4rem .8rem;border-radius:var(--r);text-decoration:none;font-weight:600;white-space:nowrap}
+.menu-btn{display:none;background:none;border:none;font-size:1.4rem;cursor:pointer;padding:.5rem;color:var(--text)}
+.nav-overlay{display:none}
+
+@media(max-width:768px){
+  .nav-links{
+    display:none;position:fixed;top:56px;left:0;right:0;bottom:0;
+    background:#fff;flex-direction:column;padding:1.5rem;gap:0;
+    overflow-y:auto;z-index:999;
+    border-top:1px solid var(--rim);
+    animation:slideDown .2s ease
+  }
+  .nav-links.open{display:flex}
+  .nav-lnk{font-size:.95rem;padding:.8rem 1rem;border-bottom:1px solid var(--rim);width:100%;border-radius:0}
+  .nav-cta{margin-top:.5rem;text-align:center;padding:.7rem 1rem;font-size:.9rem;border-radius:var(--r)}
+  .menu-btn{display:block}
+  .nav-overlay{position:fixed;top:56px;left:0;right:0;bottom:0;background:rgba(0,0,0,.3);z-index:998}
+  .nav-overlay.open{display:block}
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+</style>
 
   <meta property="og:title" content="Colchón Matrimonial con Box: ¿Vale la Pena el Paquete? Guía 2026 | Duerme Bien">
   <meta property="og:description" content="Todo sobre sets de colchón matrimonial con box spring o base. Precios, ventajas, desventajas y mejores ofertas en México 2026.">
@@ -48,18 +78,21 @@ img{max-width:100%;height:auto}a{color:inherit}
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 </head>
 <body>
+<!-- NAV -->
+<div class="nav-overlay"></div>
 <nav class="nav" id="main-nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo"><span class="nl-sq"></span> Duerme Bien</a>
     <div class="nav-links">
-      <a href="/mejores-colchones/" class="nav-lnk">Mejores Colchones</a>
-      <a href="/colchones-matrimoniales/" class="nav-lnk">Matrimoniales</a>
-      <a href="/colchones-king-size/" class="nav-lnk">King Size</a>
-      <a href="/comparativas/" class="nav-lnk">Comparativas</a>
-      <a href="/guia-compra-colchones/" class="nav-lnk">Guía de Compra</a>
-      <a href="/mejores-colchones/" class="nav-cta">Ver Top 10</a>
+      <a href="/mejores-colchones" class="nav-lnk">Mejores Colchones</a>
+      <a href="/colchones-matrimoniales" class="nav-lnk">Matrimoniales</a>
+      <a href="/colchones-king-size" class="nav-lnk">King Size</a>
+      <a href="/luuna-vs-emma" class="nav-lnk">Comparativas</a>
+      <a href="/guia-compra-colchones" class="nav-lnk">Guía de Compra</a>
+      <a href="/marcas-de-colchones" class="nav-lnk">Marcas</a>
+      <a href="/mejores-colchones" class="nav-cta">Ver Top 10</a>
     </div>
-    <button class="mob-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="menu-btn" aria-label="Menú">☰</button>
   </div>
 </nav>
 <script>(function(){const n=document.getElementById("main-nav"),m=n.querySelector(".mob-btn");m.addEventListener("click",function(){n.classList.toggle("mob-open")});window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>50)})})()</script>
@@ -172,13 +205,13 @@ img{max-width:100%;height:auto}a{color:inherit}
 <h3>Dónde Encontrar Las Mejores Ofertas En Sets</h3>
 <p>Los mejores precios en sets matrimoniales los encuentras en estos canales:</p>
 <ul>
-<li><strong>Luuna.mx</strong> — Bundle colchón + base con 10-15% de descuento sobre precio individual. <a href="/luuna-colchones/">Ver ofertas Luuna</a></li>
+<li><strong>Luuna.mx</strong> — Bundle colchón + base con 10-15% de descuento sobre precio individual. <a href="/luuna-colchones">Ver ofertas Luuna</a></li>
 <li><strong>Costco</strong> — Sets Spring Air y Sealy con precios imbatibles. Membresía requerida</li>
-<li><strong>Liverpool</strong> — Sets Emma con MSI hasta 18 meses. <a href="/donde-comprar-colchones/">Guía de tiendas</a></li>
+<li><strong>Liverpool</strong> — Sets Emma con MSI hasta 18 meses. <a href="/donde-comprar">Guía de tiendas</a></li>
 <li><strong>Amazon MX</strong> — COLORDREAMS + base con "comprar juntos" con descuento</li>
 <li><strong>Bodega Aurrera</strong> — Combos Nooz los más económicos del mercado</li>
 </ul>
-<p>Para ofertas temporales, el <a href="/hot-sale-colchones/">Hot Sale (mayo)</a> y el <a href="/donde-comprar-colchones/">Buen Fin (noviembre)</a> son los mejores momentos para comprar sets completos con descuentos adicionales del 20-40%.</p>
+<p>Para ofertas temporales, el <a href="/hot-sale-colchones">Hot Sale (mayo)</a> y el <a href="/donde-comprar">Buen Fin (noviembre)</a> son los mejores momentos para comprar sets completos con descuentos adicionales del 20-40%.</p>
 
     </div>
   </div>
@@ -197,7 +230,7 @@ img{max-width:100%;height:auto}a{color:inherit}
 
 <h3>Cómo Cuidar Tu Box Para Que Dure Más</h3>
 <p>Un box spring o base firme de buena calidad dura entre <strong>8-12 años</strong>, pero solo con mantenimiento adecuado. Cada 6 meses, gira la base 180° para distribuir el peso de manera uniforme. Revisa trimestralmente que las patas o soportes estén firmes y nivelados; una pata floja concentra el peso en los puntos restantes y deforma la estructura interna.</p>
-<p>Si tienes box spring, evita que los niños salten sobre la cama, ya que los resortes internos son susceptibles a deformación por impactos concentrados. Para bases firmes de madera, revisa que la superficie no presente hundimientos o astillas que puedan dañar el colchón. Limpia la base con aspiradora cada mes para remover ácaros y polvo, especialmente si tienes alergias. Un protector de base o <a href="/cubre-colchon-sognare/">cubre colchón</a> añade una capa extra de protección contra humedad y manchas.</p>
+<p>Si tienes box spring, evita que los niños salten sobre la cama, ya que los resortes internos son susceptibles a deformación por impactos concentrados. Para bases firmes de madera, revisa que la superficie no presente hundimientos o astillas que puedan dañar el colchón. Limpia la base con aspiradora cada mes para remover ácaros y polvo, especialmente si tienes alergias. Un protector de base o <a href="/cubre-colchon-sognare">cubre colchón</a> añade una capa extra de protección contra humedad y manchas.</p>
 
 <h3>Señales De Que Necesitas Cambiar Tu Box</h3>
 <p>Reemplaza tu box o base cuando notes cualquiera de estas señales: ruidos al moverte (crujidos o rechinidos indican resortes o estructura dañada), hundimiento visible en el centro mayor a 2 cm, el colchón se desliza o se mueve de posición constantemente, o la altura de la cama ya no es uniforme. Muchas personas cambian el colchón pero conservan un box de 15+ años, lo que anula las ventajas del colchón nuevo porque la base no proporciona el soporte necesario.</p>
@@ -223,10 +256,10 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>Un box más grande que el colchón (por ejemplo, base king con colchón matrimonial) genera un borde expuesto donde el colchón se puede deslizar y deformar. Lo ideal es que las medidas sean <strong>exactamente iguales</strong>. Si hay diferencia de 1-2 cm, no es crítico, pero más de 3 cm sí afecta la estabilidad y el soporte perimetral.</p>
 
 <h3>¿Liverpool y Coppel incluyen el box en el precio del colchón?</h3>
-<p>No como regla general. En <a href="/donde-comprar-colchones-liverpool/">Liverpool</a>, algunos modelos se venden como set (colchón + box) y otros como piezas individuales; verifica el detalle del producto. En <a href="/donde-comprar-colchones-coppel/">Coppel</a>, la mayoría de los colchones matrimoniales se venden sin base, pero ofrecen combos con descuento que puedes activar agregando ambas piezas al carrito. Siempre compara el precio del set vs las piezas individuales antes de comprar.</p>
+<p>No como regla general. En <a href="/donde-comprar-liverpool">Liverpool</a>, algunos modelos se venden como set (colchón + box) y otros como piezas individuales; verifica el detalle del producto. En <a href="/donde-comprar-coppel">Coppel</a>, la mayoría de los colchones matrimoniales se venden sin base, pero ofrecen combos con descuento que puedes activar agregando ambas piezas al carrito. Siempre compara el precio del set vs las piezas individuales antes de comprar.</p>
 
 <h3>¿Cuánto ahorro comprando en Hot Sale o Buen Fin?</h3>
-<p>Los descuentos en sets de colchón + box durante el <a href="/hot-sale-colchones/">Hot Sale</a> (mayo) y Buen Fin (noviembre) van del <strong>20% al 40%</strong>. Un set que normalmente cuesta $12,000 puede bajar a $7,200-$9,600. Luuna y Emma son las marcas que ofrecen los descuentos más agresivos en sus bundles durante estas temporadas. Combinar el descuento de temporada con MSI de Liverpool o Amazon te da el mejor precio posible con financiamiento.</p>
+<p>Los descuentos en sets de colchón + box durante el <a href="/hot-sale-colchones">Hot Sale</a> (mayo) y Buen Fin (noviembre) van del <strong>20% al 40%</strong>. Un set que normalmente cuesta $12,000 puede bajar a $7,200-$9,600. Luuna y Emma son las marcas que ofrecen los descuentos más agresivos en sus bundles durante estas temporadas. Combinar el descuento de temporada con MSI de Liverpool o Amazon te da el mejor precio posible con financiamiento.</p>
 
     </div>
   </div>
@@ -243,41 +276,57 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Categorías</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/mejores-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
-        <a href="/colchones-matrimoniales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
-        <a href="/colchones-king-size/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
-        <a href="/colchones-individuales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
+        <a href="/mejores-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
+        <a href="/colchones-matrimoniales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
+        <a href="/colchones-king-size" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
+        <a href="/colchones-individuales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Marcas</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/luuna-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
-        <a href="/emma-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
-        <a href="/nooz-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
-        <a href="/spring-air-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
+        <a href="/luuna-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
+        <a href="/emma-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
+        <a href="/nooz-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
+        <a href="/spring-air-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Recursos</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/guia-compra-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
-        <a href="/comparativas/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
-        <a href="/donde-comprar-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
-        <a href="/colchones-para-dolor-espalda/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
+        <a href="/guia-compra-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
+        <a href="/luuna-vs-emma" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
+        <a href="/donde-comprar" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
+        <a href="/colchon-dolor-espalda" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
       </div>
     </div>
   </div>
   <div style="max-width:1100px;margin:2rem auto 0;padding-top:1.5rem;border-top:1px solid var(--rim);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
     <p style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3)">© 2026 Duerme Bien. Todos los derechos reservados.</p>
     <div style="display:flex;gap:1.5rem">
-      <a href="/aviso-legal/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
-      <a href="/politica-privacidad/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
-      <a href="/divulgacion-afiliados/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
     </div>
   </div>
-  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/divulgacion-afiliados/" style="color:var(--text3)">Más información</a>.</p>
+  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/" style="color:var(--text3)">Más información</a>.</p>
 </footer>
 <script>(function(){const o=new IntersectionObserver(function(e){e.forEach(function(i){if(i.isIntersecting){i.target.classList.add("visible");o.unobserve(i.target)}})},{threshold:.1});document.querySelectorAll(".fade-in").forEach(function(el){o.observe(el)})})();</script>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const btn=document.querySelector('.menu-btn');
+  const links=document.querySelector('.nav-links');
+  const overlay=document.querySelector('.nav-overlay');
+  if(!btn||!links)return;
+  const toggle=()=>{links.classList.toggle('open');if(overlay)overlay.classList.toggle('open');};
+  btn.addEventListener('click',toggle);
+  if(overlay)overlay.addEventListener('click',toggle);
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    links.classList.remove('open');if(overlay)overlay.classList.remove('open');
+  }));
+});
+</script>
+
 </body>
 </html>

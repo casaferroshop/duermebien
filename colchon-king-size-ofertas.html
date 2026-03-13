@@ -32,7 +32,37 @@ img{max-width:100%;height:auto}a{color:inherit}
 @media(max-width:600px){.nav-links{display:none}.mob-btn{display:flex}.nav.mob-open .nav-links{display:flex;position:fixed;top:58px;left:0;right:0;bottom:0;background:rgba(255,255,255,.98);backdrop-filter:blur(24px);flex-direction:column;align-items:center;justify-content:center;gap:2rem}}
 .pcard{background:var(--surface);border:1px solid var(--rim);border-radius:var(--r2);overflow:hidden;transition:all .3s}.pcard:hover{background:var(--surface2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.06)}
 @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr!important}}@media(max-width:500px){.footer-grid{grid-template-columns:1fr!important}}
-  </style>
+  
+/* ═══ MOBILE MENU FIX ═══ */
+.nav{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid var(--rim)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 1rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-weight:700;font-size:1rem;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:.4rem}
+.nl-sq{width:20px;height:20px;border:2px solid var(--accent);border-radius:4px;display:inline-block}
+.nav-links{display:flex;gap:.3rem;align-items:center}
+.nav-lnk{font-size:.75rem;color:var(--text2);text-decoration:none;padding:.4rem .6rem;border-radius:var(--r);transition:all .15s}
+.nav-lnk:hover{background:var(--deep);color:var(--text)}
+.nav-cta{font-size:.7rem;background:var(--accent);color:#fff!important;padding:.4rem .8rem;border-radius:var(--r);text-decoration:none;font-weight:600;white-space:nowrap}
+.menu-btn{display:none;background:none;border:none;font-size:1.4rem;cursor:pointer;padding:.5rem;color:var(--text)}
+.nav-overlay{display:none}
+
+@media(max-width:768px){
+  .nav-links{
+    display:none;position:fixed;top:56px;left:0;right:0;bottom:0;
+    background:#fff;flex-direction:column;padding:1.5rem;gap:0;
+    overflow-y:auto;z-index:999;
+    border-top:1px solid var(--rim);
+    animation:slideDown .2s ease
+  }
+  .nav-links.open{display:flex}
+  .nav-lnk{font-size:.95rem;padding:.8rem 1rem;border-bottom:1px solid var(--rim);width:100%;border-radius:0}
+  .nav-cta{margin-top:.5rem;text-align:center;padding:.7rem 1rem;font-size:.9rem;border-radius:var(--r)}
+  .menu-btn{display:block}
+  .nav-overlay{position:fixed;top:56px;left:0;right:0;bottom:0;background:rgba(0,0,0,.3);z-index:998}
+  .nav-overlay.open{display:block}
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+</style>
 
   <meta property="og:title" content="Colchones King Size en Oferta: Dónde Comprar al Mejor Precio 2026 | Duerme Bien">
   <meta property="og:description" content="Encuentra las mejores ofertas en colchones king size en México. Comparamos precios en Luuna, Amazon, Liverpool, Costco y más. Actualizado 2026.">
@@ -48,18 +78,21 @@ img{max-width:100%;height:auto}a{color:inherit}
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 </head>
 <body>
+<!-- NAV -->
+<div class="nav-overlay"></div>
 <nav class="nav" id="main-nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo"><span class="nl-sq"></span> Duerme Bien</a>
     <div class="nav-links">
-      <a href="/mejores-colchones/" class="nav-lnk">Mejores Colchones</a>
-      <a href="/colchones-matrimoniales/" class="nav-lnk">Matrimoniales</a>
-      <a href="/colchones-king-size/" class="nav-lnk">King Size</a>
-      <a href="/comparativas/" class="nav-lnk">Comparativas</a>
-      <a href="/guia-compra-colchones/" class="nav-lnk">Guía de Compra</a>
-      <a href="/mejores-colchones/" class="nav-cta">Ver Top 10</a>
+      <a href="/mejores-colchones" class="nav-lnk">Mejores Colchones</a>
+      <a href="/colchones-matrimoniales" class="nav-lnk">Matrimoniales</a>
+      <a href="/colchones-king-size" class="nav-lnk">King Size</a>
+      <a href="/luuna-vs-emma" class="nav-lnk">Comparativas</a>
+      <a href="/guia-compra-colchones" class="nav-lnk">Guía de Compra</a>
+      <a href="/marcas-de-colchones" class="nav-lnk">Marcas</a>
+      <a href="/mejores-colchones" class="nav-cta">Ver Top 10</a>
     </div>
-    <button class="mob-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="menu-btn" aria-label="Menú">☰</button>
   </div>
 </nav>
 <script>(function(){const n=document.getElementById("main-nav"),m=n.querySelector(".mob-btn");m.addEventListener("click",function(){n.classList.toggle("mob-open")});window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>50)})})()</script>
@@ -111,7 +144,7 @@ img{max-width:100%;height:auto}a{color:inherit}
 <h3>1. Luuna Original King — Desde $8,699 MXN</h3>
 <p>El colchón DTC más vendido de México en su versión king size. Espuma de alta densidad con gel cooling que mantiene temperatura neutra incluso en clima cálido. La oferta directa en <strong>luuna.mx</strong> incluye envío gratis, 101 noches de prueba y garantía de 10 años. El precio regular es $9,999 pero Luuna mantiene promociones permanentes que lo bajan a $8,699-$9,199. Durante Hot Sale y Buen Fin baja hasta <strong>$7,499</strong>.</p>
       <div class="aff-cta" style="display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.5rem;padding:.8rem 1rem;background:rgba(255,255,255,.04);border:1px solid var(--rim);border-radius:12px"><a href="https://www.mercadolibre.com.mx/colchon-matrimonial-luuna-original-firme-en-caja-coolingtech/up/MLMU1487168702" target="_blank" rel="nofollow sponsored noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:Inter,sans-serif;font-size:.78rem;font-weight:600;color:#fff;background:#3483FA;padding:.5rem 1.2rem;border-radius:8px;text-decoration:none;letter-spacing:.02em;transition:all .2s">Ver en MercadoLibre <span style="font-size:.7rem">↗</span></a><a href="https://luuna.mx/comprar/colchon-luuna-original" target="_blank" rel="nofollow sponsored noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:Inter,sans-serif;font-size:.78rem;font-weight:600;color:#fff;background:#1a1a2e;padding:.5rem 1.2rem;border-radius:8px;text-decoration:none;letter-spacing:.02em;transition:all .2s">Ver en Luuna.mx <span style="font-size:.7rem">↗</span></a></div>
-<p>Luuna también ofrece bundles king size: colchón + base + 2 almohadas desde <strong>$11,499</strong> (ahorro de $2,000+ vs piezas individuales). Es la mejor oferta completa para quien necesita todo el set. <a href="/colchones-king-size/">Ver análisis completo king size</a>.</p>
+<p>Luuna también ofrece bundles king size: colchón + base + 2 almohadas desde <strong>$11,499</strong> (ahorro de $2,000+ vs piezas individuales). Es la mejor oferta completa para quien necesita todo el set. <a href="/colchones-king-size">Ver análisis completo king size</a>.</p>
 
 <h3>2. COLORDREAMS Pro Hybrid King — $7,199 MXN en Amazon</h3>
 <p>La sorpresa del mercado mexicano. Este colchón híbrido (espuma + resortes encapsulados) en tamaño king cuesta menos que la mayoría de los colchones de espuma. Amazon MX lo tiene con envío gratis para miembros Prime y opción de <strong>12 MSI con tarjetas participantes</strong>. La calificación de 4.5/5 con más de 800 reseñas lo respalda como la mejor opción económica en king size.</p>
@@ -120,15 +153,15 @@ img{max-width:100%;height:auto}a{color:inherit}
 
 <h3>3. Emma Original King — Desde $9,999 MXN</h3>
 <p>La marca alemana que domina el mercado europeo tiene presencia fuerte en México. El Emma Original king se consigue en <strong>Liverpool a 18 MSI</strong> ($555/mes), lo que lo hace muy accesible. El precio varía entre tiendas: Emma.mx $10,499, Liverpool $9,999-$10,999 (depende de promociones), Amazon $10,299. Liverpool suele tener el mejor precio con financiamiento.</p>
-<p>Emma también tiene el modelo <strong>Hybrid Premium</strong> king desde $15,999, pero para la mayoría de usuarios el Original cubre perfectamente. La ventaja de Emma es su capa Airgocell patentada que distribuye presión mejor que la espuma convencional. <a href="/emma-colchones/">Review completo Emma</a>.</p>
+<p>Emma también tiene el modelo <strong>Hybrid Premium</strong> king desde $15,999, pero para la mayoría de usuarios el Original cubre perfectamente. La ventaja de Emma es su capa Airgocell patentada que distribuye presión mejor que la espuma convencional. <a href="/emma-colchones">Review completo Emma</a>.</p>
 
 <h3>4. Spring Air Mediterranean King — $12,999 en Costco</h3>
 <p>Para quien prefiere resortes tradicionales, Costco es el canal con mejor precio para Spring Air king size. El modelo Mediterranean usa <strong>resortes individuales encapsulados</strong> con pillow top de espuma viscoelástica. El precio incluye envío a domicilio y la política de devolución de Costco (prácticamente sin límite de tiempo).</p>
-<p>Costco rota modelos de Spring Air cada temporada, así que el modelo exacto puede cambiar, pero el rango de precio se mantiene entre $11,000-$15,000 para king size. La ventaja de comprar en Costco: si no te convence en 6 meses, lo devuelves sin preguntas. <a href="/spring-air-colchones/">Análisis Spring Air</a>.</p>
+<p>Costco rota modelos de Spring Air cada temporada, así que el modelo exacto puede cambiar, pero el rango de precio se mantiene entre $11,000-$15,000 para king size. La ventaja de comprar en Costco: si no te convence en 6 meses, lo devuelves sin preguntas. <a href="/spring-air-colchones">Análisis Spring Air</a>.</p>
 
 <h3>5. Nooz Essential King — $4,919 MXN</h3>
 <p>El colchón king size más barato que realmente recomendamos. Nooz es la marca económica de Luuna, y el Essential ofrece espuma de densidad media con funda lavable. No es el más lujoso, pero para presupuestos ajustados es <strong>incomparablemente mejor que las opciones de $3,000-$4,000</strong> en tiendas departamentales que usan materiales de baja densidad.</p>
-<p>Disponible en Bodega Aurrera, Amazon y nooz.com.mx. El precio más bajo suele estar en <a href="/donde-comprar-colchones/">Bodega Aurrera</a> durante promociones de Walmart. Incluye 30 noches de prueba.</p>
+<p>Disponible en Bodega Aurrera, Amazon y nooz.com.mx. El precio más bajo suele estar en <a href="/donde-comprar">Bodega Aurrera</a> durante promociones de Walmart. Incluye 30 noches de prueba.</p>
 
     </div>
   </div>
@@ -153,7 +186,7 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p><strong>Liverpool</strong> es el rey del financiamiento: hasta 18 MSI en colchones Emma, Sealy y Serta. Un king Emma a $10,999 en 18 MSI son solo $611/mes. <strong>Palacio de Hierro</strong> maneja marcas premium (Simmons, Sealy Posturepedic) con MSI similares pero precios 10-15% más altos que Liverpool. <strong>Sears</strong> tiene Spring Air y Restonic con promociones ocasionales competitivas.</p>
 
 <h3>Tiendas De Autoservicio (Costco, Coppel, Bodega Aurrera)</h3>
-<p><strong>Costco</strong> ofrece sets completos king con precios imbatibles y política de devolución inigualable. <strong>Coppel</strong> destaca por financiamiento a pagos semanales sin tarjeta de crédito (ideal para quienes no tienen acceso a MSI). <strong>Bodega Aurrera</strong> tiene los precios más bajos en marcas económicas como Nooz y Dormia. <a href="/colchones-coppel/">Guía completa Coppel</a> | <a href="/colchones-liverpool/">Guía Liverpool</a>.</p>
+<p><strong>Costco</strong> ofrece sets completos king con precios imbatibles y política de devolución inigualable. <strong>Coppel</strong> destaca por financiamiento a pagos semanales sin tarjeta de crédito (ideal para quienes no tienen acceso a MSI). <strong>Bodega Aurrera</strong> tiene los precios más bajos en marcas económicas como Nooz y Dormia. <a href="/colchones-coppel">Guía completa Coppel</a> | <a href="/colchones-liverpool">Guía Liverpool</a>.</p>
 
     </div>
   </div>
@@ -169,7 +202,7 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>El timing de tu compra puede ahorrarte entre <strong>$2,000 y $8,000 MXN</strong> en un colchón king size. Estos son los mejores momentos del año para comprar:</p>
 
 <h3>Hot Sale (Mayo 26 - Junio 2, 2026)</h3>
-<p>El mejor momento para colchones online. Luuna, Emma y Nooz ofrecen sus descuentos más agresivos del año: <strong>25-40% off</strong> en modelos king. En 2025, el Luuna Blue king bajó a $11,999 (precio regular $16,999). Amazon también participa con descuentos en COLORDREAMS y Spring Air. Combina con cupones de cashback (Kueski Pay, Mercado Crédito) para maximizar ahorro. <a href="/hot-sale-colchones/">Guía Hot Sale Colchones</a>.</p>
+<p>El mejor momento para colchones online. Luuna, Emma y Nooz ofrecen sus descuentos más agresivos del año: <strong>25-40% off</strong> en modelos king. En 2025, el Luuna Blue king bajó a $11,999 (precio regular $16,999). Amazon también participa con descuentos en COLORDREAMS y Spring Air. Combina con cupones de cashback (Kueski Pay, Mercado Crédito) para maximizar ahorro. <a href="/hot-sale-colchones">Guía Hot Sale Colchones</a>.</p>
 
 <h3>Buen Fin (Noviembre 2026)</h3>
 <p>El equivalente mexicano del Black Friday. Liverpool y Palacio ofrecen <strong>MSI + descuento</strong> (algo que normalmente no combinan). Costco lanza sets exclusivos con precios de locura. Es el mejor momento para comprar en tienda física con financiamiento.</p>
@@ -198,7 +231,7 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>No si compras de marcas reconocidas en canales autorizados. Los descuentos vienen del margen de la marca, no de usar materiales inferiores. Lo que SÍ debes evitar: colchones "king" sin marca en MercadoLibre por $2,000-$3,000 que usan espuma de densidad inferior a 30 kg/m³ y no duran ni un año.</p>
 
 <h3>¿King size o queen: cuánto más cuesta el upgrade?</h3>
-<p>El salto de queen (135×190 cm) a king (200×200 cm) agrega entre <strong>$1,500-$4,000 MXN</strong> al precio dependiendo de la marca. En Luuna la diferencia es $1,800, en Emma $2,000-$2,500, en Spring Air hasta $4,000. Si tu recámara tiene al menos 3.5×3.5 metros, el upgrade vale completamente la pena por el espacio adicional para parejas. <a href="/medidas-colchon-king-size/">Medidas exactas king size</a>.</p>
+<p>El salto de queen (135×190 cm) a king (200×200 cm) agrega entre <strong>$1,500-$4,000 MXN</strong> al precio dependiendo de la marca. En Luuna la diferencia es $1,800, en Emma $2,000-$2,500, en Spring Air hasta $4,000. Si tu recámara tiene al menos 3.5×3.5 metros, el upgrade vale completamente la pena por el espacio adicional para parejas. <a href="/medidas-colchon-king-size">Medidas exactas king size</a>.</p>
 
 <h3>¿Puedo devolver un colchón king size comprado en oferta?</h3>
 <p>Las marcas DTC (Luuna, Emma, Nooz) mantienen su política de prueba completa incluso en productos comprados con descuento. Luuna ofrece 101 noches, Emma 100 noches. Si compraste en Amazon, tienes 30 días estándar. Costco prácticamente no tiene límite. Liverpool maneja 30 días con nota de compra. El descuento no afecta tu derecho a devolución.</p>
@@ -218,41 +251,57 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Categorías</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/mejores-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
-        <a href="/colchones-matrimoniales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
-        <a href="/colchones-king-size/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
-        <a href="/colchones-individuales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
+        <a href="/mejores-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
+        <a href="/colchones-matrimoniales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
+        <a href="/colchones-king-size" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
+        <a href="/colchones-individuales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Marcas</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/luuna-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
-        <a href="/emma-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
-        <a href="/nooz-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
-        <a href="/spring-air-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
+        <a href="/luuna-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
+        <a href="/emma-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
+        <a href="/nooz-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
+        <a href="/spring-air-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Recursos</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/guia-compra-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
-        <a href="/comparativas/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
-        <a href="/donde-comprar-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
-        <a href="/colchones-para-dolor-espalda/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
+        <a href="/guia-compra-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
+        <a href="/luuna-vs-emma" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
+        <a href="/donde-comprar" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
+        <a href="/colchon-dolor-espalda" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
       </div>
     </div>
   </div>
   <div style="max-width:1100px;margin:2rem auto 0;padding-top:1.5rem;border-top:1px solid var(--rim);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
     <p style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3)">© 2026 Duerme Bien. Todos los derechos reservados.</p>
     <div style="display:flex;gap:1.5rem">
-      <a href="/aviso-legal/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
-      <a href="/politica-privacidad/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
-      <a href="/divulgacion-afiliados/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
     </div>
   </div>
-  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/divulgacion-afiliados/" style="color:var(--text3)">Más información</a>.</p>
+  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/" style="color:var(--text3)">Más información</a>.</p>
 </footer>
 <script>(function(){const o=new IntersectionObserver(function(e){e.forEach(function(i){if(i.isIntersecting){i.target.classList.add("visible");o.unobserve(i.target)}})},{threshold:.1});document.querySelectorAll(".fade-in").forEach(function(el){o.observe(el)})})();</script>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const btn=document.querySelector('.menu-btn');
+  const links=document.querySelector('.nav-links');
+  const overlay=document.querySelector('.nav-overlay');
+  if(!btn||!links)return;
+  const toggle=()=>{links.classList.toggle('open');if(overlay)overlay.classList.toggle('open');};
+  btn.addEventListener('click',toggle);
+  if(overlay)overlay.addEventListener('click',toggle);
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    links.classList.remove('open');if(overlay)overlay.classList.remove('open');
+  }));
+});
+</script>
+
 </body>
 </html>

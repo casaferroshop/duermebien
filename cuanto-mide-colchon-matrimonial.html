@@ -32,7 +32,37 @@ img{max-width:100%;height:auto}a{color:inherit}
 @media(max-width:600px){.nav-links{display:none}.mob-btn{display:flex}.nav.mob-open .nav-links{display:flex;position:fixed;top:58px;left:0;right:0;bottom:0;background:rgba(255,255,255,.98);backdrop-filter:blur(24px);flex-direction:column;align-items:center;justify-content:center;gap:2rem}}
 .pcard{background:var(--surface);border:1px solid var(--rim);border-radius:var(--r2);overflow:hidden;transition:all .3s}.pcard:hover{background:var(--surface2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.06)}
 @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr!important}}@media(max-width:500px){.footer-grid{grid-template-columns:1fr!important}}
-  </style>
+  
+/* ═══ MOBILE MENU FIX ═══ */
+.nav{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid var(--rim)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 1rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-weight:700;font-size:1rem;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:.4rem}
+.nl-sq{width:20px;height:20px;border:2px solid var(--accent);border-radius:4px;display:inline-block}
+.nav-links{display:flex;gap:.3rem;align-items:center}
+.nav-lnk{font-size:.75rem;color:var(--text2);text-decoration:none;padding:.4rem .6rem;border-radius:var(--r);transition:all .15s}
+.nav-lnk:hover{background:var(--deep);color:var(--text)}
+.nav-cta{font-size:.7rem;background:var(--accent);color:#fff!important;padding:.4rem .8rem;border-radius:var(--r);text-decoration:none;font-weight:600;white-space:nowrap}
+.menu-btn{display:none;background:none;border:none;font-size:1.4rem;cursor:pointer;padding:.5rem;color:var(--text)}
+.nav-overlay{display:none}
+
+@media(max-width:768px){
+  .nav-links{
+    display:none;position:fixed;top:56px;left:0;right:0;bottom:0;
+    background:#fff;flex-direction:column;padding:1.5rem;gap:0;
+    overflow-y:auto;z-index:999;
+    border-top:1px solid var(--rim);
+    animation:slideDown .2s ease
+  }
+  .nav-links.open{display:flex}
+  .nav-lnk{font-size:.95rem;padding:.8rem 1rem;border-bottom:1px solid var(--rim);width:100%;border-radius:0}
+  .nav-cta{margin-top:.5rem;text-align:center;padding:.7rem 1rem;font-size:.9rem;border-radius:var(--r)}
+  .menu-btn{display:block}
+  .nav-overlay{position:fixed;top:56px;left:0;right:0;bottom:0;background:rgba(0,0,0,.3);z-index:998}
+  .nav-overlay.open{display:block}
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+</style>
 
   <meta property="og:title" content="Cuánto Mide Un Colchón Matrimonial: Medidas Exactas En CM 2026 | Duerme Bien">
   <meta property="og:description" content="Medidas exactas de colchones matrimoniales en México. Ancho, largo y alto por marca (Luuna, Emma, Spring Air). Diferencias entre matrimonial y full size.">
@@ -48,18 +78,21 @@ img{max-width:100%;height:auto}a{color:inherit}
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 </head>
 <body>
+<!-- NAV -->
+<div class="nav-overlay"></div>
 <nav class="nav" id="main-nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo"><span class="nl-sq"></span> Duerme Bien</a>
     <div class="nav-links">
-      <a href="/mejores-colchones/" class="nav-lnk">Mejores Colchones</a>
-      <a href="/colchones-matrimoniales/" class="nav-lnk">Matrimoniales</a>
-      <a href="/colchones-king-size/" class="nav-lnk">King Size</a>
-      <a href="/comparativas/" class="nav-lnk">Comparativas</a>
-      <a href="/guia-compra-colchones/" class="nav-lnk">Guía de Compra</a>
-      <a href="/mejores-colchones/" class="nav-cta">Ver Top 10</a>
+      <a href="/mejores-colchones" class="nav-lnk">Mejores Colchones</a>
+      <a href="/colchones-matrimoniales" class="nav-lnk">Matrimoniales</a>
+      <a href="/colchones-king-size" class="nav-lnk">King Size</a>
+      <a href="/luuna-vs-emma" class="nav-lnk">Comparativas</a>
+      <a href="/guia-compra-colchones" class="nav-lnk">Guía de Compra</a>
+      <a href="/marcas-de-colchones" class="nav-lnk">Marcas</a>
+      <a href="/mejores-colchones" class="nav-cta">Ver Top 10</a>
     </div>
-    <button class="mob-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="menu-btn" aria-label="Menú">☰</button>
   </div>
 </nav>
 <script>(function(){const n=document.getElementById("main-nav"),m=n.querySelector(".mob-btn");m.addEventListener("click",function(){n.classList.toggle("mob-open")});window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>50)})})()</script>
@@ -107,13 +140,13 @@ img{max-width:100%;height:auto}a{color:inherit}
 
       
 <h3>El Rango De Medidas Matrimonial</h3>
-<p>En México, un colchón matrimonial mide entre <strong>135 y 140 cm de ancho por 190 cm de largo</strong>. Este rango de 5 centímetros en ancho existe porque no hay una norma oficial mexicana que estandarice las medidas exactas. Cada fabricante define sus dimensiones dentro de este rango generalmente aceptado. Las marcas digitales como <a href="/luuna-colchones/">Luuna</a> y <a href="/emma-colchones/">Emma</a> usan 135 cm, mientras marcas tradicionales como <a href="/spring-air-colchones/">Spring Air</a> pueden variar entre 135 y 140 cm según el modelo específico.</p>
+<p>En México, un colchón matrimonial mide entre <strong>135 y 140 cm de ancho por 190 cm de largo</strong>. Este rango de 5 centímetros en ancho existe porque no hay una norma oficial mexicana que estandarice las medidas exactas. Cada fabricante define sus dimensiones dentro de este rango generalmente aceptado. Las marcas digitales como <a href="/luuna-colchones">Luuna</a> y <a href="/emma-colchones">Emma</a> usan 135 cm, mientras marcas tradicionales como <a href="/spring-air-colchones">Spring Air</a> pueden variar entre 135 y 140 cm según el modelo específico.</p>
 
 <h3>Matrimonial Vs Full: ¿Son Lo Mismo?</h3>
 <p>Prácticamente sí. "Matrimonial" es el término que usamos en México y Latinoamérica, mientras "Full" o "Double" es la nomenclatura americana. Las medidas son equivalentes: el full americano mide 137x190 cm (54x75 pulgadas), que cae justo en el rango de 135-140 cm del matrimonial mexicano. La única diferencia real es que algunos fabricantes que importan modelos americanos pueden usar 137 cm exactos en lugar de redondear a 135 o 140. Para efectos prácticos de sábanas y bases, son completamente intercambiables.</p>
 
 <h3>La Altura: Variable Clave Que Muchos Ignoran</h3>
-<p>Mientras el ancho y largo del matrimonial son relativamente consistentes, la <strong>altura varía enormemente</strong> entre modelos y marcas. Un colchón matrimonial puede medir desde 18 cm de alto (como el <a href="/nooz-colchones/">Nooz</a> One) hasta 38 cm (como el Spring Air Grand Hyatt con pillow top). Esta diferencia de 20 cm afecta directamente la elección de sábanas ajustables, la altura total de la cama y la facilidad para sentarse y levantarse.</p>
+<p>Mientras el ancho y largo del matrimonial son relativamente consistentes, la <strong>altura varía enormemente</strong> entre modelos y marcas. Un colchón matrimonial puede medir desde 18 cm de alto (como el <a href="/nooz-colchones">Nooz</a> One) hasta 38 cm (como el Spring Air Grand Hyatt con pillow top). Esta diferencia de 20 cm afecta directamente la elección de sábanas ajustables, la altura total de la cama y la facilidad para sentarse y levantarse.</p>
 
     </div>
   </div>
@@ -130,13 +163,13 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>Todos los modelos de Luuna en tamaño matrimonial miden exactamente <strong>135 x 190 cm</strong>. La consistencia es su ventaja: ya sea el Original (25 cm alto), Essentials (22 cm) o One (18 cm), el ancho y largo no cambian. Luuna usa medidas estandarizadas para simplificar la experiencia de compra y garantizar compatibilidad con sábanas y bases. Si cambias de modelo dentro de Luuna, tu ropa de cama sigue sirviendo sin modificaciones, solo necesitas verificar la profundidad del cajón de la sábana ajustable si cambias de altura de colchón.</p>
 
 <h3>Emma Matrimonial — 135 x 190 cm</h3>
-<p>Emma coincide exactamente con las medidas de Luuna: <strong>135 x 190 cm</strong> en matrimonial. El Emma Original tiene 25 cm de altura. Esta coincidencia de medidas entre Luuna y Emma no es casualidad — ambas marcas adoptaron el estándar más común del mercado mexicano para facilitar la decisión de compra y la compatibilidad con accesorios existentes. Lee nuestra <a href="/luuna-vs-emma/">comparativa Luuna vs Emma</a> para ver las diferencias reales entre ambos más allá de las medidas.</p>
+<p>Emma coincide exactamente con las medidas de Luuna: <strong>135 x 190 cm</strong> en matrimonial. El Emma Original tiene 25 cm de altura. Esta coincidencia de medidas entre Luuna y Emma no es casualidad — ambas marcas adoptaron el estándar más común del mercado mexicano para facilitar la decisión de compra y la compatibilidad con accesorios existentes. Lee nuestra <a href="/luuna-vs-emma">comparativa Luuna vs Emma</a> para ver las diferencias reales entre ambos más allá de las medidas.</p>
 
 <h3>Spring Air Matrimonial — 135-140 x 190 cm</h3>
 <p>Spring Air es la marca con mayor variación en su catálogo matrimonial. Los modelos de línea económica generalmente miden 135 cm de ancho, mientras los modelos premium como Grand Hyatt y VIP pueden llegar a 140 cm. La altura también varía significativamente: desde 20 cm en modelos básicos de resortes hasta 38 cm en modelos con pillow top y múltiples capas de confort. Antes de comprar un Spring Air matrimonial, verifica las medidas exactas del modelo específico en la etiqueta o ficha técnica oficial.</p>
 
 <h3>Restonic Y Otras Marcas Tradicionales</h3>
-<p><a href="/restonic-colchones/">Restonic</a> ofrece matrimonial generalmente en 135 cm de ancho, con alturas que varían entre 22 y 32 cm según la línea. Serta y Sealy, disponibles en tiendas departamentales como <a href="/colchones-liverpool/">Liverpool</a>, también usan 135 cm como estándar para matrimonial. <a href="/colchones-america/">Colchones América</a> y <a href="/colchones-atlas/">Atlas</a> pueden presentar variaciones de hasta 140 cm en algunos modelos. La regla es siempre la misma: verifica centímetros exactos, no confíes solo en el nombre comercial del tamaño.</p>
+<p><a href="/restonic-colchones">Restonic</a> ofrece matrimonial generalmente en 135 cm de ancho, con alturas que varían entre 22 y 32 cm según la línea. Serta y Sealy, disponibles en tiendas departamentales como <a href="/colchones-liverpool">Liverpool</a>, también usan 135 cm como estándar para matrimonial. <a href="/colchones-america">Colchones América</a> y <a href="/colchones-atlas">Atlas</a> pueden presentar variaciones de hasta 140 cm en algunos modelos. La regla es siempre la misma: verifica centímetros exactos, no confíes solo en el nombre comercial del tamaño.</p>
 
     </div>
   </div>
@@ -153,7 +186,7 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>Un colchón matrimonial de 135-140 cm de ancho necesita una recámara de mínimo <strong>2.8 metros de ancho por 3.0 metros de largo</strong>. Este cálculo asume 60 cm de espacio libre a cada lado para caminar (135 cm + 60 cm + 60 cm = 255 cm, con margen). Si tu recámara mide menos de 2.5 metros de ancho, un matrimonial dejará pasillos muy estrechos que dificultan tender la cama y caminar cómodamente. En ese caso, considera un colchón individual de 90-100 cm.</p>
 
 <h3>Compatibilidad Con Bases Y Marcos Existentes</h3>
-<p>Si ya tienes una <a href="/base-colchon-matrimonial/">base matrimonial</a>, mide su superficie interna antes de comprar un colchón nuevo. Una base de 140 cm con un colchón de 135 cm dejará 2.5 cm de espacio a cada lado, lo cual es aceptable pero el colchón puede moverse ligeramente. Una diferencia mayor a 5 cm entre base y colchón no es recomendable porque el colchón carecerá de soporte adecuado en los bordes o sobresaldrá de la base. Las bases tipo <a href="/box-colchon-matrimonial/">box spring matrimonial</a> generalmente miden 135 cm para coincidir con las marcas DTC.</p>
+<p>Si ya tienes una <a href="/base-colchon-matrimonial">base matrimonial</a>, mide su superficie interna antes de comprar un colchón nuevo. Una base de 140 cm con un colchón de 135 cm dejará 2.5 cm de espacio a cada lado, lo cual es aceptable pero el colchón puede moverse ligeramente. Una diferencia mayor a 5 cm entre base y colchón no es recomendable porque el colchón carecerá de soporte adecuado en los bordes o sobresaldrá de la base. Las bases tipo <a href="/box-colchon-matrimonial">box spring matrimonial</a> generalmente miden 135 cm para coincidir con las marcas DTC.</p>
 
 <h3>Transporte Y Acceso A La Recámara</h3>
 <p>Los colchones matrimoniales de espuma en caja (Luuna, Emma, Nooz) llegan comprimidos en cajas de aproximadamente 40x40x110 cm, por lo que el acceso no es problema. Los colchones de resortes tradicionales llegan en su tamaño completo: 135-140 cm de ancho, lo cual puede ser complicado en pasillos estrechos o escaleras con giros cerrados. Mide el ancho de tu puerta principal (estándar 90 cm en México), la puerta de la recámara (estándar 80 cm) y cualquier giro en escaleras antes de elegir un colchón de resortes matrimonial.</p>
@@ -173,7 +206,7 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>Las sábanas ajustables matrimoniales estándar en México miden <strong>135 x 190 x 30 cm</strong> (ancho x largo x profundidad de cajón). Esta medida funciona perfectamente para colchones de hasta 28-30 cm de altura. Si tu colchón mide más de 30 cm de alto, necesitas sábanas de cajón profundo (deep pocket) de 35-40 cm, que generalmente solo se encuentran en tiendas especializadas, Amazon MX o importadas. Las sábanas planas matrimoniales estándar miden aproximadamente 200x260 cm.</p>
 
 <h3>Protectores Impermeables Matrimoniales</h3>
-<p>Los <a href="/cubre-colchon-sognare/">protectores impermeables</a> para colchón matrimonial deben coincidir exactamente con las medidas del colchón. Un protector de 135x190 cm funciona para la mayoría de matrimoniales mexicanos. Si tu colchón mide 140 cm de ancho, verifica que el protector tenga suficiente elasticidad o busca uno de 140 cm específico. Un protector demasiado ajustado se saldrá de las esquinas durante la noche, dejando el colchón desprotegido precisamente donde más se necesita la protección.</p>
+<p>Los <a href="/cubre-colchon-sognare">protectores impermeables</a> para colchón matrimonial deben coincidir exactamente con las medidas del colchón. Un protector de 135x190 cm funciona para la mayoría de matrimoniales mexicanos. Si tu colchón mide 140 cm de ancho, verifica que el protector tenga suficiente elasticidad o busca uno de 140 cm específico. Un protector demasiado ajustado se saldrá de las esquinas durante la noche, dejando el colchón desprotegido precisamente donde más se necesita la protección.</p>
 
 <h3>Almohadas Y Edredones Matrimoniales</h3>
 <p>Para una cama matrimonial se recomiendan 2 almohadas estándar (50x70 cm) o 2 almohadas queen (50x75 cm). El edredón o cobertor matrimonial debe medir al menos 200x220 cm para caer adecuadamente por los lados de la cama. Un edredón demasiado pequeño se jaloneará durante la noche entre ambas personas — si compartes cama con alguien que se enrolla en las cobijas, considera un edredón de tamaño queen (230x250 cm) para tener margen extra de tela disponible.</p>
@@ -190,7 +223,7 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div class="prose" style="font-family:Inter,sans-serif;font-size:.88rem;line-height:1.75;color:var(--text2)">
       
 <h3>¿Un Colchón Matrimonial Es Suficiente Para Dos Personas?</h3>
-<p>Depende de la complexión y hábitos de sueño. Un matrimonial de 135 cm ofrece <strong>67.5 cm por persona</strong>, equivalente al ancho de un asiento de avión en clase económica plus. Para parejas de complexión promedio que duermen relativamente quietas, funciona bien. Si uno o ambos son de complexión robusta, se mueven mucho durante la noche o tienen diferencias significativas de temperatura corporal, un <a href="/colchones-king-size/">king size</a> de 200 cm (100 cm por persona) será una inversión con retorno inmediato en calidad de sueño.</p>
+<p>Depende de la complexión y hábitos de sueño. Un matrimonial de 135 cm ofrece <strong>67.5 cm por persona</strong>, equivalente al ancho de un asiento de avión en clase económica plus. Para parejas de complexión promedio que duermen relativamente quietas, funciona bien. Si uno o ambos son de complexión robusta, se mueven mucho durante la noche o tienen diferencias significativas de temperatura corporal, un <a href="/colchones-king-size">king size</a> de 200 cm (100 cm por persona) será una inversión con retorno inmediato en calidad de sueño.</p>
 
 <h3>¿Puedo Poner Un Colchón Matrimonial En El Piso?</h3>
 <p>Sí, pero con precauciones. Los colchones de espuma (Luuna, Emma, Nooz) necesitan ventilación por debajo para evitar acumulación de humedad y moho. Si lo pones directamente en el piso, levántalo y aírealo al menos una vez por semana. Los colchones de resortes necesitan una superficie plana y firme — el piso funciona, pero una base con patas o tarima con ranuras de ventilación es siempre la mejor opción para prolongar la vida útil del colchón y mantener condiciones higiénicas óptimas.</p>
@@ -200,7 +233,7 @@ img{max-width:100%;height:auto}a{color:inherit}
       <div class="aff-cta" style="display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0 1rem;padding:.6rem .8rem;background:rgba(255,255,255,.04);border:1px solid var(--rim);border-radius:10px"><a href="https://www.mercadolibre.com.mx/colchon-matrimonial-luuna-original-firme-en-caja-coolingtech/up/MLMU1487168702" target="_blank" rel="nofollow sponsored noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:Inter,sans-serif;font-size:.75rem;font-weight:600;color:#fff;background:#3483FA;padding:.4rem 1rem;border-radius:8px;text-decoration:none;letter-spacing:.02em;transition:all .2s">Ver en MercadoLibre <span style="font-size:.65rem">↗</span></a><a href="https://luuna.mx/comprar/colchon-luuna-original" target="_blank" rel="nofollow sponsored noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:Inter,sans-serif;font-size:.75rem;font-weight:600;color:#fff;background:#1a1a2e;padding:.4rem 1rem;border-radius:8px;text-decoration:none;letter-spacing:.02em;transition:all .2s">Ver en Luuna.mx <span style="font-size:.65rem">↗</span></a></div>
 
 <h3>¿Cuánto Dura Un Colchón Matrimonial Antes De Reemplazarlo?</h3>
-<p>La vida útil promedio de un colchón matrimonial es de <strong>8 a 10 años</strong>, pero depende del material y el uso. Los colchones de espuma de alta densidad como Luuna y Emma pueden durar 8-10 años manteniendo buen soporte. Los colchones de resortes tradicionales de gama económica pierden firmeza más rápido, generalmente entre 5 y 7 años. Las señales de que necesitas reemplazarlo son: hundimiento visible mayor a 3 cm, dolor de espalda al despertar que no tenías antes, y ruidos de resortes al moverte. Lee nuestra <a href="/cuanto-dura-colchon/">guía completa sobre duración de colchones</a> para más detalles.</p>
+<p>La vida útil promedio de un colchón matrimonial es de <strong>8 a 10 años</strong>, pero depende del material y el uso. Los colchones de espuma de alta densidad como Luuna y Emma pueden durar 8-10 años manteniendo buen soporte. Los colchones de resortes tradicionales de gama económica pierden firmeza más rápido, generalmente entre 5 y 7 años. Las señales de que necesitas reemplazarlo son: hundimiento visible mayor a 3 cm, dolor de espalda al despertar que no tenías antes, y ruidos de resortes al moverte. Lee nuestra <a href="/cuanto-dura-colchon">guía completa sobre duración de colchones</a> para más detalles.</p>
 
 <h3>¿Matrimonial O Queen Size Para Pareja?</h3>
 <p>Si tu recámara lo permite, el queen size (150-160x200 cm) ofrece 15-25 cm más de ancho y 10 cm más de largo que el matrimonial, una mejora significativa en comodidad para dormir en pareja. La desventaja es que las opciones de queen en México son más limitadas: marcas como Luuna y Emma no ofrecen queen, pasando directamente de matrimonial a king. Si consideras queen, tus opciones principales son Spring Air, Restonic y algunas marcas importadas disponibles en Liverpool y tiendas departamentales.</p>
@@ -220,41 +253,57 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Categorías</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/mejores-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
-        <a href="/colchones-matrimoniales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
-        <a href="/colchones-king-size/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
-        <a href="/colchones-individuales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
+        <a href="/mejores-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
+        <a href="/colchones-matrimoniales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
+        <a href="/colchones-king-size" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
+        <a href="/colchones-individuales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Marcas</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/luuna-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
-        <a href="/emma-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
-        <a href="/nooz-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
-        <a href="/spring-air-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
+        <a href="/luuna-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
+        <a href="/emma-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
+        <a href="/nooz-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
+        <a href="/spring-air-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Recursos</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/guia-compra-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
-        <a href="/comparativas/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
-        <a href="/donde-comprar-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
-        <a href="/colchones-para-dolor-espalda/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
+        <a href="/guia-compra-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
+        <a href="/luuna-vs-emma" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
+        <a href="/donde-comprar" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
+        <a href="/colchon-dolor-espalda" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
       </div>
     </div>
   </div>
   <div style="max-width:1100px;margin:2rem auto 0;padding-top:1.5rem;border-top:1px solid var(--rim);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
     <p style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3)">© 2026 Duerme Bien. Todos los derechos reservados.</p>
     <div style="display:flex;gap:1.5rem">
-      <a href="/aviso-legal/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
-      <a href="/politica-privacidad/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
-      <a href="/divulgacion-afiliados/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
     </div>
   </div>
-  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/divulgacion-afiliados/" style="color:var(--text3)">Más información</a>.</p>
+  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/" style="color:var(--text3)">Más información</a>.</p>
 </footer>
 <script>(function(){const o=new IntersectionObserver(function(e){e.forEach(function(i){if(i.isIntersecting){i.target.classList.add("visible");o.unobserve(i.target)}})},{threshold:.1});document.querySelectorAll(".fade-in").forEach(function(el){o.observe(el)})})();</script>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const btn=document.querySelector('.menu-btn');
+  const links=document.querySelector('.nav-links');
+  const overlay=document.querySelector('.nav-overlay');
+  if(!btn||!links)return;
+  const toggle=()=>{links.classList.toggle('open');if(overlay)overlay.classList.toggle('open');};
+  btn.addEventListener('click',toggle);
+  if(overlay)overlay.addEventListener('click',toggle);
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    links.classList.remove('open');if(overlay)overlay.classList.remove('open');
+  }));
+});
+</script>
+
 </body>
 </html>

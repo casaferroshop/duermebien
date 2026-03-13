@@ -32,7 +32,37 @@ img{max-width:100%;height:auto}a{color:inherit}
 @media(max-width:600px){.nav-links{display:none}.mob-btn{display:flex}.nav.mob-open .nav-links{display:flex;position:fixed;top:58px;left:0;right:0;bottom:0;background:rgba(255,255,255,.98);backdrop-filter:blur(24px);flex-direction:column;align-items:center;justify-content:center;gap:2rem}}
 .pcard{background:var(--surface);border:1px solid var(--rim);border-radius:var(--r2);overflow:hidden;transition:all .3s}.pcard:hover{background:var(--surface2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.06)}
 @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr!important}}@media(max-width:500px){.footer-grid{grid-template-columns:1fr!important}}
-  </style>
+  
+/* ═══ MOBILE MENU FIX ═══ */
+.nav{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid var(--rim)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 1rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-weight:700;font-size:1rem;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:.4rem}
+.nl-sq{width:20px;height:20px;border:2px solid var(--accent);border-radius:4px;display:inline-block}
+.nav-links{display:flex;gap:.3rem;align-items:center}
+.nav-lnk{font-size:.75rem;color:var(--text2);text-decoration:none;padding:.4rem .6rem;border-radius:var(--r);transition:all .15s}
+.nav-lnk:hover{background:var(--deep);color:var(--text)}
+.nav-cta{font-size:.7rem;background:var(--accent);color:#fff!important;padding:.4rem .8rem;border-radius:var(--r);text-decoration:none;font-weight:600;white-space:nowrap}
+.menu-btn{display:none;background:none;border:none;font-size:1.4rem;cursor:pointer;padding:.5rem;color:var(--text)}
+.nav-overlay{display:none}
+
+@media(max-width:768px){
+  .nav-links{
+    display:none;position:fixed;top:56px;left:0;right:0;bottom:0;
+    background:#fff;flex-direction:column;padding:1.5rem;gap:0;
+    overflow-y:auto;z-index:999;
+    border-top:1px solid var(--rim);
+    animation:slideDown .2s ease
+  }
+  .nav-links.open{display:flex}
+  .nav-lnk{font-size:.95rem;padding:.8rem 1rem;border-bottom:1px solid var(--rim);width:100%;border-radius:0}
+  .nav-cta{margin-top:.5rem;text-align:center;padding:.7rem 1rem;font-size:.9rem;border-radius:var(--r)}
+  .menu-btn{display:block}
+  .nav-overlay{position:fixed;top:56px;left:0;right:0;bottom:0;background:rgba(0,0,0,.3);z-index:998}
+  .nav-overlay.open{display:block}
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+</style>
 
   <meta property="og:title" content="Memory Foam vs Resortes: Pros y Contras Reales en México 2026 | Duerme Bien">
   <meta property="og:description" content="Comparativa técnica memory foam vs resortes. Pros, contras, durabilidad, precios en México y para quién es mejor cada tecnología.">
@@ -48,18 +78,21 @@ img{max-width:100%;height:auto}a{color:inherit}
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 </head>
 <body>
+<!-- NAV -->
+<div class="nav-overlay"></div>
 <nav class="nav" id="main-nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo"><span class="nl-sq"></span> Duerme Bien</a>
     <div class="nav-links">
-      <a href="/mejores-colchones/" class="nav-lnk">Mejores Colchones</a>
-      <a href="/colchones-matrimoniales/" class="nav-lnk">Matrimoniales</a>
-      <a href="/colchones-king-size/" class="nav-lnk">King Size</a>
-      <a href="/comparativas/" class="nav-lnk">Comparativas</a>
-      <a href="/guia-compra-colchones/" class="nav-lnk">Guía de Compra</a>
-      <a href="/mejores-colchones/" class="nav-cta">Ver Top 10</a>
+      <a href="/mejores-colchones" class="nav-lnk">Mejores Colchones</a>
+      <a href="/colchones-matrimoniales" class="nav-lnk">Matrimoniales</a>
+      <a href="/colchones-king-size" class="nav-lnk">King Size</a>
+      <a href="/luuna-vs-emma" class="nav-lnk">Comparativas</a>
+      <a href="/guia-compra-colchones" class="nav-lnk">Guía de Compra</a>
+      <a href="/marcas-de-colchones" class="nav-lnk">Marcas</a>
+      <a href="/mejores-colchones" class="nav-cta">Ver Top 10</a>
     </div>
-    <button class="mob-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="menu-btn" aria-label="Menú">☰</button>
   </div>
 </nav>
 <script>(function(){const n=document.getElementById("main-nav"),m=n.querySelector(".mob-btn");m.addEventListener("click",function(){n.classList.toggle("mob-open")});window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>50)})})()</script>
@@ -108,7 +141,7 @@ img{max-width:100%;height:auto}a{color:inherit}
 
       
 <h3>Por Qué Esta Comparación Importa</h3>
-<p>Antes de elegir marca, modelo o precio, la primera decisión que debes tomar al comprar un colchón es: <strong>¿memory foam o resortes?</strong> Esta elección define la sensación al dormir, la durabilidad, el comportamiento térmico y el soporte que recibirás durante los próximos 5-10 años. Marcas como <a href="/luuna-colchones/">Luuna</a>, <a href="/emma-colchones/">Emma</a> y <a href="/nooz-colchones/">Nooz</a> usan espuma, mientras que <a href="/spring-air-colchones/">Spring Air</a>, <a href="/restonic-colchones/">Restonic</a> y Sealy usan resortes. Entender la diferencia te evitará arrepentimientos costosos.</p>
+<p>Antes de elegir marca, modelo o precio, la primera decisión que debes tomar al comprar un colchón es: <strong>¿memory foam o resortes?</strong> Esta elección define la sensación al dormir, la durabilidad, el comportamiento térmico y el soporte que recibirás durante los próximos 5-10 años. Marcas como <a href="/luuna-colchones">Luuna</a>, <a href="/emma-colchones">Emma</a> y <a href="/nooz-colchones">Nooz</a> usan espuma, mientras que <a href="/spring-air-colchones">Spring Air</a>, <a href="/restonic-colchones">Restonic</a> y Sealy usan resortes. Entender la diferencia te evitará arrepentimientos costosos.</p>
 
 <h3>Qué Es Memory Foam</h3>
 <p>La espuma viscoelástica (memory foam) fue desarrollada originalmente por la NASA en los años 60 para amortiguar a los astronautas durante el despegue. Funciona respondiendo al calor y presión corporal: cuando te acuestas, la espuma se suaviza y se adapta a la forma de tu cuerpo, creando una sensación envolvente de ser "abrazado" por el colchón. Al levantarte, la espuma recupera su forma original lentamente. Las marcas DTC en México como Luuna, Emma y Nooz utilizan variaciones de esta tecnología como base de sus colchones.</p>
@@ -146,7 +179,7 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p><strong>Memory foam:</strong> Las espumas de densidad estándar (28-32 kg/m³) tienden a hundirse excesivamente con peso alto, reduciendo soporte y durabilidad. Solo espumas de alta densidad (35+ kg/m³) manejan bien más de 90 kg. <strong>Resortes:</strong> Los resortes distribuyen el peso de forma más eficiente y no pierden su capacidad de soporte con cargas pesadas. Para personas de más de 90 kg, los resortes encapsulados ofrecen soporte superior y más duradero. <strong>Ganador:</strong> Resortes.</p>
 
 <h3>7. Precio En México</h3>
-<p><strong>Memory foam:</strong> Las marcas DTC ofrecen precios competitivos gracias a la venta directa: Luuna matrimonial desde $7,490, Emma desde $7,999, <a href="/nooz-colchones/">Nooz desde $2,919</a>. <strong>Resortes encapsulados:</strong> Los modelos de buena calidad empiezan más alto: Spring Air Resort desde $7,990, Restonic ComfortCare desde $6,990. Los modelos económicos de resortes Bonnell están desde $2,500 pero no son comparable en tecnología. <strong>Ganador:</strong> Memory foam, por mejor relación calidad-precio en gama media.</p>
+<p><strong>Memory foam:</strong> Las marcas DTC ofrecen precios competitivos gracias a la venta directa: Luuna matrimonial desde $7,490, Emma desde $7,999, <a href="/nooz-colchones">Nooz desde $2,919</a>. <strong>Resortes encapsulados:</strong> Los modelos de buena calidad empiezan más alto: Spring Air Resort desde $7,990, Restonic ComfortCare desde $6,990. Los modelos económicos de resortes Bonnell están desde $2,500 pero no son comparable en tecnología. <strong>Ganador:</strong> Memory foam, por mejor relación calidad-precio en gama media.</p>
 
 <h3>8. Facilidad De Compra</h3>
 <p><strong>Memory foam:</strong> Las marcas DTC venden online con envío gratis, llegan comprimidos al vacío en caja, incluyen período de prueba de 30 noches y devolución gratuita. <strong>Resortes:</strong> Generalmente se compran en tiendas físicas, requieren entrega especializada (no vienen en caja), sin período de prueba estándar pero puedes probarlos en exhibición. <strong>Ganador:</strong> Memory foam, por conveniencia y período de prueba.</p>
@@ -163,17 +196,17 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div class="prose" style="font-family:Inter,sans-serif;font-size:.88rem;line-height:1.75;color:var(--text2)">
       
 <h3>Elige Memory Foam Si...</h3>
-<p>Duermes de lado, pesas menos de 85 kg, vives en clima templado, valoras la absorción de movimiento en pareja, prefieres comprar online con período de prueba, y tu presupuesto es de $3,000-$10,000. Las mejores opciones en México: <a href="/luuna-colchones/">Luuna Original</a> (gama media-alta), <a href="/emma-colchones/">Emma Original</a> (mejor regulación térmica), <a href="/nooz-colchones/">Nooz Essential</a> (mejor precio).</p>
+<p>Duermes de lado, pesas menos de 85 kg, vives en clima templado, valoras la absorción de movimiento en pareja, prefieres comprar online con período de prueba, y tu presupuesto es de $3,000-$10,000. Las mejores opciones en México: <a href="/luuna-colchones">Luuna Original</a> (gama media-alta), <a href="/emma-colchones">Emma Original</a> (mejor regulación térmica), <a href="/nooz-colchones">Nooz Essential</a> (mejor precio).</p>
       <div class="aff-cta" style="display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0 1rem;padding:.6rem .8rem;background:rgba(255,255,255,.04);border:1px solid var(--rim);border-radius:10px"><a href="https://www.mercadolibre.com.mx/colchon-matrimonial-luuna-original-firme-en-caja-coolingtech/up/MLMU1487168702" target="_blank" rel="nofollow sponsored noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:Inter,sans-serif;font-size:.75rem;font-weight:600;color:#fff;background:#3483FA;padding:.4rem 1rem;border-radius:8px;text-decoration:none;letter-spacing:.02em;transition:all .2s">Ver en MercadoLibre <span style="font-size:.65rem">↗</span></a><a href="https://luuna.mx/comprar/colchon-luuna-original" target="_blank" rel="nofollow sponsored noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:Inter,sans-serif;font-size:.75rem;font-weight:600;color:#fff;background:#1a1a2e;padding:.4rem 1rem;border-radius:8px;text-decoration:none;letter-spacing:.02em;transition:all .2s">Ver en Luuna.mx <span style="font-size:.65rem">↗</span></a></div>
 
 <h3>Elige Resortes Encapsulados Si...</h3>
-<p>Duermes boca arriba o boca abajo, pesas más de 85 kg, vives en clima caluroso, prefieres probar antes de comprar, buscas máxima durabilidad a largo plazo, y tu presupuesto es de $7,000+. Las mejores opciones en México: <a href="/spring-air-colchones/">Spring Air Grand Hyatt</a> o Resort (gama alta), <a href="/restonic-colchones/">Restonic HealthRest</a> (soporte lumbar), Sealy Posturepedic (ortopédico). Revisa nuestra <a href="/mejores-colchones/">guía completa de mejores colchones</a> para comparaciones detalladas.</p>
+<p>Duermes boca arriba o boca abajo, pesas más de 85 kg, vives en clima caluroso, prefieres probar antes de comprar, buscas máxima durabilidad a largo plazo, y tu presupuesto es de $7,000+. Las mejores opciones en México: <a href="/spring-air-colchones">Spring Air Grand Hyatt</a> o Resort (gama alta), <a href="/restonic-colchones">Restonic HealthRest</a> (soporte lumbar), Sealy Posturepedic (ortopédico). Revisa nuestra <a href="/mejores-colchones">guía completa de mejores colchones</a> para comparaciones detalladas.</p>
 
 <h3>Para Parejas Con Horarios Diferentes</h3>
 <p>Si uno de los dos trabaja turnos nocturnos o se levanta muy temprano, la transferencia de movimiento es crítica. El memory foam es claramente superior en este escenario: los movimientos se absorben localmente y no viajan a través del colchón. Con resortes, incluso los encapsulados, hay cierta transferencia de vibración al levantarse o acostarse. Si este es tu caso y no quieres despertar a tu pareja, prioriza memory foam por encima de cualquier otra consideración.</p>
 
 <h3>Para Personas Con Dolor Crónico</h3>
-<p>El tipo de dolor determina la tecnología correcta. Para <a href="/colchon-dolor-espalda/">dolor lumbar</a>, los resortes con soporte zonal (como Restonic Marvelous Middle) mantienen mejor la alineación de la columna. Para dolor de hombros, cadera o articulaciones, el memory foam reduce los puntos de presión distribuyendo el peso de forma más uniforme. Para fibromialgia o condiciones que requieren mínima presión, el memory foam de firmeza suave a media es generalmente la mejor opción porque elimina prácticamente todos los puntos de presión contra la superficie de descanso.</p>
+<p>El tipo de dolor determina la tecnología correcta. Para <a href="/colchon-dolor-espalda">dolor lumbar</a>, los resortes con soporte zonal (como Restonic Marvelous Middle) mantienen mejor la alineación de la columna. Para dolor de hombros, cadera o articulaciones, el memory foam reduce los puntos de presión distribuyendo el peso de forma más uniforme. Para fibromialgia o condiciones que requieren mínima presión, el memory foam de firmeza suave a media es generalmente la mejor opción porque elimina prácticamente todos los puntos de presión contra la superficie de descanso.</p>
 
 <h3>Para Clima Caluroso: El Factor Decisivo</h3>
 <p>En ciudades mexicanas con temperatura promedio nocturna superior a 25°C durante el verano — Monterrey, Hermosillo, Mérida, Villahermosa, Cancún, Acapulco — la ventilación del colchón se vuelve un factor determinante para la calidad del sueño. Los resortes con su circulación de aire natural duermen significativamente más frescos. Si vives en estas ciudades y no tienes aire acondicionado potente en la recámara, los resortes encapsulados pueden hacer la diferencia entre dormir bien o pasar la noche sudando.</p>
@@ -211,7 +244,7 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>Los resortes encapsulados modernos (pocket coils) son prácticamente silenciosos porque cada resorte está envuelto individualmente en tela, eliminando el contacto metal con metal que causaba los chirridos de los colchones antiguos. Los resortes Bonnell interconectados de las líneas económicas sí pueden desarrollar ruidos con el tiempo, especialmente después de varios años de uso cuando las conexiones metálicas entre resortes comienzan a desgastarse. Si el ruido es una preocupación, asegúrate de elegir modelos con resortes encapsulados y una base firme que no cruja. El memory foam es completamente silencioso por naturaleza al no tener componentes metálicos.</p>
 
 <h3>¿Cuál Es Mejor Para Alergias?</h3>
-<p>El memory foam tiene una ligera ventaja para alérgicos porque su estructura densa de celda cerrada es menos propensa a acumular ácaros del polvo que los resortes con sus espacios abiertos internos. Sin embargo, la diferencia real depende más de la funda del colchón y el uso de protectores hipoalergénicos que de la tecnología interna. Un colchón de resortes con funda antiácaros certificada puede ser igual de hipoalergénico que un memory foam sin protector. La mejor estrategia para alérgicos es combinar cualquier tecnología de colchón con un <a href="/cubre-colchon-sognare/">protector impermeable y antiácaros</a> de buena calidad.</p>
+<p>El memory foam tiene una ligera ventaja para alérgicos porque su estructura densa de celda cerrada es menos propensa a acumular ácaros del polvo que los resortes con sus espacios abiertos internos. Sin embargo, la diferencia real depende más de la funda del colchón y el uso de protectores hipoalergénicos que de la tecnología interna. Un colchón de resortes con funda antiácaros certificada puede ser igual de hipoalergénico que un memory foam sin protector. La mejor estrategia para alérgicos es combinar cualquier tecnología de colchón con un <a href="/cubre-colchon-sognare">protector impermeable y antiácaros</a> de buena calidad.</p>
 
     </div>
   </div>
@@ -228,41 +261,57 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Categorías</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/mejores-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
-        <a href="/colchones-matrimoniales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
-        <a href="/colchones-king-size/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
-        <a href="/colchones-individuales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
+        <a href="/mejores-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
+        <a href="/colchones-matrimoniales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
+        <a href="/colchones-king-size" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
+        <a href="/colchones-individuales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Marcas</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/luuna-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
-        <a href="/emma-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
-        <a href="/nooz-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
-        <a href="/spring-air-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
+        <a href="/luuna-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
+        <a href="/emma-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
+        <a href="/nooz-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
+        <a href="/spring-air-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Recursos</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/guia-compra-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
-        <a href="/comparativas/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
-        <a href="/donde-comprar-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
-        <a href="/colchones-para-dolor-espalda/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
+        <a href="/guia-compra-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
+        <a href="/luuna-vs-emma" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
+        <a href="/donde-comprar" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
+        <a href="/colchon-dolor-espalda" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
       </div>
     </div>
   </div>
   <div style="max-width:1100px;margin:2rem auto 0;padding-top:1.5rem;border-top:1px solid var(--rim);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
     <p style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3)">© 2026 Duerme Bien. Todos los derechos reservados.</p>
     <div style="display:flex;gap:1.5rem">
-      <a href="/aviso-legal/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
-      <a href="/politica-privacidad/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
-      <a href="/divulgacion-afiliados/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
     </div>
   </div>
-  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/divulgacion-afiliados/" style="color:var(--text3)">Más información</a>.</p>
+  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/" style="color:var(--text3)">Más información</a>.</p>
 </footer>
 <script>(function(){const o=new IntersectionObserver(function(e){e.forEach(function(i){if(i.isIntersecting){i.target.classList.add("visible");o.unobserve(i.target)}})},{threshold:.1});document.querySelectorAll(".fade-in").forEach(function(el){o.observe(el)})})();</script>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const btn=document.querySelector('.menu-btn');
+  const links=document.querySelector('.nav-links');
+  const overlay=document.querySelector('.nav-overlay');
+  if(!btn||!links)return;
+  const toggle=()=>{links.classList.toggle('open');if(overlay)overlay.classList.toggle('open');};
+  btn.addEventListener('click',toggle);
+  if(overlay)overlay.addEventListener('click',toggle);
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    links.classList.remove('open');if(overlay)overlay.classList.remove('open');
+  }));
+});
+</script>
+
 </body>
 </html>

@@ -32,7 +32,37 @@ img{max-width:100%;height:auto}a{color:inherit}
 @media(max-width:600px){.nav-links{display:none}.mob-btn{display:flex}.nav.mob-open .nav-links{display:flex;position:fixed;top:58px;left:0;right:0;bottom:0;background:rgba(255,255,255,.98);backdrop-filter:blur(24px);flex-direction:column;align-items:center;justify-content:center;gap:2rem}}
 .pcard{background:var(--surface);border:1px solid var(--rim);border-radius:var(--r2);overflow:hidden;transition:all .3s}.pcard:hover{background:var(--surface2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.06)}
 @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr!important}}@media(max-width:500px){.footer-grid{grid-template-columns:1fr!important}}
-  </style>
+  
+/* ═══ MOBILE MENU FIX ═══ */
+.nav{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid var(--rim)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 1rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-weight:700;font-size:1rem;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:.4rem}
+.nl-sq{width:20px;height:20px;border:2px solid var(--accent);border-radius:4px;display:inline-block}
+.nav-links{display:flex;gap:.3rem;align-items:center}
+.nav-lnk{font-size:.75rem;color:var(--text2);text-decoration:none;padding:.4rem .6rem;border-radius:var(--r);transition:all .15s}
+.nav-lnk:hover{background:var(--deep);color:var(--text)}
+.nav-cta{font-size:.7rem;background:var(--accent);color:#fff!important;padding:.4rem .8rem;border-radius:var(--r);text-decoration:none;font-weight:600;white-space:nowrap}
+.menu-btn{display:none;background:none;border:none;font-size:1.4rem;cursor:pointer;padding:.5rem;color:var(--text)}
+.nav-overlay{display:none}
+
+@media(max-width:768px){
+  .nav-links{
+    display:none;position:fixed;top:56px;left:0;right:0;bottom:0;
+    background:#fff;flex-direction:column;padding:1.5rem;gap:0;
+    overflow-y:auto;z-index:999;
+    border-top:1px solid var(--rim);
+    animation:slideDown .2s ease
+  }
+  .nav-links.open{display:flex}
+  .nav-lnk{font-size:.95rem;padding:.8rem 1rem;border-bottom:1px solid var(--rim);width:100%;border-radius:0}
+  .nav-cta{margin-top:.5rem;text-align:center;padding:.7rem 1rem;font-size:.9rem;border-radius:var(--r)}
+  .menu-btn{display:block}
+  .nav-overlay{position:fixed;top:56px;left:0;right:0;bottom:0;background:rgba(0,0,0,.3);z-index:998}
+  .nav-overlay.open{display:block}
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+</style>
 
   <meta property="og:title" content="Sealy vs Serta vs Terapedic: Marcas Tradicionales Comparadas 2026 | Duerme Bien">
   <meta property="og:description" content="Comparativa detallada Sealy vs Serta vs Terapedic en México: modelos, precios, tecnología y dónde comprar. Guía imparcial actualizada.">
@@ -48,18 +78,21 @@ img{max-width:100%;height:auto}a{color:inherit}
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 </head>
 <body>
+<!-- NAV -->
+<div class="nav-overlay"></div>
 <nav class="nav" id="main-nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo"><span class="nl-sq"></span> Duerme Bien</a>
     <div class="nav-links">
-      <a href="/mejores-colchones/" class="nav-lnk">Mejores Colchones</a>
-      <a href="/colchones-matrimoniales/" class="nav-lnk">Matrimoniales</a>
-      <a href="/colchones-king-size/" class="nav-lnk">King Size</a>
-      <a href="/comparativas/" class="nav-lnk">Comparativas</a>
-      <a href="/guia-compra-colchones/" class="nav-lnk">Guía de Compra</a>
-      <a href="/mejores-colchones/" class="nav-cta">Ver Top 10</a>
+      <a href="/mejores-colchones" class="nav-lnk">Mejores Colchones</a>
+      <a href="/colchones-matrimoniales" class="nav-lnk">Matrimoniales</a>
+      <a href="/colchones-king-size" class="nav-lnk">King Size</a>
+      <a href="/luuna-vs-emma" class="nav-lnk">Comparativas</a>
+      <a href="/guia-compra-colchones" class="nav-lnk">Guía de Compra</a>
+      <a href="/marcas-de-colchones" class="nav-lnk">Marcas</a>
+      <a href="/mejores-colchones" class="nav-cta">Ver Top 10</a>
     </div>
-    <button class="mob-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="menu-btn" aria-label="Menú">☰</button>
   </div>
 </nav>
 <script>(function(){const n=document.getElementById("main-nav"),m=n.querySelector(".mob-btn");m.addEventListener("click",function(){n.classList.toggle("mob-open")});window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>50)})})()</script>
@@ -111,7 +144,7 @@ img{max-width:100%;height:auto}a{color:inherit}
 
 <h3>Sealy: El Respaldo Ortopédico</h3>
 <p>Sealy es la marca más grande del mundo por volumen de ventas. En México opera con producción local y su principal diferenciador es el sistema <strong>Posturepedic</strong>: una zona de soporte reforzado en el centro del colchón que mantiene la columna alineada durante toda la noche. Sealy tiene fuerte presencia en Liverpool y Palacio de Hierro con modelos desde $8,000 hasta $35,000 en tamaño matrimonial.</p>
-<p>Sealy destaca por su <strong>respaldo médico</strong>: es la marca más recomendada por ortopedistas en Norteamérica. Su tecnología de resortes encapsulados con zona de soporte diferenciado es genuinamente superior para personas con problemas de espalda. <a href="/colchones-para-dolor-espalda/">Guía de colchones para dolor de espalda</a>.</p>
+<p>Sealy destaca por su <strong>respaldo médico</strong>: es la marca más recomendada por ortopedistas en Norteamérica. Su tecnología de resortes encapsulados con zona de soporte diferenciado es genuinamente superior para personas con problemas de espalda. <a href="/colchon-dolor-espalda">Guía de colchones para dolor de espalda</a>.</p>
 
 <h3>Serta: Comfort Premium</h3>
 <p>Serta es reconocida por sus colchones de confort excepcional. Su tecnología <strong>iComfort</strong> combina espuma gel memory foam con base de resortes, creando un sistema híbrido que ofrece la adaptabilidad de la espuma con el soporte de los resortes. En México, Serta tiene presencia en <strong>Liverpool, Palacio de Hierro y algunas mueblerías premium</strong>.</p>
@@ -181,7 +214,7 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div class="prose" style="font-family:Inter,sans-serif;font-size:.88rem;line-height:1.75;color:var(--text2)">
       
 <h3>Para Dolor De Espalda: Sealy Posturepedic</h3>
-<p>El sistema Posturepedic de soporte de zona central es la mejor tecnología disponible para alineación espinal. Si sufres de dolor lumbar o tu ortopedista recomienda un colchón con soporte específico, Sealy es la elección obvia. El modelo Performance ($8,000-$14,000) ofrece la tecnología Posturepedic completa sin necesidad de ir al tope de línea. <a href="/colchones-ortopedicos/">Guía de colchones ortopédicos</a>.</p>
+<p>El sistema Posturepedic de soporte de zona central es la mejor tecnología disponible para alineación espinal. Si sufres de dolor lumbar o tu ortopedista recomienda un colchón con soporte específico, Sealy es la elección obvia. El modelo Performance ($8,000-$14,000) ofrece la tecnología Posturepedic completa sin necesidad de ir al tope de línea. <a href="/colchones-ortopedicos">Guía de colchones ortopédicos</a>.</p>
 
 <h3>Para Máximo Confort: Serta iComfort</h3>
 <p>Si priorizas la sensación de hundirte suavemente en una nube de gel cooling, Serta es tu marca. La tecnología TempActiv ofrece la mejor regulación de temperatura del segmento premium y la sensación más lujosa. Ideal para quienes duermen de lado y necesitan máxima adaptabilidad en hombros y cadera.</p>
@@ -191,7 +224,7 @@ img{max-width:100%;height:auto}a{color:inherit}
 
 <h3>Tabla Resumen</h3>
 <p><strong>Soporte ortopédico:</strong> Sealy > Terapedic > Serta. <strong>Confort suave:</strong> Serta > Terapedic > Sealy. <strong>Regulación temperatura:</strong> Serta > Terapedic > Sealy. <strong>Valor por peso:</strong> Terapedic > Sealy > Serta. <strong>Durabilidad:</strong> Sealy = Terapedic > Serta. <strong>Disponibilidad tiendas:</strong> Sealy > Serta > Terapedic.</p>
-<p><a href="/marcas-de-colchones/">Ranking completo de marcas</a> | <a href="/spring-air-vs-restonic/">Spring Air vs Restonic</a> | <a href="/mejores-colchones/">Top 10 colchones México</a>.</p>
+<p><a href="/marcas-de-colchones">Ranking completo de marcas</a> | <a href="/spring-air-vs-restonic">Spring Air vs Restonic</a> | <a href="/mejores-colchones">Top 10 colchones México</a>.</p>
 
     </div>
   </div>
@@ -205,7 +238,7 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div class="prose" style="font-family:Inter,sans-serif;font-size:.88rem;line-height:1.75;color:var(--text2)">
 
 <h3>¿Vale la pena pagar más por estas marcas vs Spring Air o Restonic?</h3>
-<p>Depende del modelo específico. Un Spring Air Mediterranean de $15,000 puede ser comparable en calidad a un Sealy Performance de $12,000. Pero en el segmento de $15,000+, Sealy, Serta y Terapedic ofrecen tecnologías superiores (Posturepedic, TempActiv, cobre antimicrobiano) que Spring Air y Restonic no tienen. La diferencia es más notable a partir de los $12,000. <a href="/spring-air-vs-restonic/">Comparativa Spring Air vs Restonic</a>.</p>
+<p>Depende del modelo específico. Un Spring Air Mediterranean de $15,000 puede ser comparable en calidad a un Sealy Performance de $12,000. Pero en el segmento de $15,000+, Sealy, Serta y Terapedic ofrecen tecnologías superiores (Posturepedic, TempActiv, cobre antimicrobiano) que Spring Air y Restonic no tienen. La diferencia es más notable a partir de los $12,000. <a href="/spring-air-vs-restonic">Comparativa Spring Air vs Restonic</a>.</p>
 
 <h3>¿Dónde puedo probar estos colchones en CDMX?</h3>
 <p>Liverpool Centro Histórico, Liverpool Perisur y Palacio de Hierro Polanco tienen exhibiciones amplias de Sealy y Serta. Para Terapedic, las opciones son más limitadas: algunas sucursales de Sears y mueblerías especializadas. Recomendamos llamar antes para confirmar disponibilidad del modelo que te interesa.</p>
@@ -214,7 +247,7 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>No directamente. A diferencia de las marcas DTC (Luuna 101 noches, Emma 100 noches), Sealy, Serta y Terapedic dependen de las políticas de la tienda donde compres. Liverpool ofrece 30 días de devolución con nota. Palacio de Hierro similar. La prueba real es en piso de venta, así que dedica al menos 15 minutos acostado en cada modelo que consideres.</p>
 
 <h3>¿Puedo comprar estas marcas online con descuento?</h3>
-<p>Liverpool.com.mx tiene modelos Sealy y Serta con envío a domicilio y MSI. Amazon MX tiene algunos modelos Terapedic pero la selección es limitada. Para mejores precios online, espera <a href="/hot-sale-colchones/">Hot Sale</a> o Buen Fin cuando Liverpool aplica descuentos adicionales sobre los precios de piso.</p>
+<p>Liverpool.com.mx tiene modelos Sealy y Serta con envío a domicilio y MSI. Amazon MX tiene algunos modelos Terapedic pero la selección es limitada. Para mejores precios online, espera <a href="/hot-sale-colchones">Hot Sale</a> o Buen Fin cuando Liverpool aplica descuentos adicionales sobre los precios de piso.</p>
 
 <h3>¿Cuánto tiempo tarda la entrega de un colchón premium?</h3>
 <p>Si el modelo está en inventario de tienda, la entrega es de <strong>3-7 días hábiles</strong>. Modelos especiales o tallas king pueden tardar 2-4 semanas si necesitan producción a pedido. Liverpool y Palacio ofrecen envío gratis en compras mayores a cierto monto (generalmente $5,000+). El armado del set (colchón + base) está incluido en la mayoría de entregas premium.</p>
@@ -234,41 +267,57 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Categorías</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/mejores-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
-        <a href="/colchones-matrimoniales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
-        <a href="/colchones-king-size/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
-        <a href="/colchones-individuales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
+        <a href="/mejores-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
+        <a href="/colchones-matrimoniales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
+        <a href="/colchones-king-size" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
+        <a href="/colchones-individuales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Marcas</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/luuna-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
-        <a href="/emma-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
-        <a href="/nooz-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
-        <a href="/spring-air-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
+        <a href="/luuna-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
+        <a href="/emma-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
+        <a href="/nooz-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
+        <a href="/spring-air-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Recursos</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/guia-compra-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
-        <a href="/comparativas/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
-        <a href="/donde-comprar-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
-        <a href="/colchones-para-dolor-espalda/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
+        <a href="/guia-compra-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
+        <a href="/luuna-vs-emma" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
+        <a href="/donde-comprar" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
+        <a href="/colchon-dolor-espalda" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
       </div>
     </div>
   </div>
   <div style="max-width:1100px;margin:2rem auto 0;padding-top:1.5rem;border-top:1px solid var(--rim);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
     <p style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3)">© 2026 Duerme Bien. Todos los derechos reservados.</p>
     <div style="display:flex;gap:1.5rem">
-      <a href="/aviso-legal/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
-      <a href="/politica-privacidad/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
-      <a href="/divulgacion-afiliados/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
     </div>
   </div>
-  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/divulgacion-afiliados/" style="color:var(--text3)">Más información</a>.</p>
+  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/" style="color:var(--text3)">Más información</a>.</p>
 </footer>
 <script>(function(){const o=new IntersectionObserver(function(e){e.forEach(function(i){if(i.isIntersecting){i.target.classList.add("visible");o.unobserve(i.target)}})},{threshold:.1});document.querySelectorAll(".fade-in").forEach(function(el){o.observe(el)})})();</script>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const btn=document.querySelector('.menu-btn');
+  const links=document.querySelector('.nav-links');
+  const overlay=document.querySelector('.nav-overlay');
+  if(!btn||!links)return;
+  const toggle=()=>{links.classList.toggle('open');if(overlay)overlay.classList.toggle('open');};
+  btn.addEventListener('click',toggle);
+  if(overlay)overlay.addEventListener('click',toggle);
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    links.classList.remove('open');if(overlay)overlay.classList.remove('open');
+  }));
+});
+</script>
+
 </body>
 </html>

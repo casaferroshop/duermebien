@@ -32,7 +32,37 @@ img{max-width:100%;height:auto}a{color:inherit}
 @media(max-width:600px){.nav-links{display:none}.mob-btn{display:flex}.nav.mob-open .nav-links{display:flex;position:fixed;top:58px;left:0;right:0;bottom:0;background:rgba(255,255,255,.98);backdrop-filter:blur(24px);flex-direction:column;align-items:center;justify-content:center;gap:2rem}}
 .pcard{background:var(--surface);border:1px solid var(--rim);border-radius:var(--r2);overflow:hidden;transition:all .3s}.pcard:hover{background:var(--surface2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.06)}
 @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr!important}}@media(max-width:500px){.footer-grid{grid-template-columns:1fr!important}}
-  </style>
+  
+/* ═══ MOBILE MENU FIX ═══ */
+.nav{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid var(--rim)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 1rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-weight:700;font-size:1rem;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:.4rem}
+.nl-sq{width:20px;height:20px;border:2px solid var(--accent);border-radius:4px;display:inline-block}
+.nav-links{display:flex;gap:.3rem;align-items:center}
+.nav-lnk{font-size:.75rem;color:var(--text2);text-decoration:none;padding:.4rem .6rem;border-radius:var(--r);transition:all .15s}
+.nav-lnk:hover{background:var(--deep);color:var(--text)}
+.nav-cta{font-size:.7rem;background:var(--accent);color:#fff!important;padding:.4rem .8rem;border-radius:var(--r);text-decoration:none;font-weight:600;white-space:nowrap}
+.menu-btn{display:none;background:none;border:none;font-size:1.4rem;cursor:pointer;padding:.5rem;color:var(--text)}
+.nav-overlay{display:none}
+
+@media(max-width:768px){
+  .nav-links{
+    display:none;position:fixed;top:56px;left:0;right:0;bottom:0;
+    background:#fff;flex-direction:column;padding:1.5rem;gap:0;
+    overflow-y:auto;z-index:999;
+    border-top:1px solid var(--rim);
+    animation:slideDown .2s ease
+  }
+  .nav-links.open{display:flex}
+  .nav-lnk{font-size:.95rem;padding:.8rem 1rem;border-bottom:1px solid var(--rim);width:100%;border-radius:0}
+  .nav-cta{margin-top:.5rem;text-align:center;padding:.7rem 1rem;font-size:.9rem;border-radius:var(--r)}
+  .menu-btn{display:block}
+  .nav-overlay{position:fixed;top:56px;left:0;right:0;bottom:0;background:rgba(0,0,0,.3);z-index:998}
+  .nav-overlay.open{display:block}
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+</style>
 
   <meta property="og:title" content="Atlas Colchones: Review Para El Presupuesto Ajustado 2026 | Duerme Bien">
   <meta property="og:description" content="Review completo de colchones Atlas México. La marca económica evaluada: modelos, precios, durabilidad real y para quién conviene.">
@@ -48,18 +78,21 @@ img{max-width:100%;height:auto}a{color:inherit}
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 </head>
 <body>
+<!-- NAV -->
+<div class="nav-overlay"></div>
 <nav class="nav" id="main-nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo"><span class="nl-sq"></span> Duerme Bien</a>
     <div class="nav-links">
-      <a href="/mejores-colchones/" class="nav-lnk">Mejores Colchones</a>
-      <a href="/colchones-matrimoniales/" class="nav-lnk">Matrimoniales</a>
-      <a href="/colchones-king-size/" class="nav-lnk">King Size</a>
-      <a href="/comparativas/" class="nav-lnk">Comparativas</a>
-      <a href="/guia-compra-colchones/" class="nav-lnk">Guía de Compra</a>
-      <a href="/mejores-colchones/" class="nav-cta">Ver Top 10</a>
+      <a href="/mejores-colchones" class="nav-lnk">Mejores Colchones</a>
+      <a href="/colchones-matrimoniales" class="nav-lnk">Matrimoniales</a>
+      <a href="/colchones-king-size" class="nav-lnk">King Size</a>
+      <a href="/luuna-vs-emma" class="nav-lnk">Comparativas</a>
+      <a href="/guia-compra-colchones" class="nav-lnk">Guía de Compra</a>
+      <a href="/marcas-de-colchones" class="nav-lnk">Marcas</a>
+      <a href="/mejores-colchones" class="nav-cta">Ver Top 10</a>
     </div>
-    <button class="mob-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="menu-btn" aria-label="Menú">☰</button>
   </div>
 </nav>
 <script>(function(){const n=document.getElementById("main-nav"),m=n.querySelector(".mob-btn");m.addEventListener("click",function(){n.classList.toggle("mob-open")});window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>50)})})()</script>
@@ -127,7 +160,7 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div class="prose" style="font-family:Inter,sans-serif;font-size:.88rem;line-height:1.75;color:var(--text2)">
       
 <h3>Atlas Premium — Lo Mejor De La Marca</h3>
-<p>La línea de mayor calidad de Atlas con resortes Bonnell reforzados y capa de espuma de confort de 3 cm. Alturas de 22-25 cm. Precios matrimoniales: <strong>\,500-\,990 MXN</strong>. Es el modelo donde Atlas se acerca más a la calidad de <a href="/colchones-america/">Colchones América</a> en su línea Confort Plus. Incluye tela con acabado acolchonado y refuerzo perimetral básico. Para uso como cama principal, el Atlas Premium es la única línea de la marca que recomendamos para periodos de más de 5 años.</p>
+<p>La línea de mayor calidad de Atlas con resortes Bonnell reforzados y capa de espuma de confort de 3 cm. Alturas de 22-25 cm. Precios matrimoniales: <strong>\,500-\,990 MXN</strong>. Es el modelo donde Atlas se acerca más a la calidad de <a href="/colchones-america">Colchones América</a> en su línea Confort Plus. Incluye tela con acabado acolchonado y refuerzo perimetral básico. Para uso como cama principal, el Atlas Premium es la única línea de la marca que recomendamos para periodos de más de 5 años.</p>
 
 <h3>Atlas Confort — Gama Media</h3>
 <p>Resortes Bonnell estándar con capa delgada de espuma (1.5-2 cm). Alturas de 18-22 cm. Precios matrimoniales: <strong>\,200-\,200</strong>. Es el modelo más popular de la marca por su precio accesible. La capa de confort es suficiente para suavizar la sensación de los resortes pero no ofrece la adaptabilidad de modelos con memory foam. Durabilidad estimada de 4-6 años con uso diario. Funcional para recámaras secundarias o como primer colchón propio.</p>
@@ -153,7 +186,7 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>Como colchones de resortes, los Atlas ofrecen buena ventilación natural. El aire circula libremente entre los resortes, manteniendo el colchón fresco. Esta es una ventaja real sobre colchones de espuma barata sin marca que tienden a retener mucho calor. En climas cálidos como el norte de México o las costas, un Atlas de resortes dormirá más fresco que un colchón de espuma del mismo precio.</p>
 
 <h3>Durabilidad: La Verdad</h3>
-<p>La durabilidad es el punto más débil de Atlas. Con espumas de 20-25 kg/m³ y resortes de calibre estándar, el hundimiento empieza a notarse entre los <strong>3-5 años</strong> de uso diario dependiendo del modelo y el peso del durmiente. Para personas de más de 80 kg, la vida útil se reduce al extremo inferior de este rango. Comparado con un <a href="/nooz-colchones/">Nooz Essential</a> (\,919, 5-7 años) o un América Confort Plus (\,500, 6-8 años), Atlas sacrifica longevidad por precio inicial bajo. La ecuación de costo total puede favorecer a colchones ligeramente más caros si calculas el costo por año de uso.</p>
+<p>La durabilidad es el punto más débil de Atlas. Con espumas de 20-25 kg/m³ y resortes de calibre estándar, el hundimiento empieza a notarse entre los <strong>3-5 años</strong> de uso diario dependiendo del modelo y el peso del durmiente. Para personas de más de 80 kg, la vida útil se reduce al extremo inferior de este rango. Comparado con un <a href="/nooz-colchones">Nooz Essential</a> (\,919, 5-7 años) o un América Confort Plus (\,500, 6-8 años), Atlas sacrifica longevidad por precio inicial bajo. La ecuación de costo total puede favorecer a colchones ligeramente más caros si calculas el costo por año de uso.</p>
 
     </div>
   </div>
@@ -170,7 +203,7 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>La red de distribución principal de Atlas son las mueblerías independientes y comercios locales. En estas tiendas puedes probar el colchón, negociar precio y frecuentemente obtener entrega gratuita local. Los precios en mueblerías pueden ser ligeramente negociables, especialmente en compras de paquete (colchón + base + almohadas). La experiencia de compra varía mucho según la tienda.</p>
 
 <h3>Walmart, Bodega Aurrera Y Autoservicio</h3>
-<p>Los modelos económicos de Atlas están disponibles en tiendas de autoservicio a precio fijo sin negociación. La ventaja es la garantía de la tienda sobre la compra y la facilidad de devolución si hay problemas. En <a href="/colchones-walmart/">Walmart</a> y Bodega Aurrera puedes encontrar el Atlas Confort y Básico frecuentemente con promociones de temporada que reducen el precio un 10-20% adicional.</p>
+<p>Los modelos económicos de Atlas están disponibles en tiendas de autoservicio a precio fijo sin negociación. La ventaja es la garantía de la tienda sobre la compra y la facilidad de devolución si hay problemas. En <a href="/colchones-walmart">Walmart</a> y Bodega Aurrera puedes encontrar el Atlas Confort y Básico frecuentemente con promociones de temporada que reducen el precio un 10-20% adicional.</p>
 
 <h3>En Línea</h3>
 <p>La presencia online de Atlas es limitada. Puedes encontrar algunos modelos en MercadoLibre a través de distribuidores, pero la selección no es confiable y los precios no siempre son competitivos contra la compra en tienda física. Para Atlas, la recomendación es comprar en tienda donde puedas probar y verificar que estás obteniendo el modelo correcto.</p>
@@ -187,7 +220,7 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div class="prose" style="font-family:Inter,sans-serif;font-size:.88rem;line-height:1.75;color:var(--text2)">
       
 <h3>¿Colchones Atlas Es Buena Marca?</h3>
-<p>Atlas es una marca honesta para su precio. No es la mejor calidad del mercado ni pretende serlo, pero ofrece colchones funcionales a precios que compiten con los colchones sin marca de tianguis y mercados. Si tu presupuesto es de menos de \,000 y necesitas un colchón con cierta garantía de calidad mínima, Atlas cumple esa función. Si puedes estirar tu presupuesto a \,000-\,000, el <a href="/nooz-colchones/">Nooz Essential</a> o <a href="/colchones-america/">América Confort Plus</a> son mejores inversiones a largo plazo.</p>
+<p>Atlas es una marca honesta para su precio. No es la mejor calidad del mercado ni pretende serlo, pero ofrece colchones funcionales a precios que compiten con los colchones sin marca de tianguis y mercados. Si tu presupuesto es de menos de \,000 y necesitas un colchón con cierta garantía de calidad mínima, Atlas cumple esa función. Si puedes estirar tu presupuesto a \,000-\,000, el <a href="/nooz-colchones">Nooz Essential</a> o <a href="/colchones-america">América Confort Plus</a> son mejores inversiones a largo plazo.</p>
 
 <h3>¿Cuánto Dura Un Colchón Atlas?</h3>
 <p>La durabilidad depende del modelo: el Atlas Básico dura <strong>3-4 años</strong>, el Confort <strong>4-6 años</strong> y el Premium <strong>5-7 años</strong> con uso diario. Estas cifras son para personas de peso promedio (60-80 kg); para personas más pesadas la durabilidad se reduce. Para maximizar la vida útil, usa una base firme, rota el colchón cada 2-3 meses y usa un protector impermeable que evite manchas y humedad.</p>
@@ -199,7 +232,7 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>Atlas ofrece garantía básica de 2-5 años según el modelo, cubriendo defectos de fabricación. La garantía se gestiona a través de la tienda donde compraste el colchón. Es fundamental conservar tu ticket de compra. La cobertura no incluye desgaste normal por uso, manchas ni daño por bases inadecuadas. Para hacer válida la garantía necesitas demostrar que el defecto es de fábrica y no por uso.</p>
 
 <h3>¿Atlas Sirve Para Personas Con Sobrepeso?</h3>
-<p>Para personas de más de 90 kg, los modelos Atlas no son la opción ideal debido a la baja densidad de sus espumas y el calibre estándar de sus resortes. El hundimiento prematuro será más notorio y la vida útil se reducirá significativamente, posiblemente a solo 2-3 años. Si pesas más de 90 kg y tu presupuesto es limitado, es mejor invertir un poco más en un colchón de resortes encapsulados de gama media como <a href="/spring-air-colchones/">Spring Air Comfort Night</a> o el <a href="/colchones-america/">América Premium</a> que ofrecen mejor soporte para pesos mayores y durarán considerablemente más tiempo con uso diario.</p>
+<p>Para personas de más de 90 kg, los modelos Atlas no son la opción ideal debido a la baja densidad de sus espumas y el calibre estándar de sus resortes. El hundimiento prematuro será más notorio y la vida útil se reducirá significativamente, posiblemente a solo 2-3 años. Si pesas más de 90 kg y tu presupuesto es limitado, es mejor invertir un poco más en un colchón de resortes encapsulados de gama media como <a href="/spring-air-colchones">Spring Air Comfort Night</a> o el <a href="/colchones-america">América Premium</a> que ofrecen mejor soporte para pesos mayores y durarán considerablemente más tiempo con uso diario.</p>
 
 <h3>¿Se Puede Voltear Un Colchón Atlas?</h3>
 <p>La mayoría de los modelos Atlas Básico y Confort son de doble cara y pueden voltearse cada 3-4 meses para distribuir el desgaste. El Atlas Premium con acabado acolchonado superior es de un solo lado y solo debe rotarse 180 grados. Voltear el colchón regularmente es especialmente importante en Atlas porque sus materiales de menor densidad se deforman más rápido, y distribuir la presión entre ambos lados puede extender la vida útil del colchón en varios meses o incluso un año adicional.</p>
@@ -222,41 +255,57 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Categorías</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/mejores-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
-        <a href="/colchones-matrimoniales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
-        <a href="/colchones-king-size/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
-        <a href="/colchones-individuales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
+        <a href="/mejores-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
+        <a href="/colchones-matrimoniales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
+        <a href="/colchones-king-size" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
+        <a href="/colchones-individuales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Marcas</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/luuna-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
-        <a href="/emma-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
-        <a href="/nooz-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
-        <a href="/spring-air-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
+        <a href="/luuna-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
+        <a href="/emma-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
+        <a href="/nooz-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
+        <a href="/spring-air-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Recursos</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/guia-compra-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
-        <a href="/comparativas/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
-        <a href="/donde-comprar-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
-        <a href="/colchones-para-dolor-espalda/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
+        <a href="/guia-compra-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
+        <a href="/luuna-vs-emma" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
+        <a href="/donde-comprar" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
+        <a href="/colchon-dolor-espalda" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
       </div>
     </div>
   </div>
   <div style="max-width:1100px;margin:2rem auto 0;padding-top:1.5rem;border-top:1px solid var(--rim);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
     <p style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3)">© 2026 Duerme Bien. Todos los derechos reservados.</p>
     <div style="display:flex;gap:1.5rem">
-      <a href="/aviso-legal/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
-      <a href="/politica-privacidad/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
-      <a href="/divulgacion-afiliados/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
     </div>
   </div>
-  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/divulgacion-afiliados/" style="color:var(--text3)">Más información</a>.</p>
+  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/" style="color:var(--text3)">Más información</a>.</p>
 </footer>
 <script>(function(){const o=new IntersectionObserver(function(e){e.forEach(function(i){if(i.isIntersecting){i.target.classList.add("visible");o.unobserve(i.target)}})},{threshold:.1});document.querySelectorAll(".fade-in").forEach(function(el){o.observe(el)})})();</script>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const btn=document.querySelector('.menu-btn');
+  const links=document.querySelector('.nav-links');
+  const overlay=document.querySelector('.nav-overlay');
+  if(!btn||!links)return;
+  const toggle=()=>{links.classList.toggle('open');if(overlay)overlay.classList.toggle('open');};
+  btn.addEventListener('click',toggle);
+  if(overlay)overlay.addEventListener('click',toggle);
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    links.classList.remove('open');if(overlay)overlay.classList.remove('open');
+  }));
+});
+</script>
+
 </body>
 </html>

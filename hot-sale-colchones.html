@@ -32,7 +32,37 @@ img{max-width:100%;height:auto}a{color:inherit}
 @media(max-width:600px){.nav-links{display:none}.mob-btn{display:flex}.nav.mob-open .nav-links{display:flex;position:fixed;top:58px;left:0;right:0;bottom:0;background:rgba(255,255,255,.98);backdrop-filter:blur(24px);flex-direction:column;align-items:center;justify-content:center;gap:2rem}}
 .pcard{background:var(--surface);border:1px solid var(--rim);border-radius:var(--r2);overflow:hidden;transition:all .3s}.pcard:hover{background:var(--surface2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.06)}
 @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr!important}}@media(max-width:500px){.footer-grid{grid-template-columns:1fr!important}}
-  </style>
+  
+/* ═══ MOBILE MENU FIX ═══ */
+.nav{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid var(--rim)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 1rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-weight:700;font-size:1rem;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:.4rem}
+.nl-sq{width:20px;height:20px;border:2px solid var(--accent);border-radius:4px;display:inline-block}
+.nav-links{display:flex;gap:.3rem;align-items:center}
+.nav-lnk{font-size:.75rem;color:var(--text2);text-decoration:none;padding:.4rem .6rem;border-radius:var(--r);transition:all .15s}
+.nav-lnk:hover{background:var(--deep);color:var(--text)}
+.nav-cta{font-size:.7rem;background:var(--accent);color:#fff!important;padding:.4rem .8rem;border-radius:var(--r);text-decoration:none;font-weight:600;white-space:nowrap}
+.menu-btn{display:none;background:none;border:none;font-size:1.4rem;cursor:pointer;padding:.5rem;color:var(--text)}
+.nav-overlay{display:none}
+
+@media(max-width:768px){
+  .nav-links{
+    display:none;position:fixed;top:56px;left:0;right:0;bottom:0;
+    background:#fff;flex-direction:column;padding:1.5rem;gap:0;
+    overflow-y:auto;z-index:999;
+    border-top:1px solid var(--rim);
+    animation:slideDown .2s ease
+  }
+  .nav-links.open{display:flex}
+  .nav-lnk{font-size:.95rem;padding:.8rem 1rem;border-bottom:1px solid var(--rim);width:100%;border-radius:0}
+  .nav-cta{margin-top:.5rem;text-align:center;padding:.7rem 1rem;font-size:.9rem;border-radius:var(--r)}
+  .menu-btn{display:block}
+  .nav-overlay{position:fixed;top:56px;left:0;right:0;bottom:0;background:rgba(0,0,0,.3);z-index:998}
+  .nav-overlay.open{display:block}
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+</style>
 
   <meta property="og:title" content="Hot Sale Colchones 2026: Mejores Ofertas Y Descuentos En México | Duerme Bien">
   <meta property="og:description" content="Guía Hot Sale colchones 2026. Mejores ofertas de Luuna, Emma, Spring Air, Liverpool y más. Cuándo comprar, qué esperar y cómo ahorrar más.">
@@ -48,18 +78,21 @@ img{max-width:100%;height:auto}a{color:inherit}
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 </head>
 <body>
+<!-- NAV -->
+<div class="nav-overlay"></div>
 <nav class="nav" id="main-nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo"><span class="nl-sq"></span> Duerme Bien</a>
     <div class="nav-links">
-      <a href="/mejores-colchones/" class="nav-lnk">Mejores Colchones</a>
-      <a href="/colchones-matrimoniales/" class="nav-lnk">Matrimoniales</a>
-      <a href="/colchones-king-size/" class="nav-lnk">King Size</a>
-      <a href="/comparativas/" class="nav-lnk">Comparativas</a>
-      <a href="/guia-compra-colchones/" class="nav-lnk">Guía de Compra</a>
-      <a href="/mejores-colchones/" class="nav-cta">Ver Top 10</a>
+      <a href="/mejores-colchones" class="nav-lnk">Mejores Colchones</a>
+      <a href="/colchones-matrimoniales" class="nav-lnk">Matrimoniales</a>
+      <a href="/colchones-king-size" class="nav-lnk">King Size</a>
+      <a href="/luuna-vs-emma" class="nav-lnk">Comparativas</a>
+      <a href="/guia-compra-colchones" class="nav-lnk">Guía de Compra</a>
+      <a href="/marcas-de-colchones" class="nav-lnk">Marcas</a>
+      <a href="/mejores-colchones" class="nav-cta">Ver Top 10</a>
     </div>
-    <button class="mob-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="menu-btn" aria-label="Menú">☰</button>
   </div>
 </nav>
 <script>(function(){const n=document.getElementById("main-nav"),m=n.querySelector(".mob-btn");m.addEventListener("click",function(){n.classList.toggle("mob-open")});window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>50)})})()</script>
@@ -107,13 +140,13 @@ img{max-width:100%;height:auto}a{color:inherit}
 
       
 <h3>¿Cuándo Es El Hot Sale 2026?</h3>
-<p>El Hot Sale 2026 se realiza del <strong>25 de mayo al 2 de junio</strong> (fechas estimadas basadas en años anteriores). Es el evento de ventas online más grande de México, organizado por la AMVO (Asociación Mexicana de Venta Online). Durante estos 9 días, prácticamente todas las marcas de colchones ofrecen sus mejores precios del año. Las ofertas más agresivas generalmente aparecen el primer día (lunes) y las últimas horas del evento. Marcas como <a href="/luuna-colchones/">Luuna</a> y <a href="/emma-colchones/">Emma</a> frecuentemente publican sus descuentos desde la medianoche del primer día para captar compradores madrugadores.</p>
+<p>El Hot Sale 2026 se realiza del <strong>25 de mayo al 2 de junio</strong> (fechas estimadas basadas en años anteriores). Es el evento de ventas online más grande de México, organizado por la AMVO (Asociación Mexicana de Venta Online). Durante estos 9 días, prácticamente todas las marcas de colchones ofrecen sus mejores precios del año. Las ofertas más agresivas generalmente aparecen el primer día (lunes) y las últimas horas del evento. Marcas como <a href="/luuna-colchones">Luuna</a> y <a href="/emma-colchones">Emma</a> frecuentemente publican sus descuentos desde la medianoche del primer día para captar compradores madrugadores.</p>
 
 <h3>¿Hot Sale O Buen Fin Para Colchones?</h3>
 <p>Ambos eventos ofrecen descuentos comparables, pero el Hot Sale tiene ventajas específicas para colchones. Primero, es un evento exclusivamente online, lo que significa que las marcas DTC como Luuna y Emma participan con más fuerza que en el Buen Fin (que es más fuerte en tiendas físicas). Segundo, mayo-junio es temporada baja para colchones, lo que motiva a las marcas a ofrecer descuentos más agresivos para mover inventario. Tercero, hay menor competencia de compradores que en noviembre, reduciendo significativamente el riesgo de que se agoten los modelos populares antes de que puedas completar tu compra. Si solo puedes esperar a un evento, el Hot Sale es generalmente marginalmente mejor para colchones que el Buen Fin.</p>
 
 <h3>Pre-Hot Sale: Ofertas Anticipadas</h3>
-<p>Muchas marcas lanzan ofertas "Pre-Hot Sale" 1-2 semanas antes del evento oficial. Luuna y Emma frecuentemente publican descuentos anticipados para suscriptores de su newsletter. <a href="/colchones-liverpool/">Liverpool</a> ofrece acceso anticipado a precios Hot Sale para tarjetahabientes Liverpool. Estas ofertas anticipadas a veces son iguales o incluso mejores que las del evento oficial, y tienen la ventaja de menor tráfico web y mejor disponibilidad de stock. Nuestra recomendación: suscríbete a los newsletters de las marcas que te interesan al menos 3 semanas antes del Hot Sale.</p>
+<p>Muchas marcas lanzan ofertas "Pre-Hot Sale" 1-2 semanas antes del evento oficial. Luuna y Emma frecuentemente publican descuentos anticipados para suscriptores de su newsletter. <a href="/colchones-liverpool">Liverpool</a> ofrece acceso anticipado a precios Hot Sale para tarjetahabientes Liverpool. Estas ofertas anticipadas a veces son iguales o incluso mejores que las del evento oficial, y tienen la ventaja de menor tráfico web y mejor disponibilidad de stock. Nuestra recomendación: suscríbete a los newsletters de las marcas que te interesan al menos 3 semanas antes del Hot Sale.</p>
 
     </div>
   </div>
@@ -127,14 +160,14 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div class="prose" style="font-family:Inter,sans-serif;font-size:.88rem;line-height:1.75;color:var(--text2)">
       
 <h3>Luuna Hot Sale: 30-40% De Descuento</h3>
-<p><a href="/luuna-colchones/">Luuna</a> históricamente ofrece descuentos de 30-40% durante Hot Sale. El Luuna Original matrimonial de $5,990 puede bajar a <strong>$3,594-4,193 MXN</strong>, convirtiéndolo en una de las mejores ofertas absolutas del evento. Luuna también ofrece paquetes con descuento adicional (colchón + almohadas + protector) que representan un ahorro extra muy significativo del 10-15% respecto a comprar cada artículo por separado. El periodo de prueba de 100 noches y garantía de 10 años aplican igual con precio de Hot Sale — no pierdes nada por comprar en oferta.</p>
+<p><a href="/luuna-colchones">Luuna</a> históricamente ofrece descuentos de 30-40% durante Hot Sale. El Luuna Original matrimonial de $5,990 puede bajar a <strong>$3,594-4,193 MXN</strong>, convirtiéndolo en una de las mejores ofertas absolutas del evento. Luuna también ofrece paquetes con descuento adicional (colchón + almohadas + protector) que representan un ahorro extra muy significativo del 10-15% respecto a comprar cada artículo por separado. El periodo de prueba de 100 noches y garantía de 10 años aplican igual con precio de Hot Sale — no pierdes nada por comprar en oferta.</p>
       <div class="aff-cta" style="display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0 1rem;padding:.6rem .8rem;background:rgba(255,255,255,.04);border:1px solid var(--rim);border-radius:10px"><a href="https://www.mercadolibre.com.mx/colchon-matrimonial-luuna-original-firme-en-caja-coolingtech/up/MLMU1487168702" target="_blank" rel="nofollow sponsored noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:Inter,sans-serif;font-size:.75rem;font-weight:600;color:#fff;background:#3483FA;padding:.4rem 1rem;border-radius:8px;text-decoration:none;letter-spacing:.02em;transition:all .2s">Ver en MercadoLibre <span style="font-size:.65rem">↗</span></a><a href="https://luuna.mx/comprar/colchon-luuna-original" target="_blank" rel="nofollow sponsored noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:Inter,sans-serif;font-size:.75rem;font-weight:600;color:#fff;background:#1a1a2e;padding:.4rem 1rem;border-radius:8px;text-decoration:none;letter-spacing:.02em;transition:all .2s">Ver en Luuna.mx <span style="font-size:.65rem">↗</span></a></div>
 
 <h3>Emma Hot Sale: 30-50% De Descuento</h3>
-<p><a href="/emma-colchones/">Emma</a> es una de las marcas más agresivas en descuentos de Hot Sale, con ofertas que pueden alcanzar el 50% en modelos seleccionados. El Emma Original matrimonial de $7,499 ha llegado a $3,749 en Hot Sales anteriores. Emma también participa con descuentos adicionales por método de pago (5-10% extra con ciertas tarjetas) y envío express gratuito durante el evento. Si Emma está en tu lista de opciones, el Hot Sale es definitivamente el mejor momento del año para comprarlo.</p>
+<p><a href="/emma-colchones">Emma</a> es una de las marcas más agresivas en descuentos de Hot Sale, con ofertas que pueden alcanzar el 50% en modelos seleccionados. El Emma Original matrimonial de $7,499 ha llegado a $3,749 en Hot Sales anteriores. Emma también participa con descuentos adicionales por método de pago (5-10% extra con ciertas tarjetas) y envío express gratuito durante el evento. Si Emma está en tu lista de opciones, el Hot Sale es definitivamente el mejor momento del año para comprarlo.</p>
 
 <h3>Liverpool, Walmart Y Coppel En Hot Sale</h3>
-<p>Las tiendas departamentales participan activamente en Hot Sale con descuentos en Spring Air, Restonic, Sealy y Serta. <a href="/colchones-liverpool/">Liverpool</a> ofrece puntos Monedero dobles o triples durante Hot Sale más MSI extendidos. <a href="/colchones-walmart/">Walmart</a> tiene ofertas flash cada 24 horas con colchones a precios de liquidación. <a href="/colchones-coppel/">Coppel</a> combina descuentos con planes de Crédito Coppel mejorados. La estrategia ganadora es comparar el precio final (descuento + MSI + puntos o bonificaciones) entre todos los canales antes de comprar.</p>
+<p>Las tiendas departamentales participan activamente en Hot Sale con descuentos en Spring Air, Restonic, Sealy y Serta. <a href="/colchones-liverpool">Liverpool</a> ofrece puntos Monedero dobles o triples durante Hot Sale más MSI extendidos. <a href="/colchones-walmart">Walmart</a> tiene ofertas flash cada 24 horas con colchones a precios de liquidación. <a href="/colchones-coppel">Coppel</a> combina descuentos con planes de Crédito Coppel mejorados. La estrategia ganadora es comparar el precio final (descuento + MSI + puntos o bonificaciones) entre todos los canales antes de comprar.</p>
 
     </div>
   </div>
@@ -148,13 +181,13 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div class="prose" style="font-family:Inter,sans-serif;font-size:.88rem;line-height:1.75;color:var(--text2)">
       
 <h3>Compara Precios Antes Del Evento</h3>
-<p>La trampa más común del Hot Sale es el "descuento inflado": marcas que suben precios semanas antes para mostrar descuentos artificialmente grandes durante el evento. Para evitar esto, registra los precios de los colchones que te interesan al menos 1 mes antes del Hot Sale. Herramientas como Google Shopping, Buscape o simplemente una captura de pantalla con fecha claramente visible te permiten verificar si el descuento es real. En nuestra experiencia, las marcas DTC (Luuna, Emma, <a href="/nooz-colchones/">Nooz</a>) tienen precios más transparentes y descuentos más honestos que algunas tiendas departamentales.</p>
+<p>La trampa más común del Hot Sale es el "descuento inflado": marcas que suben precios semanas antes para mostrar descuentos artificialmente grandes durante el evento. Para evitar esto, registra los precios de los colchones que te interesan al menos 1 mes antes del Hot Sale. Herramientas como Google Shopping, Buscape o simplemente una captura de pantalla con fecha claramente visible te permiten verificar si el descuento es real. En nuestra experiencia, las marcas DTC (Luuna, Emma, <a href="/nooz-colchones">Nooz</a>) tienen precios más transparentes y descuentos más honestos que algunas tiendas departamentales.</p>
 
 <h3>Actúa Rápido En Las Primeras Horas</h3>
 <p>Los mejores modelos y las ofertas más agresivas pueden agotarse en las primeras 24-48 horas del Hot Sale. Si ya investigaste y decidiste qué colchón comprar, ten tu tarjeta lista y compra en las primeras horas del evento. Las marcas online como Luuna y Emma publican sus ofertas a la medianoche del primer día. Liverpool y Walmart publican a las 00:01 del primer día en sus sitios web. No esperes al último día "por si baja más" — los mejores precios generalmente son los del primer día con disponibilidad completa de stock y modelos.</p>
 
 <h3>Revisa Políticas De Devolución Con Precio Hot Sale</h3>
-<p>Antes de comprar, verifica que la política de devolución y periodo de prueba apliquen normalmente con precio de Hot Sale. Luuna y Emma mantienen sus 100 noches de prueba y devolución gratuita en compras de Hot Sale — no hay letra chica que reduzca beneficios por comprar con descuento. <a href="/colchones-liverpool/">Liverpool</a> mantiene su política de 30 días. <a href="/colchones-walmart/">Walmart</a> y <a href="/colchones-coppel/">Coppel</a> mantienen sus políticas regulares. Si una tienda o marca intenta limitar devoluciones durante Hot Sale, es una señal de alerta que sugiere evitar esa compra.</p>
+<p>Antes de comprar, verifica que la política de devolución y periodo de prueba apliquen normalmente con precio de Hot Sale. Luuna y Emma mantienen sus 100 noches de prueba y devolución gratuita en compras de Hot Sale — no hay letra chica que reduzca beneficios por comprar con descuento. <a href="/colchones-liverpool">Liverpool</a> mantiene su política de 30 días. <a href="/colchones-walmart">Walmart</a> y <a href="/colchones-coppel">Coppel</a> mantienen sus políticas regulares. Si una tienda o marca intenta limitar devoluciones durante Hot Sale, es una señal de alerta que sugiere evitar esa compra.</p>
 
     </div>
   </div>
@@ -177,16 +210,16 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>Luuna y Emma tienen política de precio más bajo: si el precio baja más durante el mismo evento después de tu compra, puedes contactar a servicio al cliente para obtener un ajuste o reembolso de la diferencia. Liverpool y Walmart generalmente no ofrecen este tipo de ajuste retroactivo. Para protegerte, compra al inicio del evento y verifica el precio al final — si bajó, contacta inmediatamente al servicio al cliente de la marca con tu comprobante de compra original para solicitar la igualación de precio.</p>
 
 <h3>¿Qué Tamaño De Colchón Se Vende Más En Hot Sale?</h3>
-<p>El tamaño <a href="/cuanto-mide-colchon-matrimonial/">matrimonial</a> es el más vendido durante Hot Sale, representando aproximadamente el 55% de las ventas de colchones en línea. Le sigue el <a href="/medidas-colchon-king-size/">king size</a> con 30% y el <a href="/colchones-individuales/">individual</a> con 15%. La razón es simple: el matrimonial es el tamaño más popular en México y el Hot Sale motiva a parejas jóvenes a hacer la inversión que han pospuesto. Los colchones king size tienen el mayor porcentaje de ahorro absoluto en pesos porque los descuentos del 30-40% sobre precios más altos resultan en ahorros de $3,000-6,000 MXN, comparados con $1,500-2,500 en matrimonial.</p>
+<p>El tamaño <a href="/cuanto-mide-colchon-matrimonial">matrimonial</a> es el más vendido durante Hot Sale, representando aproximadamente el 55% de las ventas de colchones en línea. Le sigue el <a href="/medidas-colchon-king-size">king size</a> con 30% y el <a href="/colchones-individuales">individual</a> con 15%. La razón es simple: el matrimonial es el tamaño más popular en México y el Hot Sale motiva a parejas jóvenes a hacer la inversión que han pospuesto. Los colchones king size tienen el mayor porcentaje de ahorro absoluto en pesos porque los descuentos del 30-40% sobre precios más altos resultan en ahorros de $3,000-6,000 MXN, comparados con $1,500-2,500 en matrimonial.</p>
 
 <h3>¿Nooz Participa En Hot Sale?</h3>
-<p>Sí, <a href="/nooz-colchones/">Nooz</a> participa activamente en Hot Sale con descuentos de 25-35% que hacen sus precios aún más atractivos. El Nooz Essential matrimonial puede bajar de $3,999 a $2,599-2,999 MXN durante el evento, convirtiéndolo en posiblemente el mejor colchón en caja que puedes comprar por menos de $3,000 en todo el año. Para personas con presupuesto ajustado que han estado considerando un colchón de marca desconocida en Walmart o Amazon, el Hot Sale de Nooz ofrece acceso a un producto de calidad verificada a precio de marca económica.</p>
+<p>Sí, <a href="/nooz-colchones">Nooz</a> participa activamente en Hot Sale con descuentos de 25-35% que hacen sus precios aún más atractivos. El Nooz Essential matrimonial puede bajar de $3,999 a $2,599-2,999 MXN durante el evento, convirtiéndolo en posiblemente el mejor colchón en caja que puedes comprar por menos de $3,000 en todo el año. Para personas con presupuesto ajustado que han estado considerando un colchón de marca desconocida en Walmart o Amazon, el Hot Sale de Nooz ofrece acceso a un producto de calidad verificada a precio de marca económica.</p>
 
 <h3>¿Spring Air Y Restonic Tienen Ofertas Hot Sale?</h3>
-<p><a href="/spring-air-colchones/">Spring Air</a> y <a href="/restonic-colchones/">Restonic</a> participan principalmente a través de sus canales de venta: Liverpool, Walmart, Coppel y Amazon MX. Los descuentos varían por canal — Liverpool puede ofrecer 25% mientras Walmart ofrece 30% en el mismo modelo Spring Air. Para maximizar el ahorro en resortes durante Hot Sale, compara el precio del mismo modelo exacto (mismo código) en todos los canales disponibles. Las marcas de resortes rara vez tienen tienda online propia con ofertas directas al consumidor, por lo que la competencia entre retailers trabaja a tu favor como comprador informado que dedica tiempo a comparar opciones disponibles en diferentes establecimientos.</p>
+<p><a href="/spring-air-colchones">Spring Air</a> y <a href="/restonic-colchones">Restonic</a> participan principalmente a través de sus canales de venta: Liverpool, Walmart, Coppel y Amazon MX. Los descuentos varían por canal — Liverpool puede ofrecer 25% mientras Walmart ofrece 30% en el mismo modelo Spring Air. Para maximizar el ahorro en resortes durante Hot Sale, compara el precio del mismo modelo exacto (mismo código) en todos los canales disponibles. Las marcas de resortes rara vez tienen tienda online propia con ofertas directas al consumidor, por lo que la competencia entre retailers trabaja a tu favor como comprador informado que dedica tiempo a comparar opciones disponibles en diferentes establecimientos.</p>
 
 <h3>¿Vale La Pena Comprar Accesorios En Hot Sale También?</h3>
-<p>Absolutamente sí. Los <a href="/cubre-colchon-sognare/">protectores de colchón</a>, almohadas y sábanas también tienen descuentos significativos durante Hot Sale. Si vas a comprar colchón nuevo, aprovecha para comprar todo el paquete con descuento: protector impermeable, juego de sábanas del tamaño correcto y almohadas nuevas. Los paquetes de Luuna y Emma (colchón + accesorios) con descuento Hot Sale representan ahorros adicionales del 10-20% respecto a comprar cada artículo por separado incluso con precio regular. La <a href="/base-colchon-matrimonial/">base para colchón</a> también puede tener descuento si la compras junto con el colchón en el mismo pedido.</p>
+<p>Absolutamente sí. Los <a href="/cubre-colchon-sognare">protectores de colchón</a>, almohadas y sábanas también tienen descuentos significativos durante Hot Sale. Si vas a comprar colchón nuevo, aprovecha para comprar todo el paquete con descuento: protector impermeable, juego de sábanas del tamaño correcto y almohadas nuevas. Los paquetes de Luuna y Emma (colchón + accesorios) con descuento Hot Sale representan ahorros adicionales del 10-20% respecto a comprar cada artículo por separado incluso con precio regular. La <a href="/base-colchon-matrimonial">base para colchón</a> también puede tener descuento si la compras junto con el colchón en el mismo pedido.</p>
 
     </div>
   </div>
@@ -203,41 +236,57 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Categorías</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/mejores-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
-        <a href="/colchones-matrimoniales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
-        <a href="/colchones-king-size/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
-        <a href="/colchones-individuales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
+        <a href="/mejores-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
+        <a href="/colchones-matrimoniales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
+        <a href="/colchones-king-size" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
+        <a href="/colchones-individuales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Marcas</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/luuna-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
-        <a href="/emma-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
-        <a href="/nooz-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
-        <a href="/spring-air-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
+        <a href="/luuna-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
+        <a href="/emma-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
+        <a href="/nooz-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
+        <a href="/spring-air-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Recursos</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/guia-compra-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
-        <a href="/comparativas/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
-        <a href="/donde-comprar-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
-        <a href="/colchones-para-dolor-espalda/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
+        <a href="/guia-compra-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
+        <a href="/luuna-vs-emma" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
+        <a href="/donde-comprar" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
+        <a href="/colchon-dolor-espalda" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
       </div>
     </div>
   </div>
   <div style="max-width:1100px;margin:2rem auto 0;padding-top:1.5rem;border-top:1px solid var(--rim);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
     <p style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3)">© 2026 Duerme Bien. Todos los derechos reservados.</p>
     <div style="display:flex;gap:1.5rem">
-      <a href="/aviso-legal/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
-      <a href="/politica-privacidad/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
-      <a href="/divulgacion-afiliados/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
     </div>
   </div>
-  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/divulgacion-afiliados/" style="color:var(--text3)">Más información</a>.</p>
+  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/" style="color:var(--text3)">Más información</a>.</p>
 </footer>
 <script>(function(){const o=new IntersectionObserver(function(e){e.forEach(function(i){if(i.isIntersecting){i.target.classList.add("visible");o.unobserve(i.target)}})},{threshold:.1});document.querySelectorAll(".fade-in").forEach(function(el){o.observe(el)})})();</script>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const btn=document.querySelector('.menu-btn');
+  const links=document.querySelector('.nav-links');
+  const overlay=document.querySelector('.nav-overlay');
+  if(!btn||!links)return;
+  const toggle=()=>{links.classList.toggle('open');if(overlay)overlay.classList.toggle('open');};
+  btn.addEventListener('click',toggle);
+  if(overlay)overlay.addEventListener('click',toggle);
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    links.classList.remove('open');if(overlay)overlay.classList.remove('open');
+  }));
+});
+</script>
+
 </body>
 </html>

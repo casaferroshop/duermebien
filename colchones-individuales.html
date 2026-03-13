@@ -32,7 +32,37 @@ img{max-width:100%;height:auto}a{color:inherit}
 @media(max-width:600px){.nav-links{display:none}.mob-btn{display:flex}.nav.mob-open .nav-links{display:flex;position:fixed;top:58px;left:0;right:0;bottom:0;background:rgba(255,255,255,.98);backdrop-filter:blur(24px);flex-direction:column;align-items:center;justify-content:center;gap:2rem}}
 .pcard{background:var(--surface);border:1px solid var(--rim);border-radius:var(--r2);overflow:hidden;transition:all .3s}.pcard:hover{background:var(--surface2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.06)}
 @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr!important}}@media(max-width:500px){.footer-grid{grid-template-columns:1fr!important}}
-  </style>
+  
+/* ═══ MOBILE MENU FIX ═══ */
+.nav{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid var(--rim)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 1rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-weight:700;font-size:1rem;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:.4rem}
+.nl-sq{width:20px;height:20px;border:2px solid var(--accent);border-radius:4px;display:inline-block}
+.nav-links{display:flex;gap:.3rem;align-items:center}
+.nav-lnk{font-size:.75rem;color:var(--text2);text-decoration:none;padding:.4rem .6rem;border-radius:var(--r);transition:all .15s}
+.nav-lnk:hover{background:var(--deep);color:var(--text)}
+.nav-cta{font-size:.7rem;background:var(--accent);color:#fff!important;padding:.4rem .8rem;border-radius:var(--r);text-decoration:none;font-weight:600;white-space:nowrap}
+.menu-btn{display:none;background:none;border:none;font-size:1.4rem;cursor:pointer;padding:.5rem;color:var(--text)}
+.nav-overlay{display:none}
+
+@media(max-width:768px){
+  .nav-links{
+    display:none;position:fixed;top:56px;left:0;right:0;bottom:0;
+    background:#fff;flex-direction:column;padding:1.5rem;gap:0;
+    overflow-y:auto;z-index:999;
+    border-top:1px solid var(--rim);
+    animation:slideDown .2s ease
+  }
+  .nav-links.open{display:flex}
+  .nav-lnk{font-size:.95rem;padding:.8rem 1rem;border-bottom:1px solid var(--rim);width:100%;border-radius:0}
+  .nav-cta{margin-top:.5rem;text-align:center;padding:.7rem 1rem;font-size:.9rem;border-radius:var(--r)}
+  .menu-btn{display:block}
+  .nav-overlay{position:fixed;top:56px;left:0;right:0;bottom:0;background:rgba(0,0,0,.3);z-index:998}
+  .nav-overlay.open{display:block}
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+</style>
 
   <meta property="og:title" content="Colchones Individuales En México: Guía Completa De Compra 2026 | Duerme Bien">
   <meta property="og:description" content="Guía completa de colchones individuales en México. Mejores marcas, precios, medidas exactas, comparativas y recomendaciones por tipo de durmiente.">
@@ -48,18 +78,21 @@ img{max-width:100%;height:auto}a{color:inherit}
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 </head>
 <body>
+<!-- NAV -->
+<div class="nav-overlay"></div>
 <nav class="nav" id="main-nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo"><span class="nl-sq"></span> Duerme Bien</a>
     <div class="nav-links">
-      <a href="/mejores-colchones/" class="nav-lnk">Mejores Colchones</a>
-      <a href="/colchones-matrimoniales/" class="nav-lnk">Matrimoniales</a>
-      <a href="/colchones-king-size/" class="nav-lnk">King Size</a>
-      <a href="/comparativas/" class="nav-lnk">Comparativas</a>
-      <a href="/guia-compra-colchones/" class="nav-lnk">Guía de Compra</a>
-      <a href="/mejores-colchones/" class="nav-cta">Ver Top 10</a>
+      <a href="/mejores-colchones" class="nav-lnk">Mejores Colchones</a>
+      <a href="/colchones-matrimoniales" class="nav-lnk">Matrimoniales</a>
+      <a href="/colchones-king-size" class="nav-lnk">King Size</a>
+      <a href="/luuna-vs-emma" class="nav-lnk">Comparativas</a>
+      <a href="/guia-compra-colchones" class="nav-lnk">Guía de Compra</a>
+      <a href="/marcas-de-colchones" class="nav-lnk">Marcas</a>
+      <a href="/mejores-colchones" class="nav-cta">Ver Top 10</a>
     </div>
-    <button class="mob-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="menu-btn" aria-label="Menú">☰</button>
   </div>
 </nav>
 <script>(function(){const n=document.getElementById("main-nav"),m=n.querySelector(".mob-btn");m.addEventListener("click",function(){n.classList.toggle("mob-open")});window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>50)})})()</script>
@@ -107,16 +140,16 @@ img{max-width:100%;height:auto}a{color:inherit}
 
       
 <h3>Luuna Individual — Mejor Relación Calidad-Precio</h3>
-<p>El <a href="/luuna-colchones/">Luuna</a> Original individual (90x190 cm, 25 cm de alto) es nuestra recomendación principal. Con un precio de $5,990 MXN, ofrece tres capas de espuma incluyendo memory foam de alta densidad que se adapta al cuerpo sin generar calor excesivo. Incluye periodo de prueba de 100 noches con devolución gratuita, garantía de 10 años y envío sin costo a todo México. La firmeza media-firme funciona para la mayoría de las personas, desde adolescentes hasta adultos que duermen solos. La ventaja principal de Luuna es la consistencia: cada colchón pasa los mismos controles de calidad sin la variabilidad que existe en tiendas físicas.</p>
+<p>El <a href="/luuna-colchones">Luuna</a> Original individual (90x190 cm, 25 cm de alto) es nuestra recomendación principal. Con un precio de $5,990 MXN, ofrece tres capas de espuma incluyendo memory foam de alta densidad que se adapta al cuerpo sin generar calor excesivo. Incluye periodo de prueba de 100 noches con devolución gratuita, garantía de 10 años y envío sin costo a todo México. La firmeza media-firme funciona para la mayoría de las personas, desde adolescentes hasta adultos que duermen solos. La ventaja principal de Luuna es la consistencia: cada colchón pasa los mismos controles de calidad sin la variabilidad que existe en tiendas físicas.</p>
 
 <h3>Emma Individual — Mejor Para Durmientes De Lado</h3>
-<p><a href="/emma-colchones/">Emma</a> Original individual (90x190 cm, 25 cm) destaca en adaptabilidad para quienes duermen de lado. Su espuma Airgocell permite mayor hundimiento en hombros y caderas, reduciendo puntos de presión. Precio: $7,499 MXN (frecuentemente en oferta por $5,999). También incluye 100 noches de prueba y garantía de 10 años. La diferencia con Luuna es sutil pero real: Emma se siente ligeramente más suave en las primeras capas, lo que beneficia a durmientes laterales que necesitan que el colchón se adapte a las curvas del cuerpo sin crear resistencia excesiva en los hombros.</p>
+<p><a href="/emma-colchones">Emma</a> Original individual (90x190 cm, 25 cm) destaca en adaptabilidad para quienes duermen de lado. Su espuma Airgocell permite mayor hundimiento en hombros y caderas, reduciendo puntos de presión. Precio: $7,499 MXN (frecuentemente en oferta por $5,999). También incluye 100 noches de prueba y garantía de 10 años. La diferencia con Luuna es sutil pero real: Emma se siente ligeramente más suave en las primeras capas, lo que beneficia a durmientes laterales que necesitan que el colchón se adapte a las curvas del cuerpo sin crear resistencia excesiva en los hombros.</p>
 
 <h3>Nooz Individual — Mejor Precio De Entrada</h3>
-<p><a href="/nooz-colchones/">Nooz</a> ofrece la entrada más accesible al mercado de colchones en caja. El Nooz Essential individual cuesta desde $3,499 MXN con 90x190 cm y 20 cm de altura. Para quienes buscan una opción económica pero de calidad superior a los colchones de tienda departamental básicos, Nooz es la respuesta. La altura de 20 cm es menor que Luuna y Emma, pero funciona perfectamente con bases estándar y sábanas convencionales sin necesidad de accesorios especiales.</p>
+<p><a href="/nooz-colchones">Nooz</a> ofrece la entrada más accesible al mercado de colchones en caja. El Nooz Essential individual cuesta desde $3,499 MXN con 90x190 cm y 20 cm de altura. Para quienes buscan una opción económica pero de calidad superior a los colchones de tienda departamental básicos, Nooz es la respuesta. La altura de 20 cm es menor que Luuna y Emma, pero funciona perfectamente con bases estándar y sábanas convencionales sin necesidad de accesorios especiales.</p>
 
 <h3>Spring Air Individual — Mejor En Resortes</h3>
-<p>Para quienes prefieren la sensación tradicional de resortes, <a href="/spring-air-colchones/">Spring Air</a> ofrece individuales desde $3,990 MXN. Los modelos con resortes encapsulados individualmente proporcionan mejor soporte puntual y mayor flujo de aire que la espuma pura, ideal para personas que duermen calientes. Los modelos de Spring Air individual con resortes están disponibles en tiendas departamentales como <a href="/colchones-liverpool/">Liverpool</a>, <a href="/colchones-walmart/">Walmart</a> y <a href="/colchones-coppel/">Coppel</a> con la ventaja de poder probar el colchón antes de comprarlo.</p>
+<p>Para quienes prefieren la sensación tradicional de resortes, <a href="/spring-air-colchones">Spring Air</a> ofrece individuales desde $3,990 MXN. Los modelos con resortes encapsulados individualmente proporcionan mejor soporte puntual y mayor flujo de aire que la espuma pura, ideal para personas que duermen calientes. Los modelos de Spring Air individual con resortes están disponibles en tiendas departamentales como <a href="/colchones-liverpool">Liverpool</a>, <a href="/colchones-walmart">Walmart</a> y <a href="/colchones-coppel">Coppel</a> con la ventaja de poder probar el colchón antes de comprarlo.</p>
 
     </div>
   </div>
@@ -130,7 +163,7 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div class="prose" style="font-family:Inter,sans-serif;font-size:.88rem;line-height:1.75;color:var(--text2)">
       
 <h3>Individual Estándar: 90 x 190 cm</h3>
-<p>La medida más común para colchones individuales en México es <strong>90 cm de ancho por 190 cm de largo</strong>. Esta es la medida que usan Luuna, Emma y Nooz. Es compatible con la mayoría de las sábanas individuales estándar vendidas en el mercado mexicano (90x190x30 cm). Para personas de hasta 1.85 m de estatura, los 190 cm de largo son suficientes. Consulta nuestra <a href="/medidas-de-colchones/">guía completa de medidas de colchones</a> para más detalles sobre todas las dimensiones disponibles.</p>
+<p>La medida más común para colchones individuales en México es <strong>90 cm de ancho por 190 cm de largo</strong>. Esta es la medida que usan Luuna, Emma y Nooz. Es compatible con la mayoría de las sábanas individuales estándar vendidas en el mercado mexicano (90x190x30 cm). Para personas de hasta 1.85 m de estatura, los 190 cm de largo son suficientes. Consulta nuestra <a href="/medidas-de-colchones">guía completa de medidas de colchones</a> para más detalles sobre todas las dimensiones disponibles.</p>
 
 <h3>Twin Americano: 99 x 190 cm</h3>
 <p>Algunas marcas importadas y Spring Air en ciertos modelos usan el estándar americano twin de 99 cm (39 pulgadas) de ancho. Esos 9 cm extra de ancho hacen diferencia notable para adultos de complexión robusta o quienes se mueven mucho durante la noche. La desventaja es que las sábanas individuales estándar mexicanas de 90 cm quedarán apretadas y algunas marcas de protectores no ajustarán correctamente. Verifica las medidas exactas antes de comprar accesorios para evitar problemas de compatibilidad.</p>
@@ -150,7 +183,7 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div class="prose" style="font-family:Inter,sans-serif;font-size:.88rem;line-height:1.75;color:var(--text2)">
 
 <h3>Espuma De Memoria (Memory Foam)</h3>
-<p>Los colchones de <a href="/memory-foam-vs-resortes/">memory foam</a> son los más populares en formato individual porque ofrecen excelente adaptación al cuerpo a precios accesibles. La espuma de memoria se amolda a la forma del cuerpo al detectar calor y presión, eliminando puntos de presión en hombros, caderas y rodillas. La desventaja principal es la retención de calor: en ciudades cálidas como Mérida, Cancún o zonas costeras, un colchón de memory foam puro puede sentirse caliente sin aire acondicionado. Luuna y Emma resuelven esto parcialmente con capas de espuma con gel refrescante y canales de ventilación integrados en el diseño.</p>
+<p>Los colchones de <a href="/memory-foam-vs-resortes">memory foam</a> son los más populares en formato individual porque ofrecen excelente adaptación al cuerpo a precios accesibles. La espuma de memoria se amolda a la forma del cuerpo al detectar calor y presión, eliminando puntos de presión en hombros, caderas y rodillas. La desventaja principal es la retención de calor: en ciudades cálidas como Mérida, Cancún o zonas costeras, un colchón de memory foam puro puede sentirse caliente sin aire acondicionado. Luuna y Emma resuelven esto parcialmente con capas de espuma con gel refrescante y canales de ventilación integrados en el diseño.</p>
 
 <h3>Resortes Encapsulados</h3>
 <p>Los colchones de resortes encapsulados individualmente (pocket coils) ofrecen mejor ventilación natural que la espuma pura. Cada resorte responde de forma independiente al peso, proporcionando soporte puntual sin transferir movimiento. Spring Air y Restonic dominan esta categoría en el mercado mexicano. Para un colchón individual, los modelos de resortes son ideales si duermes caliente o vives en zonas con temperaturas superiores a 28°C durante la noche. La combinación de resortes internos con capas superiores de espuma ofrece lo mejor de ambos mundos: ventilación y confort adaptable.</p>
@@ -173,7 +206,7 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>El colchón individual es la opción práctica para departamentos de estudiantes y primeros departamentos independientes donde el espacio es limitado y el presupuesto también. En ciudades como CDMX, Monterrey y Guadalajara, los departamentos para estudiantes frecuentemente tienen recámaras de 2.5x3.0 metros donde un matrimonial no cabe cómodamente. Un individual de 90 cm deja espacio suficiente para escritorio, closet y paso, manteniendo la funcionalidad de la recámara como espacio de estudio y descanso.</p>
 
 <h3>Recámaras De Huéspedes</h3>
-<p>Para recámaras que se usan ocasionalmente para visitas, el colchón individual ofrece el mejor balance entre comodidad y uso de espacio. Durante los días sin huéspedes, la recámara funciona como oficina, cuarto de ejercicio o espacio multiuso. Un <a href="/colchones-inflables/">colchón inflable</a> es alternativa más económica pero la calidad de sueño es significativamente inferior. Si recibes visitas más de 3-4 veces al año, un colchón individual fijo con base es la inversión correcta que tus huéspedes agradecerán genuinamente.</p>
+<p>Para recámaras que se usan ocasionalmente para visitas, el colchón individual ofrece el mejor balance entre comodidad y uso de espacio. Durante los días sin huéspedes, la recámara funciona como oficina, cuarto de ejercicio o espacio multiuso. Un <a href="/colchones-inflables">colchón inflable</a> es alternativa más económica pero la calidad de sueño es significativamente inferior. Si recibes visitas más de 3-4 veces al año, un colchón individual fijo con base es la inversión correcta que tus huéspedes agradecerán genuinamente.</p>
 
 <h3>Camas Gemelas Para Niños</h3>
 <p>Dos colchones individuales en una recámara compartida (camas gemelas) son la configuración ideal para hermanos. Con dos individuales de 90 cm y un espacio entre ellos de 60 cm, necesitas una recámara de mínimo 2.4 metros de ancho. Las literas son alternativa para espacios más reducidos, usando el mismo tamaño individual de 90x190 cm en configuración vertical. Para literas, verifica que el colchón no exceda la altura máxima recomendada por el fabricante de la litera (generalmente 18-20 cm) para mantener la seguridad del riel superior.</p>
@@ -194,19 +227,19 @@ img{max-width:100%;height:auto}a{color:inherit}
       <div class="aff-cta" style="display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0 1rem;padding:.6rem .8rem;background:rgba(255,255,255,.04);border:1px solid var(--rim);border-radius:10px"><a href="https://www.mercadolibre.com.mx/colchon-matrimonial-luuna-original-firme-en-caja-coolingtech/up/MLMU1487168702" target="_blank" rel="nofollow sponsored noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:Inter,sans-serif;font-size:.75rem;font-weight:600;color:#fff;background:#3483FA;padding:.4rem 1rem;border-radius:8px;text-decoration:none;letter-spacing:.02em;transition:all .2s">Ver en MercadoLibre <span style="font-size:.65rem">↗</span></a><a href="https://luuna.mx/comprar/colchon-luuna-original" target="_blank" rel="nofollow sponsored noopener" style="display:inline-flex;align-items:center;gap:.4rem;font-family:Inter,sans-serif;font-size:.75rem;font-weight:600;color:#fff;background:#1a1a2e;padding:.4rem 1rem;border-radius:8px;text-decoration:none;letter-spacing:.02em;transition:all .2s">Ver en Luuna.mx <span style="font-size:.65rem">↗</span></a></div>
 
 <h3>¿Individual O Matrimonial Para Una Persona Sola?</h3>
-<p>Si tu recámara y presupuesto lo permiten, un <a href="/cuanto-mide-colchon-matrimonial/">matrimonial</a> (135x190 cm) para una persona sola es un lujo que vale cada peso. Tienes 50% más de espacio para moverte, puedes dormir en diagonal en noches calurosas, y si eventualmente compartes la cama, ya tienes el espacio. La diferencia de precio entre individual y matrimonial en marcas DTC es de $1,000-3,000 MXN. Si tu recámara mide menos de 2.5 metros de ancho, quédate con el individual.</p>
+<p>Si tu recámara y presupuesto lo permiten, un <a href="/cuanto-mide-colchon-matrimonial">matrimonial</a> (135x190 cm) para una persona sola es un lujo que vale cada peso. Tienes 50% más de espacio para moverte, puedes dormir en diagonal en noches calurosas, y si eventualmente compartes la cama, ya tienes el espacio. La diferencia de precio entre individual y matrimonial en marcas DTC es de $1,000-3,000 MXN. Si tu recámara mide menos de 2.5 metros de ancho, quédate con el individual.</p>
 
 <h3>¿Los Colchones Individuales Sirven Para Literas?</h3>
 <p>Sí, el tamaño individual estándar de 90x190 cm es exactamente el que usan la mayoría de literas en México. Sin embargo, la altura del colchón es crítica en literas: para la cama superior necesitas un colchón de máximo 18-20 cm para que el riel de seguridad siga siendo efectivo. Los colchones Luuna Original (25 cm) y Emma Original (25 cm) son demasiado altos para la cama superior de una litera. Nooz One (18 cm) o colchones de espuma básicos de menor altura son las opciones adecuadas para literas.</p>
 
 <h3>¿Dónde Comprar Colchones Individuales Baratos?</h3>
-<p>Las mejores opciones económicas para colchones individuales son: <a href="/colchones-coppel/">Coppel</a> (desde $1,999 con meses sin intereses), <a href="/colchones-walmart/">Walmart</a> (marcas económicas desde $1,500), y el <a href="/hot-sale-colchones/">Hot Sale</a> (mayo-junio) donde Luuna y Emma ofrecen descuentos de 30-40%. Amazon MX también tiene opciones de marcas menos conocidas desde $1,200, pero la calidad de construcción y durabilidad es bastante impredecible sin reviews verificados y detallados. Nuestra recomendación: si puedes estirar el presupuesto a $3,499, el Nooz Essential es significativamente mejor que cualquier opción por debajo de $2,000.</p>
+<p>Las mejores opciones económicas para colchones individuales son: <a href="/colchones-coppel">Coppel</a> (desde $1,999 con meses sin intereses), <a href="/colchones-walmart">Walmart</a> (marcas económicas desde $1,500), y el <a href="/hot-sale-colchones">Hot Sale</a> (mayo-junio) donde Luuna y Emma ofrecen descuentos de 30-40%. Amazon MX también tiene opciones de marcas menos conocidas desde $1,200, pero la calidad de construcción y durabilidad es bastante impredecible sin reviews verificados y detallados. Nuestra recomendación: si puedes estirar el presupuesto a $3,499, el Nooz Essential es significativamente mejor que cualquier opción por debajo de $2,000.</p>
 
 <h3>¿Cuánto Tiempo Dura Un Colchón Individual?</h3>
-<p>Un colchón individual de buena calidad (Luuna, Emma, Spring Air gama media) dura entre <strong>8 y 10 años</strong>. Los colchones económicos de espuma de baja densidad pueden perder firmeza en 3-5 años. Las señales de que necesitas reemplazar tu colchón individual son: hundimiento visible en la zona donde duermes habitualmente, dolor de espalda o cuello al despertar que desaparece durante el día, y dificultad para encontrar una posición cómoda. Lee más sobre la <a href="/cuanto-dura-colchon/">duración de colchones</a> para saber cuándo es momento de cambiar.</p>
+<p>Un colchón individual de buena calidad (Luuna, Emma, Spring Air gama media) dura entre <strong>8 y 10 años</strong>. Los colchones económicos de espuma de baja densidad pueden perder firmeza en 3-5 años. Las señales de que necesitas reemplazar tu colchón individual son: hundimiento visible en la zona donde duermes habitualmente, dolor de espalda o cuello al despertar que desaparece durante el día, y dificultad para encontrar una posición cómoda. Lee más sobre la <a href="/cuanto-dura-colchon">duración de colchones</a> para saber cuándo es momento de cambiar.</p>
 
 <h3>¿Colchón Individual O Inflable Para Visitas?</h3>
-<p>Si recibes visitas con frecuencia (más de 4 veces al año), un colchón individual fijo y permanente es considerablemente superior en comodidad, soporte lumbar y durabilidad a largo plazo. Los <a href="/colchones-inflables/">colchones inflables</a> son prácticos para uso ocasional (1-2 veces al año) porque se guardan fácilmente, pero la calidad de sueño es significativamente inferior: no ofrecen soporte lumbar adecuado, pierden aire gradualmente durante la noche y la superficie plástica genera calor y sudoración. Para uso regular de huéspedes, un colchón individual económico de $2,000-3,000 MXN sobre una base simple supera en todo aspecto al mejor inflable del mercado.</p>
+<p>Si recibes visitas con frecuencia (más de 4 veces al año), un colchón individual fijo y permanente es considerablemente superior en comodidad, soporte lumbar y durabilidad a largo plazo. Los <a href="/colchones-inflables">colchones inflables</a> son prácticos para uso ocasional (1-2 veces al año) porque se guardan fácilmente, pero la calidad de sueño es significativamente inferior: no ofrecen soporte lumbar adecuado, pierden aire gradualmente durante la noche y la superficie plástica genera calor y sudoración. Para uso regular de huéspedes, un colchón individual económico de $2,000-3,000 MXN sobre una base simple supera en todo aspecto al mejor inflable del mercado.</p>
 
     </div>
   </div>
@@ -223,41 +256,57 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Categorías</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/mejores-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
-        <a href="/colchones-matrimoniales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
-        <a href="/colchones-king-size/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
-        <a href="/colchones-individuales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
+        <a href="/mejores-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
+        <a href="/colchones-matrimoniales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
+        <a href="/colchones-king-size" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
+        <a href="/colchones-individuales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Marcas</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/luuna-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
-        <a href="/emma-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
-        <a href="/nooz-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
-        <a href="/spring-air-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
+        <a href="/luuna-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
+        <a href="/emma-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
+        <a href="/nooz-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
+        <a href="/spring-air-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Recursos</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/guia-compra-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
-        <a href="/comparativas/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
-        <a href="/donde-comprar-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
-        <a href="/colchones-para-dolor-espalda/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
+        <a href="/guia-compra-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
+        <a href="/luuna-vs-emma" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
+        <a href="/donde-comprar" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
+        <a href="/colchon-dolor-espalda" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
       </div>
     </div>
   </div>
   <div style="max-width:1100px;margin:2rem auto 0;padding-top:1.5rem;border-top:1px solid var(--rim);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
     <p style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3)">© 2026 Duerme Bien. Todos los derechos reservados.</p>
     <div style="display:flex;gap:1.5rem">
-      <a href="/aviso-legal/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
-      <a href="/politica-privacidad/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
-      <a href="/divulgacion-afiliados/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
     </div>
   </div>
-  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/divulgacion-afiliados/" style="color:var(--text3)">Más información</a>.</p>
+  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/" style="color:var(--text3)">Más información</a>.</p>
 </footer>
 <script>(function(){const o=new IntersectionObserver(function(e){e.forEach(function(i){if(i.isIntersecting){i.target.classList.add("visible");o.unobserve(i.target)}})},{threshold:.1});document.querySelectorAll(".fade-in").forEach(function(el){o.observe(el)})})();</script>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const btn=document.querySelector('.menu-btn');
+  const links=document.querySelector('.nav-links');
+  const overlay=document.querySelector('.nav-overlay');
+  if(!btn||!links)return;
+  const toggle=()=>{links.classList.toggle('open');if(overlay)overlay.classList.toggle('open');};
+  btn.addEventListener('click',toggle);
+  if(overlay)overlay.addEventListener('click',toggle);
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    links.classList.remove('open');if(overlay)overlay.classList.remove('open');
+  }));
+});
+</script>
+
 </body>
 </html>

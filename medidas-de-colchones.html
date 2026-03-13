@@ -32,7 +32,37 @@ img{max-width:100%;height:auto}a{color:inherit}
 @media(max-width:600px){.nav-links{display:none}.mob-btn{display:flex}.nav.mob-open .nav-links{display:flex;position:fixed;top:58px;left:0;right:0;bottom:0;background:rgba(255,255,255,.98);backdrop-filter:blur(24px);flex-direction:column;align-items:center;justify-content:center;gap:2rem}}
 .pcard{background:var(--surface);border:1px solid var(--rim);border-radius:var(--r2);overflow:hidden;transition:all .3s}.pcard:hover{background:var(--surface2);transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,0,0,.06)}
 @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr!important}}@media(max-width:500px){.footer-grid{grid-template-columns:1fr!important}}
-  </style>
+  
+/* ═══ MOBILE MENU FIX ═══ */
+.nav{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid var(--rim)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 1rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-weight:700;font-size:1rem;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:.4rem}
+.nl-sq{width:20px;height:20px;border:2px solid var(--accent);border-radius:4px;display:inline-block}
+.nav-links{display:flex;gap:.3rem;align-items:center}
+.nav-lnk{font-size:.75rem;color:var(--text2);text-decoration:none;padding:.4rem .6rem;border-radius:var(--r);transition:all .15s}
+.nav-lnk:hover{background:var(--deep);color:var(--text)}
+.nav-cta{font-size:.7rem;background:var(--accent);color:#fff!important;padding:.4rem .8rem;border-radius:var(--r);text-decoration:none;font-weight:600;white-space:nowrap}
+.menu-btn{display:none;background:none;border:none;font-size:1.4rem;cursor:pointer;padding:.5rem;color:var(--text)}
+.nav-overlay{display:none}
+
+@media(max-width:768px){
+  .nav-links{
+    display:none;position:fixed;top:56px;left:0;right:0;bottom:0;
+    background:#fff;flex-direction:column;padding:1.5rem;gap:0;
+    overflow-y:auto;z-index:999;
+    border-top:1px solid var(--rim);
+    animation:slideDown .2s ease
+  }
+  .nav-links.open{display:flex}
+  .nav-lnk{font-size:.95rem;padding:.8rem 1rem;border-bottom:1px solid var(--rim);width:100%;border-radius:0}
+  .nav-cta{margin-top:.5rem;text-align:center;padding:.7rem 1rem;font-size:.9rem;border-radius:var(--r)}
+  .menu-btn{display:block}
+  .nav-overlay{position:fixed;top:56px;left:0;right:0;bottom:0;background:rgba(0,0,0,.3);z-index:998}
+  .nav-overlay.open{display:block}
+}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+</style>
 
   <meta property="og:title" content="Medidas De Colchones En México: Guía Completa De Tamaños 2026 | Duerme Bien">
   <meta property="og:description" content="Guía completa de medidas de colchones en México. Tamaños estándar, medidas exactas en cm, diferencias entre marcas y cómo elegir el tamaño correcto.">
@@ -48,18 +78,21 @@ img{max-width:100%;height:auto}a{color:inherit}
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 </head>
 <body>
+<!-- NAV -->
+<div class="nav-overlay"></div>
 <nav class="nav" id="main-nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo"><span class="nl-sq"></span> Duerme Bien</a>
     <div class="nav-links">
-      <a href="/mejores-colchones/" class="nav-lnk">Mejores Colchones</a>
-      <a href="/colchones-matrimoniales/" class="nav-lnk">Matrimoniales</a>
-      <a href="/colchones-king-size/" class="nav-lnk">King Size</a>
-      <a href="/comparativas/" class="nav-lnk">Comparativas</a>
-      <a href="/guia-compra-colchones/" class="nav-lnk">Guía de Compra</a>
-      <a href="/mejores-colchones/" class="nav-cta">Ver Top 10</a>
+      <a href="/mejores-colchones" class="nav-lnk">Mejores Colchones</a>
+      <a href="/colchones-matrimoniales" class="nav-lnk">Matrimoniales</a>
+      <a href="/colchones-king-size" class="nav-lnk">King Size</a>
+      <a href="/luuna-vs-emma" class="nav-lnk">Comparativas</a>
+      <a href="/guia-compra-colchones" class="nav-lnk">Guía de Compra</a>
+      <a href="/marcas-de-colchones" class="nav-lnk">Marcas</a>
+      <a href="/mejores-colchones" class="nav-cta">Ver Top 10</a>
     </div>
-    <button class="mob-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="menu-btn" aria-label="Menú">☰</button>
   </div>
 </nav>
 <script>(function(){const n=document.getElementById("main-nav"),m=n.querySelector(".mob-btn");m.addEventListener("click",function(){n.classList.toggle("mob-open")});window.addEventListener("scroll",function(){n.classList.toggle("scrolled",window.scrollY>50)})})()</script>
@@ -110,13 +143,13 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>El tamaño más pequeño estándar para adultos. Medidas: <strong>90-100 cm de ancho x 190 cm de largo</strong>. Algunos fabricantes como Spring Air e Intex usan 99 cm (estándar americano twin), mientras marcas como Luuna y Emma usan 90 cm. La diferencia de 10 cm en ancho es notable para personas anchas de hombros. Ideal para niños, adolescentes, estudiantes y recámaras pequeñas de departamento. Las sábanas individuales estándar en México son de 90x190 cm.</p>
 
 <h3>Matrimonial / Full (135-140 x 190 cm)</h3>
-<p>El tamaño más vendido en México. Medidas: <strong>135-140 cm de ancho x 190 cm de largo</strong>. <a href="/luuna-colchones/">Luuna</a> usa 135 cm, <a href="/emma-colchones/">Emma</a> usa 135 cm, <a href="/spring-air-colchones/">Spring Air</a> varía entre 135-140 cm según el modelo. Son 67.5-70 cm por persona cuando duermes en pareja, suficiente si ambos duermen relativamente quietos. Cabe en recámaras desde 2.8x3.0 metros. Es el tamaño estándar para parejas en departamentos y casas de tamaño regular en México.</p>
+<p>El tamaño más vendido en México. Medidas: <strong>135-140 cm de ancho x 190 cm de largo</strong>. <a href="/luuna-colchones">Luuna</a> usa 135 cm, <a href="/emma-colchones">Emma</a> usa 135 cm, <a href="/spring-air-colchones">Spring Air</a> varía entre 135-140 cm según el modelo. Son 67.5-70 cm por persona cuando duermes en pareja, suficiente si ambos duermen relativamente quietos. Cabe en recámaras desde 2.8x3.0 metros. Es el tamaño estándar para parejas en departamentos y casas de tamaño regular en México.</p>
 
 <h3>Queen Size (150-160 x 200 cm)</h3>
-<p>Tamaño intermedio entre matrimonial y king. Medidas: <strong>150-160 cm de ancho x 200 cm de largo</strong>. Es menos común en marcas mexicanas que en el mercado americano. <a href="/restonic-colchones/">Restonic</a> y Sealy ofrecen queen en su catálogo, mientras Luuna y Emma saltan de matrimonial directo a king. La ventaja del queen es que ofrece 15-25 cm más de ancho que el matrimonial y 10 cm más de largo, sin requerir tanto espacio como el king. Ideal para recámaras de 3.0x3.5 metros.</p>
+<p>Tamaño intermedio entre matrimonial y king. Medidas: <strong>150-160 cm de ancho x 200 cm de largo</strong>. Es menos común en marcas mexicanas que en el mercado americano. <a href="/restonic-colchones">Restonic</a> y Sealy ofrecen queen en su catálogo, mientras Luuna y Emma saltan de matrimonial directo a king. La ventaja del queen es que ofrece 15-25 cm más de ancho que el matrimonial y 10 cm más de largo, sin requerir tanto espacio como el king. Ideal para recámaras de 3.0x3.5 metros.</p>
 
 <h3>King Size (200 x 200 cm)</h3>
-<p>El tamaño premium para parejas. Medidas: <strong>200 cm de ancho x 200 cm de largo</strong>. Ofrece <strong>100 cm por persona</strong>, un 48% más de espacio individual que el matrimonial. Todas las marcas premium en México ofrecen king: Luuna ($10,490), Emma ($11,999), Spring Air (desde $9,990), Restonic (desde $9,990). Necesita recámara de mínimo 3.6x4.0 metros. Lee nuestra <a href="/luuna-matrimonial-vs-king-size/">comparativa detallada matrimonial vs king</a> para decidir entre ambos.</p>
+<p>El tamaño premium para parejas. Medidas: <strong>200 cm de ancho x 200 cm de largo</strong>. Ofrece <strong>100 cm por persona</strong>, un 48% más de espacio individual que el matrimonial. Todas las marcas premium en México ofrecen king: Luuna ($10,490), Emma ($11,999), Spring Air (desde $9,990), Restonic (desde $9,990). Necesita recámara de mínimo 3.6x4.0 metros. Lee nuestra <a href="/luuna-matrimonial-vs-king-size">comparativa detallada matrimonial vs king</a> para decidir entre ambos.</p>
 
 <h3>California King (183 x 213 cm)</h3>
 <p>Variante del king que es más estrecha pero más larga: <strong>183 cm de ancho x 213 cm de largo</strong>. Es poco común en México pero disponible en algunas marcas importadas y colchones a medida. Ideal para personas muy altas (más de 1.90 m) que necesitan los 23 cm extra de largo que el king estándar no ofrece. La desventaja es que encontrar sábanas y bases para California king en México es más difícil y costoso.</p>
@@ -145,7 +178,7 @@ img{max-width:100%;height:auto}a{color:inherit}
 <p>Spring Air ofrece la mayor variedad: Individual, Matrimonial (135-140 cm según modelo), Queen (150 cm), King (200x200 cm). La altura varía significativamente según el modelo: desde 20 cm en línea económica hasta 38 cm en Grand Hyatt con pillow top. Esta variación de alturas es importante al elegir sábanas — un colchón de 38 cm necesita sábanas de cajón profundo (deep pocket).</p>
 
 <h3>Nooz — El Más Compacto</h3>
-<p><a href="/nooz-colchones/">Nooz</a> ofrece Individual y Matrimonial (135x190 cm) como tamaños principales, con king disponible en algunos modelos. Las alturas son menores que la competencia: Essential 20 cm, Pro 22 cm, One 18 cm. Esto los hace compatibles con sábanas estándar sin necesitar ajuste especial y más fáciles de transportar por su menor volumen.</p>
+<p><a href="/nooz-colchones">Nooz</a> ofrece Individual y Matrimonial (135x190 cm) como tamaños principales, con king disponible en algunos modelos. Las alturas son menores que la competencia: Essential 20 cm, Pro 22 cm, One 18 cm. Esto los hace compatibles con sábanas estándar sin necesitar ajuste especial y más fáciles de transportar por su menor volumen.</p>
 
     </div>
   </div>
@@ -159,13 +192,13 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div class="prose" style="font-family:Inter,sans-serif;font-size:.88rem;line-height:1.75;color:var(--text2)">
       
 <h3>Medidas De Bases Estándar En México</h3>
-<p>Las <a href="/base-colchon-matrimonial/">bases</a> deben coincidir exactamente con el tamaño del colchón. Individual: 90-100x190 cm. Matrimonial: 135-140x190 cm. King: 200x200 cm (frecuentemente en 2 piezas de 100x200 cm para facilitar transporte). Si tu base existente tiene medidas ligeramente diferentes al colchón nuevo, una diferencia de hasta 5 cm es aceptable, pero más de eso puede causar que el colchón sobresalga o no tenga soporte completo en los bordes.</p>
+<p>Las <a href="/base-colchon-matrimonial">bases</a> deben coincidir exactamente con el tamaño del colchón. Individual: 90-100x190 cm. Matrimonial: 135-140x190 cm. King: 200x200 cm (frecuentemente en 2 piezas de 100x200 cm para facilitar transporte). Si tu base existente tiene medidas ligeramente diferentes al colchón nuevo, una diferencia de hasta 5 cm es aceptable, pero más de eso puede causar que el colchón sobresalga o no tenga soporte completo en los bordes.</p>
 
 <h3>Sábanas: Medidas Y Compatibilidad</h3>
 <p>Las sábanas ajustables deben coincidir con el tamaño y altura del colchón. Sábanas individuales estándar: 90x190x30 cm. Matrimonial: 135x190x30 cm. King: 200x200x30 cm. Para colchones de más de 30 cm de alto (como Spring Air Grand Hyatt de 38 cm), necesitas sábanas de cajón profundo (deep pocket) de 35-40 cm que generalmente solo están disponibles en tiendas especializadas o Amazon MX.</p>
 
 <h3>Protectores Y Cubrecolchones</h3>
-<p>Los protectores impermeables siguen las mismas medidas estándar que las sábanas. Es fundamental que el <a href="/cubre-colchon-sognare/">protector</a> cubra toda la superficie del colchón sin quedar apretado ni suelto. Un protector demasiado grande se arruga debajo de la sábana causando incomodidad, y uno demasiado pequeño no protege los bordes donde frecuentemente ocurren derrames.</p>
+<p>Los protectores impermeables siguen las mismas medidas estándar que las sábanas. Es fundamental que el <a href="/cubre-colchon-sognare">protector</a> cubra toda la superficie del colchón sin quedar apretado ni suelto. Un protector demasiado grande se arruga debajo de la sábana causando incomodidad, y uno demasiado pequeño no protege los bordes donde frecuentemente ocurren derrames.</p>
 
     </div>
   </div>
@@ -199,10 +232,10 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div class="prose" style="font-family:Inter,sans-serif;font-size:.88rem;line-height:1.75;color:var(--text2)">
 
 <h3>Comprar Por Nombre Sin Verificar Centímetros</h3>
-<p>El error más frecuente es asumir que "matrimonial" significa exactamente lo mismo en todas las marcas. Un matrimonial de <a href="/spring-air-colchones/">Spring Air</a> puede medir 140 cm de ancho mientras que uno de <a href="/luuna-colchones/">Luuna</a> mide 135 cm. Esos 5 centímetros hacen diferencia real al elegir sábanas, base y protector. Siempre verifica las medidas exactas en centímetros en la ficha técnica del producto antes de comprar, especialmente si estás reemplazando un colchón existente y quieres reutilizar tu ropa de cama actual.</p>
+<p>El error más frecuente es asumir que "matrimonial" significa exactamente lo mismo en todas las marcas. Un matrimonial de <a href="/spring-air-colchones">Spring Air</a> puede medir 140 cm de ancho mientras que uno de <a href="/luuna-colchones">Luuna</a> mide 135 cm. Esos 5 centímetros hacen diferencia real al elegir sábanas, base y protector. Siempre verifica las medidas exactas en centímetros en la ficha técnica del producto antes de comprar, especialmente si estás reemplazando un colchón existente y quieres reutilizar tu ropa de cama actual.</p>
 
 <h3>No Medir La Puerta Y Pasillos De Acceso</h3>
-<p>Un colchón king size de 200x200 cm no pasa por una puerta estándar de 80 cm sin doblarse. Los colchones de espuma en caja (<a href="/emma-colchones/">Emma</a>, Luuna, <a href="/nooz-colchones/">Nooz</a>) llegan comprimidos y no presentan este problema, pero los colchones de resortes tradicionales de Spring Air o <a href="/restonic-colchones/">Restonic</a> necesitan pasar por puertas y escaleras en su tamaño completo. Mide el ancho de tu puerta principal, la puerta de la recámara y cualquier escalera o pasillo estrecho antes de comprar un colchón grande de resortes.</p>
+<p>Un colchón king size de 200x200 cm no pasa por una puerta estándar de 80 cm sin doblarse. Los colchones de espuma en caja (<a href="/emma-colchones">Emma</a>, Luuna, <a href="/nooz-colchones">Nooz</a>) llegan comprimidos y no presentan este problema, pero los colchones de resortes tradicionales de Spring Air o <a href="/restonic-colchones">Restonic</a> necesitan pasar por puertas y escaleras en su tamaño completo. Mide el ancho de tu puerta principal, la puerta de la recámara y cualquier escalera o pasillo estrecho antes de comprar un colchón grande de resortes.</p>
 
 <h3>Ignorar La Altura Del Colchón Al Calcular Espacio Total</h3>
 <p>Las medidas de ancho y largo son las más visibles, pero la altura del colchón afecta directamente la compatibilidad con cabeceras, marcos de cama y la altura total para sentarse y levantarse. Un colchón Spring Air Grand Hyatt de 38 cm sobre una base de 30 cm crea una cama de 68 cm de altura, que puede resultar incómoda para personas de baja estatura o adultos mayores. Para personas mayores de 60 años, la altura ideal de la cama es entre 50 y 55 cm totales, lo que requiere elegir cuidadosamente la combinación de colchón y base.</p>
@@ -257,41 +290,57 @@ img{max-width:100%;height:auto}a{color:inherit}
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Categorías</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/mejores-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
-        <a href="/colchones-matrimoniales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
-        <a href="/colchones-king-size/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
-        <a href="/colchones-individuales/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
+        <a href="/mejores-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Mejores Colchones</a>
+        <a href="/colchones-matrimoniales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Matrimoniales</a>
+        <a href="/colchones-king-size" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">King Size</a>
+        <a href="/colchones-individuales" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Individuales</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Marcas</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/luuna-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
-        <a href="/emma-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
-        <a href="/nooz-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
-        <a href="/spring-air-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
+        <a href="/luuna-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Luuna</a>
+        <a href="/emma-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Emma Sleep</a>
+        <a href="/nooz-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Nooz</a>
+        <a href="/spring-air-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Spring Air</a>
       </div>
     </div>
     <div>
       <div style="font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--text);margin-bottom:.8rem">Recursos</div>
       <div style="display:flex;flex-direction:column;gap:.4rem">
-        <a href="/guia-compra-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
-        <a href="/comparativas/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
-        <a href="/donde-comprar-colchones/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
-        <a href="/colchones-para-dolor-espalda/" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
+        <a href="/guia-compra-colchones" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Guía de Compra</a>
+        <a href="/luuna-vs-emma" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Comparativas</a>
+        <a href="/donde-comprar" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Dónde Comprar</a>
+        <a href="/colchon-dolor-espalda" style="font-family:Inter,sans-serif;font-size:.78rem;color:var(--text3);text-decoration:none">Colchones Ortopédicos</a>
       </div>
     </div>
   </div>
   <div style="max-width:1100px;margin:2rem auto 0;padding-top:1.5rem;border-top:1px solid var(--rim);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
     <p style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3)">© 2026 Duerme Bien. Todos los derechos reservados.</p>
     <div style="display:flex;gap:1.5rem">
-      <a href="/aviso-legal/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
-      <a href="/politica-privacidad/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
-      <a href="/divulgacion-afiliados/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Aviso Legal</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Privacidad</a>
+      <a href="/" style="font-family:Inter,sans-serif;font-size:.72rem;color:var(--text3);text-decoration:none">Divulgación de Afiliados</a>
     </div>
   </div>
-  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/divulgacion-afiliados/" style="color:var(--text3)">Más información</a>.</p>
+  <p style="font-family:Inter,sans-serif;font-size:.68rem;color:var(--text3);max-width:1100px;margin:.8rem auto 0;line-height:1.5">Duerme Bien participa en programas de afiliados. Cuando compras a través de nuestros enlaces, podemos recibir una comisión sin costo adicional para ti. <a href="/" style="color:var(--text3)">Más información</a>.</p>
 </footer>
 <script>(function(){const o=new IntersectionObserver(function(e){e.forEach(function(i){if(i.isIntersecting){i.target.classList.add("visible");o.unobserve(i.target)}})},{threshold:.1});document.querySelectorAll(".fade-in").forEach(function(el){o.observe(el)})})();</script>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const btn=document.querySelector('.menu-btn');
+  const links=document.querySelector('.nav-links');
+  const overlay=document.querySelector('.nav-overlay');
+  if(!btn||!links)return;
+  const toggle=()=>{links.classList.toggle('open');if(overlay)overlay.classList.toggle('open');};
+  btn.addEventListener('click',toggle);
+  if(overlay)overlay.addEventListener('click',toggle);
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+    links.classList.remove('open');if(overlay)overlay.classList.remove('open');
+  }));
+});
+</script>
+
 </body>
 </html>
